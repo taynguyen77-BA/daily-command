@@ -4,7 +4,7 @@
 import type { AiServerDeps } from "./server-runner";
 import { RateLimiter } from "./provider-handlers";
 import { DEFAULT_SELFTEST_MAX_TOKENS, estimateSelfTestTokens, runSelfTest } from "./selftest";
-import { lastSevenDays, resolveDailyTokenCap, summarizeUsage } from "./usage-ledger";
+import { todayOnly, resolveDailyTokenCap, summarizeUsage } from "./usage-ledger";
 
 export const SELFTEST_RUNS_PER_DAY = 3;
 const DAY = 86_400_000;
@@ -23,7 +23,7 @@ export async function handleSelfTestRequest(args: {
   const estimate = estimateSelfTestTokens(mode);
   const now = args.deps.now();
   const cap = resolveDailyTokenCap(args.deps.env.AI_DAILY_TOKEN_CAP);
-  const summary = summarizeUsage(await args.deps.ledger.listDays(lastSevenDays(now)), cap, now, args.deps.ledger.storage);
+  const summary = summarizeUsage(await args.deps.ledger.listDays(todayOnly(now)), cap, now, args.deps.ledger.storage);
   if (summary.remainingToday < estimate) {
     return { status: 429, body: { ok: false, error: `Today's AI budget has ${summary.remainingToday.toLocaleString("en-US")} tokens left; this run needs about ${estimate.toLocaleString("en-US")}. Nothing was called.`, errorKind: "budget-too-low", estimate } };
   }

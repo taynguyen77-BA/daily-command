@@ -88,6 +88,7 @@ const FILES = [
   "./76-kv-fix3-app-state.test.mts",
   "./77-kv-fix4-mirrors.test.mts",
   "./78-kv-bandwidth-sim.test.mts",
+  "./79-ai-ledger-today-only.test.mts",
 ];
 
 for (const file of FILES) await import(file);

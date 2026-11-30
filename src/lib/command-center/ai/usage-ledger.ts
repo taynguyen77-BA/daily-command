@@ -95,6 +95,11 @@ export function lastSevenDays(now: Date): string[] {
   return Array.from({ length: 7 }, (_, i) => utcDay(new Date(now.getTime() - (6 - i) * 86_400_000)));
 }
 
+/** V2.53.1 — the daily cap is a per-UTC-day number, so budget checks read only today's records (not all seven days). */
+export function todayOnly(now: Date): string[] {
+  return [utcDay(now)];
+}
+
 export function recordTokens(r: Pick<AiUsageRecord, "inputTokens" | "outputTokens" | "cacheReadTokens" | "cacheWriteTokens">): number {
   return r.inputTokens + r.outputTokens + r.cacheReadTokens + r.cacheWriteTokens;
 }

@@ -23,7 +23,7 @@ import { checkGrounding } from "./evaluation";
 import { redactPatternsDeep } from "./redaction";
 import { UNTRUSTED_DATA_RULE } from "./untrusted";
 import { getUsagePolicy } from "./usage-policy";
-import { lastSevenDays, recordsOfUser, resolveDailyTokenCap, summarizeUsage, utcDay, type AiUsageRecord, type UsageLedger } from "./usage-ledger";
+import { todayOnly, recordsOfUser, resolveDailyTokenCap, summarizeUsage, utcDay, type AiUsageRecord, type UsageLedger } from "./usage-ledger";
 
 export const AI_SYSTEM_PROMPT = `You are a reasoning engine embedded in a BA/PO/PM delivery tool. You
 receive a prompt that already contains every fact, piece of evidence, and constraint you are
@@ -134,7 +134,7 @@ export async function handleAiRequest(body: unknown, deps: AiServerDeps): Promis
   const now = deps.now();
 
   // ---- 3. cap ----
-  const records = await deps.ledger.listDays(lastSevenDays(now));
+  const records = await deps.ledger.listDays(todayOnly(now));
   const summary = summarizeUsage(records, cap, now, deps.ledger.storage);
   if (summary.remainingToday <= 0) {
     return fail(429, `Today's AI budget (${cap.toLocaleString("en-US")} tokens) is used up. Deterministic text is shown until it resets at midnight UTC.`, "budget-exhausted", {
@@ -165,7 +165,7 @@ export async function handleAiRequest(body: unknown, deps: AiServerDeps): Promis
 
   const run = callAndValidate(task, prompt, parsedInput, model, tier, deps, now, cap).then(async (r) => {
     if (r.status === 200) cache.set(key, r.body.data, getUsagePolicy(task).cacheDurationMs, deps.now().getTime());
-    const after = summarizeUsage(await deps.ledger.listDays(lastSevenDays(deps.now())), cap, deps.now(), deps.ledger.storage);
+    const after = summarizeUsage(await deps.ledger.listDays(todayOnly(deps.now())), cap, deps.now(), deps.ledger.storage);
     return { ...r, body: { ...r.body, usage: { cap, remainingToday: after.remainingToday, model, tier } } };
   });
   cache.track(key, run);
@@ -210,7 +210,7 @@ async function callAndValidate(task: AITask, prompt: string, parsedInput: unknow
   for (let attempt = 0; attempt < 2; attempt++) {
     // The cap is re-checked before the repair call (a request at the boundary overshoots by at most one call).
     if (attempt > 0 && cap !== undefined) {
-      const sum = summarizeUsage(await deps.ledger.listDays(lastSevenDays(deps.now())), cap, deps.now(), deps.ledger.storage);
+      const sum = summarizeUsage(await deps.ledger.listDays(todayOnly(deps.now())), cap, deps.now(), deps.ledger.storage);
       if (sum.remainingToday <= 0) return fail(429, `Today's AI budget (${cap.toLocaleString("en-US")} tokens) is used up. Deterministic text is shown until it resets at midnight UTC.`, "budget-exhausted");
     }
     let res: ModelCallResult;

@@ -4,6 +4,8 @@ Moved verbatim from README.md in V2.45.0 (C3): every `(V2.NN)` section, the page
 
 ## Round 4: AI call foundation, report narrative, honest labels, self-test coverage (V2.49 · V2.50 · V2.51 · V2.52)
 
+**V2.53.1 — AI budget checks read only today's usage.** Every AI request read the whole 7-day usage ledger (every record of 7 days, via `lrange 0 -1`) up to three times — to check the daily cap, again before a repair call and once more for the reply's `remainingToday` — and so did the self-test's budget check. The cap is a per-UTC-day number, so these now read `todayOnly(now)`; the usage panel still reads the 7 days. No behaviour change (`remainingToday` and today's totals are identical).
+
 **V2.53 — KV bandwidth (Phase 0: measure).** The Upstash free plan's 10 GB/month bandwidth cap was exhausted, which made every KV call fail (including the sign-in gate). Phase 0 adds the opt-in `KV_METRICS=1` call log (`kv/kv-metrics.ts`, applied only in `kv-client.ts`), `scripts/kv-metrics-report.mts`, and `docs/KV-BANDWIDTH.md` (the ranked budget, ESTIMATE vs MEASURED). No behaviour change with the variable unset.
 
 *Fix 1 (cron tick).* The member's notification prefs are read once per tick instead of up to three times; the notify state is no longer rewritten when only its `lastCheckedAtIso` cursor moved and the stored cursor is under an hour old (`cron-read-savings.ts`; a real change always writes); `KvLike` gains an optional `mget` (one Upstash MGET; `kvMget()` falls back to sequential gets) used by `listUsers`; `sync.yml` keeps `*/15` and documents `*/30` / hourly as the bandwidth lever.
