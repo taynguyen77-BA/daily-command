@@ -12,7 +12,7 @@ import { authHeader, buildUrl, isValidTimeZone, JIRA_FETCH_TIMEOUT_MS, type Fetc
 import type { JiraConnectionConfig } from "../jira/types";
 import type { Env } from "./auth-config";
 import { decryptSecret } from "./secret-box";
-import type { UserProfile } from "./users";
+import type { UserProfile, UserRecord } from "./users";
 
 export function serverJiraBaseUrl(env: Env): string | null {
   const raw = env.JIRA_BASE_URL?.trim();
@@ -50,7 +50,19 @@ export async function verifyJiraCredentials(fetchImpl: FetchLike, baseUrl: strin
 
 export type UserJiraConfig =
   | { ok: true; mode: "personal" | "shared"; config: JiraConnectionConfig; accountId?: string; displayName?: string }
-  | { ok: false; status: 503; error: string; errorKind: "not-configured" };
+  | { ok: false; status: 503; error: string; errorKind: "not-configured" | "kv-unavailable" };
+
+/** V2.54.1 — the member's own Jira connection lives in KV, so while KV can't be read nobody can sync. An env-listed ADMIN
+ *  (the only role a token-only session can have) may keep syncing through the server's own Jira credentials, but only when
+ *  the operator already opted in (AUTH_ALLOW_SHARED_JIRA), the server has JIRA_BASE_URL/EMAIL/API_TOKEN and
+ *  PERSONAL_JIRA_ACCOUNT_ID is set — the account id is never guessed. Anything else: null (the caller says why). */
+export function degradedJiraConfig(user: Pick<UserRecord, "role">, env: Env, allowSharedJira: boolean): UserJiraConfig | null {
+  if (user.role !== "admin" || !allowSharedJira) return null;
+  const config = serverJiraConfig(env);
+  const accountId = env.PERSONAL_JIRA_ACCOUNT_ID?.trim();
+  if (!config || !accountId || !JIRA_ACCOUNT_ID_RE.test(accountId)) return null;
+  return { ok: true, mode: "shared", config, accountId };
+}
 
 /** The Jira connection a signed-in member's requests run with. */
 export function jiraConfigForUser(uid: string, profile: UserProfile, env: Env, key: Buffer | null, allowSharedJira: boolean): UserJiraConfig {

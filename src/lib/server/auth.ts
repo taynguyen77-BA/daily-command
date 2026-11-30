@@ -16,7 +16,7 @@ import type { AccountContext } from "../command-center/auth/account-handlers";
 import { gateSignIn } from "../command-center/auth/sign-in-gate";
 import { resolveSessionUser } from "../command-center/auth/session-user";
 import { createUserDirectory, type UserDirectory, type UserProfile, type UserRecord } from "../command-center/auth/users";
-import { jiraConfigForUser, type UserJiraConfig } from "../command-center/auth/connections";
+import { degradedJiraConfig, jiraConfigForUser, type UserJiraConfig } from "../command-center/auth/connections";
 import { resolveEncryptionKey } from "../command-center/auth/secret-box";
 import type { JiraConnectionConfig } from "../command-center/jira/types";
 import { directoryKv } from "./kv-client";
@@ -116,7 +116,7 @@ export async function userProfile(uid: string): Promise<UserProfile> {
   return userDirectory()!.getProfile(uid);
 }
 
-export type PrincipalJira = UserJiraConfig | { ok: true; mode: "server"; config: JiraConnectionConfig; accountId?: undefined } | { ok: false; status: 503; error: string; errorKind: "not-configured" };
+export type PrincipalJira = UserJiraConfig | { ok: true; mode: "server"; config: JiraConnectionConfig; accountId?: undefined } | { ok: false; status: 503; error: string; errorKind: "not-configured" | "kv-unavailable" };
 
 /** The Jira connection a request runs with: the server's for "legacy"/"cron", the member's own
  *  (or shared, when allowed) for a signed-in user. */
@@ -129,8 +129,11 @@ export async function principalJira(p: Exclude<Principal, { kind: "error" }>): P
   try {
     profile = await userProfile(p.user.uid);
   } catch {
-    // V2.54 — the member's Jira token lives in KV; while KV is unreachable say so plainly instead of a bare 500.
-    return { ok: false, status: 503, error: "Cloud storage is temporarily unavailable, so your Jira connection can't be read. Jira sync is paused; your saved data is still here.", errorKind: "not-configured" };
+    // V2.54 — the member's Jira token lives in KV. Env-listed admins may use the server's own Jira credentials (opt-in,
+    // see degradedJiraConfig); everyone else gets a plain reason instead of a bare 500.
+    const fallback = degradedJiraConfig(p.user, process.env, authSettings().allowSharedJira);
+    if (fallback) return fallback;
+    return { ok: false, status: 503, error: "Cloud storage is temporarily unavailable, so your Jira connection can't be read. Jira sync is paused; your saved data is still here.", errorKind: "kv-unavailable" };
   }
   return jiraConfigForUser(p.user.uid, profile, process.env, encryptionKey(), authSettings().allowSharedJira);
 }

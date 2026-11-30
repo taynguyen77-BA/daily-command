@@ -507,6 +507,8 @@ export type JiraErrorKind =
   // — the browser can't safely hold that secret, so it never sends the header. Kept separate
   // so the UI never blames Jira credentials for something Jira never saw.
   | "cron-unauthorized"
+  // V2.54.1 — the member's Jira connection is stored in KV and KV is over quota / unreachable.
+  | "kv-unavailable"
   | "unknown";
 
 /** V1.3 §35 — lightweight sync observability, not a heavy platform.

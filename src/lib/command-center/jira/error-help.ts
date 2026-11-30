@@ -7,6 +7,7 @@ import type { JiraErrorKind } from "../types";
 
 export const JIRA_ERROR_HELP: Record<JiraErrorKind, string> = {
   "not-configured": "Set JIRA_BASE_URL, JIRA_EMAIL, and JIRA_API_TOKEN in the server environment.",
+  "kv-unavailable": "Cloud storage (KV) is over its usage limit or unreachable, so your saved Jira connection can't be read. Nothing is wrong with Jira or your token; sync resumes by itself once storage is back (it retries every few minutes).",
   "invalid-url": "JIRA_BASE_URL is not a valid URL.",
   "auth-failure": "Jira rejected the configured email/API token.",
   "cron-unauthorized":

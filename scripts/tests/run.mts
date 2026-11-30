@@ -90,6 +90,7 @@ const FILES = [
   "./78-kv-bandwidth-sim.test.mts",
   "./79-ai-ledger-today-only.test.mts",
   "./80-kv-independent-signin.test.mts",
+  "./81-jira-while-kv-down.test.mts",
 ];
 
 for (const file of FILES) await import(file);
