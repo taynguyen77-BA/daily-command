@@ -15,6 +15,8 @@ export interface KvLike {
   smembers(key: string): Promise<string[]>;
   /** V2.53 — optional batch read (one round trip, same bytes). Use kvMget(), which falls back to sequential gets. */
   mget?<T = unknown>(keys: string[]): Promise<(T | null)[]>;
+  /** V2.55 — optional housekeeping for stores that expire lazily (Turso): drops expired rows, returns how many. */
+  purgeExpired?(): Promise<number>;
 }
 
 /** Read several keys: one mget when the store supports it, otherwise sequential get()s. Order is kept; missing = null. */

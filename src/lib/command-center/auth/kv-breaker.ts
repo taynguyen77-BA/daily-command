@@ -12,7 +12,7 @@ export class KvUnavailableError extends Error {
   }
 }
 
-const QUOTA_RE = /plan limits|max daily request limit|max (request|command|bandwidth)|bandwidth|quota|upgrade manually|rate limit exceeded|usage limit/i;
+const QUOTA_RE = /\bBLOCKED\b|exceeded|plan limits|max daily request limit|max (request|command|bandwidth)|bandwidth|quota|upgrade manually|rate limit exceeded|usage limit/i;
 
 export function isKvQuotaError(err: unknown): boolean {
   const message = err instanceof Error ? err.message : typeof err === "string" ? err : "";

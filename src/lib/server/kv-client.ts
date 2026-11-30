@@ -9,7 +9,9 @@
 import "server-only";
 import { Redis } from "@upstash/redis";
 import { createInMemoryKv, kvMget, type KvLike } from "../command-center/kv/kv";
-import { resolveKvCredentials } from "../command-center/kv/kv-credentials";
+import { createClient } from "@libsql/client/web";
+import { isKvConfigured, resolveKvBackend, resolveKvCredentials, resolveTursoCredentials } from "../command-center/kv/kv-credentials";
+import { kvFromLibsql, type LibsqlLike } from "../command-center/kv/turso-adapter";
 import { createKvBreaker, withKvBreaker } from "../command-center/auth/kv-breaker";
 import { withKvMetrics } from "../command-center/kv/kv-metrics";
 import { kvFromRedis, type RedisLike } from "../command-center/kv/redis-adapter";
@@ -21,11 +23,14 @@ let client: KvLike | null = null;
 let clientKey = "";
 
 function realKv(): KvLike {
-  const creds = resolveKvCredentials(process.env);
-  if (!creds) throw new Error("KV is not configured.");
-  const key = `${creds.url}|${creds.token}`;
+  // V2.55 — Upstash (default, unchanged) or Turso (KV_BACKEND=turso, or Turso-only credentials); see kv-credentials.ts.
+  const backend = resolveKvBackend(process.env);
+  if (!backend) throw new Error("KV is not configured.");
+  const turso = backend === "turso" ? resolveTursoCredentials(process.env) : null;
+  const creds = backend === "upstash" ? resolveKvCredentials(process.env) : null;
+  const key = turso ? `turso|${turso.url}|${turso.authToken}` : `upstash|${creds!.url}|${creds!.token}`;
   if (!client || clientKey !== key) {
-    const base = kvFromRedis(new Redis({ url: creds.url, token: creds.token }) as unknown as RedisLike);
+    const base = turso ? kvFromLibsql(createClient({ url: turso.url, authToken: turso.authToken }) as unknown as LibsqlLike) : kvFromRedis(new Redis({ url: creds!.url, token: creds!.token }) as unknown as RedisLike);
     // V2.53 — opt-in bandwidth log; off = the unwrapped client, no overhead.
     client = withKvBreaker(process.env.KV_METRICS === "1" ? withKvMetrics(base) : base, kvBreaker);
     clientKey = key;
@@ -46,6 +51,7 @@ export const vercelKv: KvLike = {
   sadd: (key, member) => realKv().sadd(key, member),
   srem: (key, member) => realKv().srem(key, member),
   smembers: (key) => realKv().smembers(key),
+  purgeExpired: async () => (await realKv().purgeExpired?.()) ?? 0,
   mget: <T,>(keys: string[]) => (realKv().mget ? realKv().mget!<T>(keys) : kvMget<T>(realKv(), keys)),
 };
 
@@ -55,7 +61,7 @@ const devKv = globalThis as { __dailyCommandDevKv?: KvLike };
  *  one in-memory store per server process, so a local dev server can try sign-in without KV.
  *  (readAuthSettings refuses AUTH_ENABLED in production without KV.) */
 export function directoryKv(): KvLike | null {
-  if (resolveKvCredentials(process.env)) return vercelKv;
+  if (isKvConfigured(process.env)) return vercelKv;
   if (process.env.NODE_ENV === "production") return null;
   return (devKv.__dailyCommandDevKv ??= createInMemoryKv());
 }

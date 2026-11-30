@@ -91,6 +91,7 @@ const FILES = [
   "./79-ai-ledger-today-only.test.mts",
   "./80-kv-independent-signin.test.mts",
   "./81-jira-while-kv-down.test.mts",
+  "./82-turso-adapter.test.mts",
 ];
 
 for (const file of FILES) await import(file);
