@@ -49,6 +49,8 @@ export interface ServerReportStore {
   getDay?(date: string): Promise<ServerDailyStandup | null>;
   putDay?(date: string, report: ServerDailyStandup): Promise<void>;
   putBaseline?(baseline: ServerReportBaseline): Promise<void>;
+  /** V2.55 — retention: delete the days dated before `date` (YYYY-MM-DD); returns how many. */
+  purgeBefore?(date: string): Promise<number>;
 }
 
 export function createInMemoryServerReportStore(initial: ServerReportState | null = null): ServerReportStore {

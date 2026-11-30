@@ -159,6 +159,23 @@ export function createKvJiraWriteLogStore(kv: KvLike, uid?: string): JiraWriteLo
         // best-effort — a log failure never fails or blocks the write's response
       }
     },
+    async purgeBefore(iso: string) {
+      try {
+        // Entries are appended in time order, so the old ones are a prefix: drop exactly that prefix.
+        const all = await kv.lrange<string | JiraWriteServerLogEntry>(LOG_KEY, 0, -1);
+        let k = 0;
+        while (k < all.length) {
+          const e = all[k];
+          const at = (typeof e === "string" ? (JSON.parse(e) as JiraWriteServerLogEntry) : e).at;
+          if (!(at < iso)) break;
+          k++;
+        }
+        if (k > 0) await kv.ltrim(LOG_KEY, k, -1);
+        return k;
+      } catch {
+        return 0;
+      }
+    },
     async list(limit: number) {
       try {
         const raw = await kv.lrange<string | JiraWriteServerLogEntry>(LOG_KEY, -limit, -1);

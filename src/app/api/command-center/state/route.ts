@@ -13,6 +13,7 @@ import { checkAppStateAuth, isStatusProbe, syncedAppStateSchema, type SyncedAppS
 import { createAppStateStore, isAppStateStoreConfigured } from "@/lib/server/app-state-store";
 import { principalError, requestPrincipal, scopeOf } from "@/lib/server/auth";
 import { kvBreaker } from "@/lib/server/kv-client";
+import { resolveRetentionDays, retentionCutoffDate, trimSyncedAppState } from "@/lib/command-center/retention";
 
 // V2.54 — while the KV breaker is open (quota / outage) answer 503 instead of a fake "nothing stored" / "saved".
 const kvUnavailable = () => NextResponse.json({ ok: false, error: "Cloud storage is temporarily unavailable.", errorKind: "kv-unavailable" }, { status: 503, headers: { "Retry-After": "300" } });
@@ -75,6 +76,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Request did not match the expected shape." }, { status: 400 });
   }
 
-  await createAppStateStore(scopeOf(p)).set(parsed.data as unknown as SyncedAppState);
+  // V2.55 — the server keeps only the last N days of daily reports (DATA_RETENTION_DAYS); the device keeps its own copy.
+  const days = resolveRetentionDays(process.env);
+  const data = parsed.data as unknown as SyncedAppState;
+  await createAppStateStore(scopeOf(p)).set(days === null ? data : trimSyncedAppState(data, retentionCutoffDate(new Date(), days)));
   return NextResponse.json({ ok: true });
 }

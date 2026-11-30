@@ -93,6 +93,7 @@ const FILES = [
   "./81-jira-while-kv-down.test.mts",
   "./82-turso-adapter.test.mts",
   "./83-kv-migration.test.mts",
+  "./84-retention.test.mts",
 ];
 
 for (const file of FILES) await import(file);

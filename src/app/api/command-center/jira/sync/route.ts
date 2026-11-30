@@ -45,7 +45,9 @@ import { enrichConversations } from "@/lib/command-center/conversation-enrich";
 import { formatJqlSince, computeResumeCursor, isValidCustomFieldId, JIRA_MAX_ISSUES, JIRA_PAGE_SIZE } from "@/lib/command-center/jira/http";
 import { resolveEffectiveProjectKeys } from "@/lib/command-center/jira/project-scope";
 import type { MentionEvent, MyTicketActivity } from "@/lib/command-center/types";
-import { kvBreaker } from "@/lib/server/kv-client";
+import { kvBreaker, vercelKv } from "@/lib/server/kv-client";
+import { resolveRetentionDays, runRetention, type RetentionResult } from "@/lib/command-center/retention";
+import { isKvConfigured } from "@/lib/command-center/kv/kv-credentials";
 
 export const runtime = "nodejs";
 // P2.1 — Vercel function ceiling for the sync (the optional enrichments stop at SYNC_DEADLINE_MS, before it).
@@ -347,6 +349,19 @@ export async function POST(req: Request) {
  * Without an account id (or with neither step configured) the cron makes no Jira call at all.
  * The browser's Sync Now keeps using POST, unchanged.
  */
+/** V2.55 — once a day, delete history older than DATA_RETENTION_DAYS (default 45; see retention.ts). Best effort: a failure
+ *  never fails the cron, and it only runs when KV is configured. */
+async function retentionPass(): Promise<{ retention: RetentionResult } | Record<string, never>> {
+  try {
+    const days = resolveRetentionDays(process.env);
+    if (days === null || !isKvConfigured(process.env)) return {};
+    const scopes = isAuthEnabled(process.env) ? [undefined, ...((await userDirectory()?.listUsers())?.map((u) => u.uid) ?? [])] : [undefined];
+    return { retention: await runRetention({ kv: vercelKv, now: new Date(), days, scopes }) };
+  } catch {
+    return {};
+  }
+}
+
 /** V2.54 — KV over quota / unreachable: skip this tick quietly (HTTP 200, so the scheduler does not turn red) instead of
  *  hammering the store; the next tick after the cooldown runs normally. Only ever answered AFTER the caller is authorized. */
 const kvSkipResponse = () => NextResponse.json({ ok: true, cron: true, ran: { notify: false, snapshot: false }, warnings: ["Cloud storage is unavailable (usage limit or outage) — this run was skipped and will resume on its own."], skipped: "kv-unavailable" });
@@ -373,7 +388,7 @@ export async function GET(req: Request) {
     } catch {
       // best-effort
     }
-    return NextResponse.json({ ok: true, cron: true, ran: { notify: false, snapshot: false }, warnings });
+    return NextResponse.json({ ok: true, cron: true, ran: { notify: false, snapshot: false }, warnings, ...(await retentionPass()) });
   }
   const result = await runCronTickWithHeartbeat(fetch, config, accountId, {
     notifyStore: isNotifyStoreConfigured() ? createNotifyStore() : undefined,
@@ -385,7 +400,7 @@ export async function GET(req: Request) {
       ? { store: createServerReportStore(), now: new Date(), timezoneOffsetMinutes: getJiraTimezoneOffsetMinutes(), snapshotHourLocal: reportSnapshotHourLocal(process.env) }
       : undefined,
   }, createHeartbeatStore());
-  return NextResponse.json(result);
+  return NextResponse.json({ ...result, ...(await retentionPass()) });
 }
 
 /** L4 — the cron with team sign-in on: notify + snapshot for every member who turned them on
@@ -409,5 +424,5 @@ async function memberCron(req: Request) {
     snapshotHourLocal: reportSnapshotHourLocal(process.env),
     budgetMs: Number.isFinite(budget) && budget > 0 ? budget : 50_000,
   });
-  return NextResponse.json({ ...result, skipped: [...skipped, ...result.skipped] });
+  return NextResponse.json({ ...result, skipped: [...skipped, ...result.skipped], ...(await retentionPass()) });
 }

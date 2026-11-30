@@ -94,6 +94,8 @@ export interface JiraWriteServerLogEntry {
 export interface JiraWriteLogStore {
   append(entry: JiraWriteServerLogEntry): Promise<void>;
   list(limit: number): Promise<JiraWriteServerLogEntry[]>;
+  /** V2.55 — retention: drop entries older than `iso`; returns how many. */
+  purgeBefore?(iso: string): Promise<number>;
 }
 
 export function createInMemoryJiraWriteLog(): JiraWriteLogStore & { entries: JiraWriteServerLogEntry[] } {

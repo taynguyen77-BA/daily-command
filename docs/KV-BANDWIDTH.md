@@ -95,6 +95,24 @@ it is now a few MB. Real numbers will differ — **re-measure with `KV_METRICS=1
 - Not changed by design: gzip/compact JSON (no benefit at the Upstash REST layer), the Jira write log (already `lrange` of 50),
   the health probe (already memoized 30 s), the reminders mirror (already skips an unchanged index).
 
+## Stored data review (V2.55)
+
+What the server keeps in KV, what ages out, and what deliberately does not.
+
+| Data | Where | Size cap | Ages out? |
+|---|---|---|---|
+| Per-day standup reports | `server-reports:v2:<date>` | 60 days hard cap | **Yes** — older than `DATA_RETENTION_DAYS` (45) |
+| Jira write log | `jira-write-log:v1` list | 1000 entries | **Yes** — older than the retention window |
+| Synced app state, `dailyReports` part | `app-state:v1` | 730 days on a device | **Yes** — the server stores only the last N days (devices keep theirs) |
+| AI usage ledger | `ai-usage:v1:<day>` lists | TTL 9 days | Yes (TTL; Turso purges expired rows daily) |
+| Synced app state, the rest (decisions, memory events ≤200, action plan, attention state) | `app-state:v1` | bounded per field | **No** — it is the app's learning history and the user's decisions |
+| Notify baseline (assigned keys, notified/seen comment ids) | `personal-notify-state:v1`, reports baseline | 1000 / 2000 ids | No — they are de-duplication state; trimming risks repeat notifications |
+| Preferences, digest, reminder index, briefing, heartbeat, progress | small blobs | small | No |
+| Users, profiles (Jira token, Slack webhook), invites, AI provider secrets | `user:*`, `invites`, `ai-provider*` | one record each | **Never** — a member away for two months must keep their connection |
+
+Not removed: any feature, route or env var (the repo's additive-only rule). The biggest wins were already structural (V2.53's
+conditional reads and per-day reports); Turso's free tier meters rows, not bytes, and 66 MB fits its 5 GB many times over.
+
 ## After deploy: what to check on the Upstash dashboard
 
 - Daily **bandwidth** (the quota that was hit) trending down day over day, not just commands.

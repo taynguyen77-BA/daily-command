@@ -135,6 +135,26 @@ export function createKvServerReportStoreV2(kv: KvLike, uid: string | undefined,
         await trim(Array.from(new Set([...days, date])).sort());
       }, undefined);
     },
+    async purgeBefore(date) {
+      return safe(async () => {
+        if (!DATE_RE.test(date)) return 0;
+        const days = await indexDays();
+        if (days.length === 0) {
+          const old = await readLegacy();
+          if (!old) return 0;
+          const keep = Object.fromEntries(Object.entries(old.reports).filter(([d]) => d >= date));
+          const removed = Object.keys(old.reports).length - Object.keys(keep).length;
+          if (removed > 0) await kv.set(legacy, { ...old, reports: keep });
+          return removed;
+        }
+        const stale = days.filter((d) => d < date);
+        for (const d of stale) {
+          await kv.del(key(d));
+          await kv.srem(INDEX, d);
+        }
+        return stale.length;
+      }, 0);
+    },
     async putBaseline(baseline) {
       await safe(async () => {
         await ensureV2();

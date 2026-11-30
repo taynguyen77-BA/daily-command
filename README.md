@@ -2,7 +2,7 @@
 
 A Next.js app that turns Jira project data into deterministic delivery intelligence — priorities, risks, decisions, attention queue, personal focus — and, as of V2.2, into stakeholder-ready artifacts (status updates, decision briefs, meeting summaries) you can edit and copy without leaving the app.
 
-**Current version:** V2.54.1
+**Current version:** V2.55
 **Status:** READY WITH LIMITATIONS — see the [V2.2.1 report](docs/RELEASE-NOTES.md#v221--production-completion--deployment-readiness) below for the full breakdown. The two limitations are both environment facts (no Jira credentials, no Anthropic API key configured in this environment), not implementation gaps.
 
 **Version line:** this line drifted stale four times (V2.2.1, V2.9, V2.15, V2.25 — see docs/RELEASE-NOTES.md), so it is now enforced: `package.json` `"version"` is the source of truth (`2.45.0` ↔ `V2.45`) and the test suite fails if this line disagrees with it, or if any `(V2.NN)` heading is newer than it (group `E6 Version line`).
@@ -48,6 +48,8 @@ The most common variables (all optional; the app runs in Demo + Mock AI without 
 | `SLACK_WEBHOOK_URL`, `PERSONAL_JIRA_ACCOUNT_ID` | Mention / assignment notifications; the account the server-side check watches |
 | `CRON_SECRET`, `APP_STATE_SECRET` | Authorise the scheduler and pair a device (also needed to read the full status endpoints) |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server-side state (notify baseline, sync, snapshots) |
+| `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN`, `KV_BACKEND` | Optional Turso (libSQL) store instead of Upstash — see docs/CONFIG.md |
+| `DATA_RETENTION_DAYS` | Server history kept (default 45; `0` = keep everything) |
 | `AUTH_ENABLED` | Team sign-in (off by default) |
 
 ### Feature index
