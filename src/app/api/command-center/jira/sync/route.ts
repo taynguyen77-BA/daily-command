@@ -45,6 +45,7 @@ import { enrichConversations } from "@/lib/command-center/conversation-enrich";
 import { formatJqlSince, computeResumeCursor, isValidCustomFieldId, JIRA_MAX_ISSUES, JIRA_PAGE_SIZE } from "@/lib/command-center/jira/http";
 import { resolveEffectiveProjectKeys } from "@/lib/command-center/jira/project-scope";
 import type { MentionEvent, MyTicketActivity } from "@/lib/command-center/types";
+import { kvBreaker } from "@/lib/server/kv-client";
 
 export const runtime = "nodejs";
 // P2.1 — Vercel function ceiling for the sync (the optional enrichments stop at SYNC_DEADLINE_MS, before it).
@@ -346,6 +347,10 @@ export async function POST(req: Request) {
  * Without an account id (or with neither step configured) the cron makes no Jira call at all.
  * The browser's Sync Now keeps using POST, unchanged.
  */
+/** V2.54 — KV over quota / unreachable: skip this tick quietly (HTTP 200, so the scheduler does not turn red) instead of
+ *  hammering the store; the next tick after the cooldown runs normally. Only ever answered AFTER the caller is authorized. */
+const kvSkipResponse = () => NextResponse.json({ ok: true, cron: true, ran: { notify: false, snapshot: false }, warnings: ["Cloud storage is unavailable (usage limit or outage) — this run was skipped and will resume on its own."], skipped: "kv-unavailable" });
+
 export async function GET(req: Request) {
   const auth = authorizeSyncRequest(req);
   // L4 — sign-in on: CRON_SECRET only, and one run per member (their Jira, stores, Slack, timezone).
@@ -353,6 +358,7 @@ export async function GET(req: Request) {
   if (!auth.ok) {
     return NextResponse.json({ ok: false, error: auth.error, errorKind: "cron-unauthorized" }, { status: auth.status });
   }
+  if (kvBreaker.isOpen()) return kvSkipResponse();
   const config = getJiraConfig();
   if (!config) {
     return NextResponse.json({ ok: false, error: "Jira is not configured on the server.", errorKind: "not-configured" }, { status: 503 });
@@ -389,6 +395,7 @@ async function memberCron(req: Request) {
   const principal = await requestPrincipal(req, { allowCron: true });
   if (principal.kind === "error") return principalError(principal);
   if (principal.kind !== "cron") return NextResponse.json({ ok: false, error: "The cron run needs Authorization: Bearer <CRON_SECRET>.", errorKind: "cron-unauthorized" }, { status: 401 });
+  if (kvBreaker.isOpen()) return kvSkipResponse();
   const directory = userDirectory();
   if (!directory) return NextResponse.json({ ok: false, error: "Sign-in needs Vercel KV.", errorKind: "not-configured" }, { status: 503 });
   const { plans, skipped } = await planCronMembers(directory, process.env, encryptionKey(), authSettings().allowSharedJira, (uid) => createCronProgressStore(uid).get());

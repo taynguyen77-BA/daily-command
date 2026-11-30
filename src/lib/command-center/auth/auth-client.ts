@@ -25,6 +25,8 @@ export interface Me {
   profile: MeProfile;
   options: { allowSharedJira: boolean; teamSlackConfigured: boolean; teamSlackLabel?: string; jiraHost?: string };
   adoptLegacyData: boolean;
+  /** V2.54 — cloud storage could not be read; the app runs on local data and the token's identity. */
+  degraded?: boolean;
 }
 
 export type MeLoad = { kind: "off" } | { kind: "signed-in"; me: Me } | { kind: "signed-out" } | { kind: "misconfigured"; error: string; missing: string[] } | { kind: "error"; error: string };
@@ -39,7 +41,7 @@ export async function loadMe(): Promise<MeLoad> {
     if (res.status === 503) return { kind: "misconfigured", error: json.error ?? "Sign-in is not fully configured.", missing: json.missing ?? [] };
     if (!res.ok) return { kind: "error", error: json.error ?? `HTTP ${res.status}` };
     if (json.authEnabled === false) return { kind: "off" };
-    return { kind: "signed-in", me: { user: json.user!, profile: json.profile!, options: json.options!, adoptLegacyData: json.adoptLegacyData === true } };
+    return { kind: "signed-in", me: { user: json.user!, profile: json.profile!, options: json.options!, adoptLegacyData: json.adoptLegacyData === true, ...(json.degraded === true ? { degraded: true } : {}) } };
   } catch {
     return { kind: "error", error: "Couldn't reach the server." };
   }

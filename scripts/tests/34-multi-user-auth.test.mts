@@ -184,9 +184,9 @@ const dir = createUserDirectory(kv);
   ok(group, !again.ok && again.reason === "disabled", "a disabled user is refused at sign-in");
   await dir.adminUpdate(userIdForEmail("dev@acme.com"), { disabled: false }, settingsOn);
   const nextauth = read("src/lib/server/auth.ts");
-  ok(group, /decision\.ok \? true : `\/signin\?error=\$\{decision\.reason === "disabled" \? "Disabled" : "AccessDenied"\}`/.test(nextauth), "NextAuth's signIn callback uses this gate and lands refusals on /signin with a reason");
+  ok(group, /gateSignIn\(/.test(nextauth) && /r\.ok \? true : `\/signin\?error=\$\{r\.error\}`/.test(nextauth), "NextAuth's signIn callback uses this gate and lands refusals on /signin with a reason");
   const page = read("src/app/signin/page.tsx");
-  ok(group, /AccessDenied: "This email isn't allowed to sign in/.test(page) && /Disabled: "This account has been disabled/.test(page) && /settings\.missing\.map/.test(page), "the sign-in page explains 'not allowed', 'disabled' and a misconfiguration");
+  ok(group, /signInErrorMessage\(/.test(page) && /AccessDenied: "This email isn't allowed to sign in/.test(read("src/lib/command-center/auth/signin-errors.ts")) && /Disabled: "This account has been disabled/.test(read("src/lib/command-center/auth/signin-errors.ts")) && /settings\.missing\.map/.test(page), "the sign-in page explains 'not allowed', 'disabled' and a misconfiguration");
 }
 
 // ===== L3 — encrypted secrets =====

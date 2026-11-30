@@ -3,22 +3,17 @@
 // exact missing variables when sign-in is switched on but not fully configured.
 
 import { readAuthSettings } from "@/lib/command-center/auth/auth-config";
+import { signInErrorMessage } from "@/lib/command-center/auth/signin-errors";
 import { SignInButtons } from "@/components/command-center/SignInButtons";
 
 export const dynamic = "force-dynamic";
-
-const ERRORS: Record<string, string> = {
-  AccessDenied: "This email isn't allowed to sign in. Ask an admin to invite you (or to add your email or domain).",
-  Disabled: "This account has been disabled. Ask an admin.",
-  OAuthAccountNotLinked: "Sign in with the same provider you used before.",
-};
 
 export default async function SignInPage(props: { searchParams: Promise<{ error?: string; callbackUrl?: string }> }) {
   // Next 16 — searchParams is a Promise.
   const searchParams = await props.searchParams;
   const settings = readAuthSettings(process.env);
   const callbackUrl = searchParams.callbackUrl?.startsWith("/") && !searchParams.callbackUrl.startsWith("//") ? searchParams.callbackUrl : "/";
-  const error = searchParams.error ? (ERRORS[searchParams.error] ?? "Sign-in failed. Try again, or ask an admin.") : null;
+  const error = searchParams.error ? signInErrorMessage(searchParams.error) : null;
   return (
     <div className="mx-auto mt-12 max-w-sm rounded-md border border-border bg-surface p-6 text-sm text-text2" data-signin>
       <h1 className="text-lg font-semibold text-text">Sign in to Daily Command</h1>

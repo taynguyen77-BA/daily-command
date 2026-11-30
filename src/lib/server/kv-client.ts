@@ -10,8 +10,12 @@ import "server-only";
 import { Redis } from "@upstash/redis";
 import { createInMemoryKv, kvMget, type KvLike } from "../command-center/kv/kv";
 import { resolveKvCredentials } from "../command-center/kv/kv-credentials";
+import { createKvBreaker, withKvBreaker } from "../command-center/auth/kv-breaker";
 import { withKvMetrics } from "../command-center/kv/kv-metrics";
 import { kvFromRedis, type RedisLike } from "../command-center/kv/redis-adapter";
+
+/** V2.54 — one breaker per server instance: a quota error pauses KV calls for a few minutes (fail fast, no more bandwidth). */
+export const kvBreaker = createKvBreaker();
 
 let client: KvLike | null = null;
 let clientKey = "";
@@ -23,7 +27,7 @@ function realKv(): KvLike {
   if (!client || clientKey !== key) {
     const base = kvFromRedis(new Redis({ url: creds.url, token: creds.token }) as unknown as RedisLike);
     // V2.53 — opt-in bandwidth log; off = the unwrapped client, no overhead.
-    client = process.env.KV_METRICS === "1" ? withKvMetrics(base) : base;
+    client = withKvBreaker(process.env.KV_METRICS === "1" ? withKvMetrics(base) : base, kvBreaker);
     clientKey = key;
   }
   return client;

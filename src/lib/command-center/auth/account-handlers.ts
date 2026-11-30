@@ -25,7 +25,18 @@ const fail = (status: number, error: string): HandlerResult => ({ status, body: 
 const teamSlackConfigured = (env: Env) => !!env.SLACK_WEBHOOK_URL?.trim();
 
 async function meBody(ctx: AccountContext, profile?: UserProfile): Promise<Record<string, unknown>> {
-  const p = profile ?? (await ctx.directory.getProfile(ctx.user.uid));
+  // V2.54 — a KV outage (e.g. over quota) must not stop the member loading the app: default profile + `degraded`.
+  let degraded = false;
+  let p: UserProfile;
+  if (profile) p = profile;
+  else {
+    try {
+      p = await ctx.directory.getProfile(ctx.user.uid);
+    } catch {
+      p = { jira: { mode: "none" }, slack: { mode: "none" }, notifyEnabled: false, dailySnapshotEnabled: false };
+      degraded = true;
+    }
+  }
   let jiraHost: string | undefined;
   try {
     jiraHost = serverJiraBaseUrl(ctx.env) ? new URL(serverJiraBaseUrl(ctx.env)!).host : undefined;
@@ -45,6 +56,7 @@ async function meBody(ctx: AccountContext, profile?: UserProfile): Promise<Recor
     },
     // L5 — only this one person's browser may take over the pre-sign-in local data.
     adoptLegacyData: !!ctx.settings.legacyDataOwner && normalizeEmail(ctx.user.email) === ctx.settings.legacyDataOwner,
+    ...(degraded ? { degraded: true } : {}),
   };
 }
 

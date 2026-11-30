@@ -6,6 +6,7 @@ import { NextResponse } from "next/server";
 import { checkAppStateAuth } from "@/lib/command-center/app-state";
 import { createServerReportStore } from "@/lib/server/server-report-store";
 import { principalError, requestPrincipal, scopeOf } from "@/lib/server/auth";
+import { kvBreaker } from "@/lib/server/kv-client";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ export async function GET(req: Request) {
   // L2/L4 — sign-in on: the signed-in member's own snapshots.
   const p = await requestPrincipal(req, { legacy: auth });
   if (p.kind === "error") return principalError(p);
+  if (kvBreaker.isOpen()) return NextResponse.json({ ok: false, error: "Cloud storage is temporarily unavailable.", errorKind: "kv-unavailable" }, { status: 503, headers: { "Retry-After": "300" } });
   const store = createServerReportStore(scopeOf(p));
   // V2.53 — `?since=YYYY-MM-DD` returns only days from that date on (inclusive, so a day that grew since the client's
   // last pull refreshes). No/invalid `since` = everything, exactly as before; the response shape never changes.

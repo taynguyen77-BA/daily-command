@@ -12,6 +12,10 @@ import { NextResponse } from "next/server";
 import { checkAppStateAuth, isStatusProbe, syncedAppStateSchema, type SyncedAppState } from "@/lib/command-center/app-state";
 import { createAppStateStore, isAppStateStoreConfigured } from "@/lib/server/app-state-store";
 import { principalError, requestPrincipal, scopeOf } from "@/lib/server/auth";
+import { kvBreaker } from "@/lib/server/kv-client";
+
+// V2.54 — while the KV breaker is open (quota / outage) answer 503 instead of a fake "nothing stored" / "saved".
+const kvUnavailable = () => NextResponse.json({ ok: false, error: "Cloud storage is temporarily unavailable.", errorKind: "kv-unavailable" }, { status: 503, headers: { "Retry-After": "300" } });
 
 export const runtime = "nodejs";
 // Same reasoning as jira/status/route.ts and notify/route.ts's GET: without this, Next.js
@@ -38,6 +42,7 @@ export async function GET(req: Request) {
   }
   // V2.52.2 — status checks need only the auth/config answer; never read the (large) blob for them.
   if (isStatusProbe(req.url)) return NextResponse.json({ ok: true, probe: true, state: null });
+  if (kvBreaker.isOpen()) return kvUnavailable();
   const store = createAppStateStore(scopeOf(p));
   // V2.53 — `?knownUpdatedAt=<ISO>`: answer `{ ok, unchanged: true }` without the blob when the caller is current.
   const known = new URL(req.url).searchParams.get("knownUpdatedAt") ?? undefined;
@@ -57,6 +62,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Vercel KV is not configured on this server." }, { status: 503 });
   }
 
+  if (kvBreaker.isOpen()) return kvUnavailable();
   let body: unknown;
   try {
     const text = await req.text();

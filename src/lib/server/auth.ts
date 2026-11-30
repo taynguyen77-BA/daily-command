@@ -13,6 +13,8 @@ import { NextResponse } from "next/server";
 import { readAuthSettings, sessionCookieConfig, userIdForEmail, type AuthSettings } from "../command-center/auth/auth-config";
 import { isSameOrigin, resolvePrincipal, type LegacyAuthResult, type Principal } from "../command-center/auth/principal";
 import type { AccountContext } from "../command-center/auth/account-handlers";
+import { gateSignIn } from "../command-center/auth/sign-in-gate";
+import { resolveSessionUser } from "../command-center/auth/session-user";
 import { createUserDirectory, type UserDirectory, type UserProfile, type UserRecord } from "../command-center/auth/users";
 import { jiraConfigForUser, type UserJiraConfig } from "../command-center/auth/connections";
 import { resolveEncryptionKey } from "../command-center/auth/secret-box";
@@ -68,11 +70,10 @@ export function authOptions(): NextAuthOptions {
     pages: { signIn: "/signin", error: "/signin" },
     callbacks: {
       // The access gate: listed/invited email, not disabled. Refusals land on /signin?error=…
+      // V2.54 — env-listed people get in even when KV is down or over quota (see auth/sign-in-gate.ts).
       async signIn({ user }) {
-        const dir = userDirectory();
-        if (!dir || !user.email) return "/signin?error=AccessDenied";
-        const decision = await dir.signIn(user.email, user.name ?? undefined, authSettings(), new Date());
-        return decision.ok ? true : `/signin?error=${decision.reason === "disabled" ? "Disabled" : "AccessDenied"}`;
+        const r = await gateSignIn({ email: user.email, name: user.name, settings: authSettings(), directory: userDirectory(), now: new Date() });
+        return r.ok ? true : `/signin?error=${r.error}`;
       },
       async jwt({ token, user }) {
         if (user?.email) token.uid = userIdForEmail(user.email);
@@ -89,10 +90,12 @@ export function authOptions(): NextAuthOptions {
 
 async function sessionUser(): Promise<UserRecord | null> {
   const dir = userDirectory();
-  if (!dir) return null;
   const session = await getServerSession(authOptions());
-  const uid = (session?.user as { uid?: string } | undefined)?.uid;
-  return uid ? dir.getUser(uid) : null;
+  const su = session?.user as { uid?: string; email?: string | null; name?: string | null } | undefined;
+  if (!su?.uid) return null;
+  // V2.54 — the signed token is enough for an env-listed person when KV cannot be read.
+  const { user } = await resolveSessionUser({ claims: { uid: su.uid, email: su.email, name: su.name }, settings: authSettings(), getUser: (uid) => (dir ? dir.getUser(uid) : Promise.reject(new Error("no directory"))) });
+  return user;
 }
 
 /** Who is calling. Sign-in off: today's check (pass the route's own result as `legacy`).
@@ -122,7 +125,14 @@ export async function principalJira(p: Exclude<Principal, { kind: "error" }>): P
     const config = getJiraConfig();
     return config ? { ok: true, mode: "server", config } : { ok: false, status: 503, error: "Jira is not configured on the server.", errorKind: "not-configured" };
   }
-  return jiraConfigForUser(p.user.uid, await userProfile(p.user.uid), process.env, encryptionKey(), authSettings().allowSharedJira);
+  let profile: UserProfile;
+  try {
+    profile = await userProfile(p.user.uid);
+  } catch {
+    // V2.54 — the member's Jira token lives in KV; while KV is unreachable say so plainly instead of a bare 500.
+    return { ok: false, status: 503, error: "Cloud storage is temporarily unavailable, so your Jira connection can't be read. Jira sync is paused; your saved data is still here.", errorKind: "not-configured" };
+  }
+  return jiraConfigForUser(p.user.uid, profile, process.env, encryptionKey(), authSettings().allowSharedJira);
 }
 
 /** The uid that scopes this request's server data (undefined = the single-user keys). */

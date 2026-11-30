@@ -96,6 +96,11 @@ export function AuthGate({ shell, children }: { shell: React.ReactNode; children
   return (
     <AuthContext.Provider value={{ me: phase.me, setMe: (next) => setPhase({ kind: "ready", me: next }) }}>
       {shell}
+      {phase.me.degraded && (
+        <p className="mx-auto mt-3 w-full max-w-shell rounded border border-orange/40 bg-orange/10 px-3 py-2 text-xs text-orange sm:px-4" role="status" data-kv-degraded>
+          Cloud storage is unavailable right now (usage limit or outage). You&apos;re signed in and your saved data is here; cross-device sync, server notifications and Jira sync are paused and resume on their own.
+        </p>
+      )}
       <main className="mx-auto w-full max-w-shell px-4 py-6 sm:px-6 md:py-8">{children}</main>
     </AuthContext.Provider>
   );
