@@ -92,6 +92,7 @@ const FILES = [
   "./80-kv-independent-signin.test.mts",
   "./81-jira-while-kv-down.test.mts",
   "./82-turso-adapter.test.mts",
+  "./83-kv-migration.test.mts",
 ];
 
 for (const file of FILES) await import(file);

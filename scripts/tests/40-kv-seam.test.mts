@@ -100,7 +100,9 @@ ok("P2.4 KV contract (Redis adapter)", ["get", "set", "del", "rpush", "lrange", 
   const group = "P2.4 One seam";
   const walk = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : /\.(ts|tsx|mts)$/.test(e.name) ? [path.join(dir, e.name)] : []));
   const importers = [...walk(path.join(root, "src")), ...walk(path.join(root, "scripts"))].filter((f) => /^\s*(import|export)[^\n]*from ["']@upstash\/redis["']|import\(["']@upstash\/redis["']\)|["']@vercel\/kv["']\s*\)|from ["']@vercel\/kv["']/m.test(fs.readFileSync(f, "utf8"))).map((f) => path.relative(root, f));
-  ok(group, JSON.stringify(importers) === JSON.stringify(["src/lib/server/kv-client.ts"]), `only kv-client.ts imports the Redis SDK (${importers.join(", ") || "none"})`);
+  // V2.55 — the one-off migration tool (scripts/kv-migrate-to-turso.mts) reads from Upstash by design; app code still goes through the seam.
+  const appImporters = importers.filter((f) => f !== "scripts/kv-migrate-to-turso.mts");
+  ok(group, JSON.stringify(appImporters) === JSON.stringify(["src/lib/server/kv-client.ts"]), `only kv-client.ts imports the Redis SDK in app code (${appImporters.join(", ") || "none"})`);
   const pkg = JSON.parse(read("package.json")) as { dependencies: Record<string, string> };
   ok(group, !("@vercel/kv" in pkg.dependencies) && "@upstash/redis" in pkg.dependencies, "package.json: @vercel/kv removed, @upstash/redis added");
   ok(group, !fs.existsSync(path.join(root, "node_modules/@vercel/kv")), "@vercel/kv is not installed");
