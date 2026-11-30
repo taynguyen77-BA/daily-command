@@ -60,3 +60,19 @@ const fresh = () => kvFromLibsql(createClient({ url: "file::memory:" }));
   const r = await migrateKv(broken, target, { prefix: "daily-command:" });
   ok(G, r.failed.length === 1 && r.failed[0].key === "daily-command:server-reports:v1" && r.copied.string === 1 && r.verified === false, "one failing key is reported and the rest still migrate; verified is false");
 }
+
+// ---- --skip-existing: importing old data AFTER the new store has been in use must never overwrite newer data
+{
+  const target = fresh();
+  await target.set("daily-command:app-state:v1:u:aaa", { updatedAtIso: "2026-12-05T00:00:00.000Z", newer: true });
+  await target.rpush("daily-command:jira-write-log:v1", { n: 99 });
+  await target.sadd("daily-command:invites:v1", "kept@x.com");
+  const r = await migrateKv(source, target, { prefix: "daily-command:", skipExisting: true });
+  ok(G, (await target.get<{ newer?: boolean }>("daily-command:app-state:v1:u:aaa"))?.newer === true, "skip-existing: a value already in the target is not overwritten");
+  ok(G, JSON.stringify(await target.lrange("daily-command:jira-write-log:v1", 0, -1)) === '[{"n":99}]' && (await target.smembers("daily-command:invites:v1")).join() === "kept@x.com", "skip-existing: an existing list / set is left alone");
+  ok(G, r.skippedExisting === 3, `skip-existing: the three existing keys are counted (${r.skippedExisting})`);
+  ok(G, (await target.get("daily-command:server-reports:v1")) !== null && (await target.lrange("daily-command:ai-usage:v1:2026-11-30", 0, -1)).length === 2, "skip-existing: keys the target lacks are still copied");
+  ok(G, r.verified === true, "skip-existing: verification covers only what was copied");
+  const plain = await migrateKv(source, fresh(), { prefix: "daily-command:" });
+  ok(G, plain.skippedExisting === 0, "without the flag nothing is counted as skipped-existing");
+}

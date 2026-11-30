@@ -39,3 +39,4 @@ next-env.d.ts
 /smoke-report.json
 
 ai-smoke-report.json
+.env*

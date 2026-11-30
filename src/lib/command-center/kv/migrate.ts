@@ -22,14 +22,16 @@ export interface MigrationResult {
   copied: { string: number; list: number; set: number };
   skipped: { key: string; type: string }[];
   failed: { key: string; error: string }[];
+  /** Keys left alone because the target already had them (skipExisting). */
+  skippedExisting: number;
   verified: boolean;
 }
 
-export async function migrateKv(source: MigrationSource, target: KvLike, opts: { prefix?: string; dryRun?: boolean; log?: (line: string) => void } = {}): Promise<MigrationResult> {
+export async function migrateKv(source: MigrationSource, target: KvLike, opts: { prefix?: string; dryRun?: boolean; skipExisting?: boolean; log?: (line: string) => void } = {}): Promise<MigrationResult> {
   const prefix = opts.prefix ?? "daily-command:";
   const dryRun = opts.dryRun === true;
   const log = opts.log ?? (() => undefined);
-  const result: MigrationResult = { prefix, dryRun, copied: { string: 0, list: 0, set: 0 }, skipped: [], failed: [], verified: false };
+  const result: MigrationResult = { prefix, dryRun, copied: { string: 0, list: 0, set: 0 }, skipped: [], failed: [], skippedExisting: 0, verified: false };
   const strings: { key: string; value: unknown }[] = [];
   const counts = new Map<string, number>();
 
@@ -40,6 +42,11 @@ export async function migrateKv(source: MigrationSource, target: KvLike, opts: {
       if (type !== "string" && type !== "list" && type !== "set") {
         result.skipped.push({ key, type });
         log(`skip ${key} (${type})`);
+        continue;
+      }
+      if (opts.skipExisting && (await targetHas(target, key, type))) {
+        result.skippedExisting += 1;
+        log(`kept ${key} (already in the target)`);
         continue;
       }
       const ttl = await source.ttl(key);
@@ -80,4 +87,11 @@ export async function migrateKv(source: MigrationSource, target: KvLike, opts: {
     result.verified = good;
   }
   return result;
+}
+
+/** Whether the target already holds data under `key` (a value, or a non-empty list / set). */
+async function targetHas(target: KvLike, key: string, type: string): Promise<boolean> {
+  if (type === "string") return (await target.get(key)) !== null;
+  if (type === "list") return (await target.lrange(key, 0, 0)).length > 0;
+  return (await target.smembers(key)).length > 0;
 }
