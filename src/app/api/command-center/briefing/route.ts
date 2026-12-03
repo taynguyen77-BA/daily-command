@@ -7,17 +7,35 @@ import { isNotifyStoreConfigured } from "@/lib/command-center/notify-state";
 import { asBriefingPrefs, asBriefingRecord, mergeClientBriefing } from "@/lib/command-center/briefing";
 import { createBriefingStore } from "@/lib/server/briefing-store";
 import { mirrorWho, noStore } from "@/lib/server/mirror-auth";
+import { officeCorsHeaders, officeReadAccess, toOfficeView } from "@/lib/command-center/briefing-office";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const MAX_BODY_CHARS = 100_000;
 
+// O1 — Office (a separate read-only app): OPTIONS preflight, and GET ?view=office (keys and ages only). Logic: briefing-office.ts.
+export async function OPTIONS(req: Request) {
+  return new NextResponse(null, { status: 204, headers: officeCorsHeaders(req.headers.get("origin"), process.env) });
+}
+
 export async function GET(req: Request) {
-  const w = await mirrorWho(req);
-  if (!w.ok) return w.res;
+  const cors = officeCorsHeaders(req.headers.get("origin"), process.env);
+  const viewOffice = new URL(req.url).searchParams.get("view") === "office";
+  const read = officeReadAccess({ authorization: req.headers.get("authorization"), viewOffice, env: process.env });
+  if (read.kind === "deny") return NextResponse.json({ ok: false }, { status: read.status, headers: { ...noStore, ...cors } });
+  let uid: string | undefined;
+  let active = false;
+  if (read.kind === "allow") uid = read.uid;
+  else {
+    const w = await mirrorWho(req);
+    if (!w.ok) return viewOffice ? NextResponse.json({ ok: false }, { status: 401, headers: { ...noStore, ...cors } }) : w.res;
+    uid = w.uid;
+    active = w.active;
+  }
   let record = null;
-  if (isNotifyStoreConfigured()) { try { record = await createBriefingStore(w.uid).get(); } catch { record = null; } }
-  return NextResponse.json({ ok: true, active: w.active, kvConfigured: isNotifyStoreConfigured(), record }, { headers: noStore });
+  if (isNotifyStoreConfigured()) { try { record = await createBriefingStore(uid).get(); } catch { record = null; } }
+  if (viewOffice) return NextResponse.json(toOfficeView(record, isNotifyStoreConfigured()), { headers: { ...noStore, ...cors } });
+  return NextResponse.json({ ok: true, active, kvConfigured: isNotifyStoreConfigured(), record }, { headers: noStore });
 }
 
 export async function POST(req: Request) {

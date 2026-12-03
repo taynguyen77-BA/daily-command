@@ -94,6 +94,7 @@ const FILES = [
   "./82-turso-adapter.test.mts",
   "./83-kv-migration.test.mts",
   "./84-retention.test.mts",
+  "./85-briefing-office.test.mts",
 ];
 
 for (const file of FILES) await import(file);

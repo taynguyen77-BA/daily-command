@@ -131,6 +131,14 @@ Every mutation to a synced field debounces a single `POST` a few seconds later (
 
 **Honesty about the merge model:** the server blob carries exactly one `updatedAtIso`, not one per field — so "per-field where reasonable" (Task 3's own escape hatch) means id-level union for record collections, and "whichever whole side is newer" for scalar preference blocks (UI toggles, identity). True concurrent field-level editing is rare for a single-user tool; this is the documented, honest boundary of that design rather than a fabricated finer-grained merge.
 
+### Office read access (V2.56, optional)
+
+| Variable | Purpose |
+| --- | --- |
+| `BRIEFING_READ_TOKEN` | Long random value (32+ bytes, e.g. `openssl rand -hex 32`). Accepted ONLY as `Authorization: Bearer <value>` on `GET /api/command-center/briefing?view=office`, which returns ticket keys and ages (no text). Unset = closed. Rotate by changing it. Unlike `APP_STATE_SECRET` it cannot read or write synced state or trigger a Jira sync. |
+| `BRIEFING_READ_UID` | Only with team sign-in on: the member whose briefing record the token reads (a bare token has no member). Unset with sign-in on = the token is refused. |
+| `OFFICE_ORIGIN` | The one origin of the Office app (e.g. `https://office.example.com`, no path or trailing slash). That origin alone gets CORS headers (`GET, OPTIONS`, `Authorization`, no credentials) on the briefing route. |
+
 ### Configuring in Vercel
 
 Project Settings → Environment Variables → add the ones you need for the **Production** (and optionally **Preview**) environment, then redeploy. Never commit real values to the repo — `.env*.local` is already git-ignored.
