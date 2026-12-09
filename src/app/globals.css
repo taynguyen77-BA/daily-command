@@ -20,6 +20,10 @@
   ::selection {
     background: rgb(79 124 255 / 0.35);
   }
+  /* Keyboard shortcuts read as keycaps. */
+  kbd {
+    @apply rounded border border-border2 bg-surface2 px-1 font-mono text-xs text-text2;
+  }
   /* Visible keyboard focus everywhere (mouse clicks don't show it). */
   :focus-visible {
     outline: 2px solid #7da0ff;

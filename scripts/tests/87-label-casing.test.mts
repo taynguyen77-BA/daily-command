@@ -53,3 +53,12 @@ const read = (rel: string) => fs.readFileSync(path.resolve(import.meta.dirname, 
   walk(path.resolve(import.meta.dirname, "../../src"));
   ok(g, offenders.length === 0, `section titles are sentence case (still capitalised: ${offenders.slice(0, 6).join(" | ") || "none"})`);
 }
+{
+  const g = "U2 Keycaps and trust dimensions";
+  const css = read("src/app/globals.css");
+  ok(g, /kbd\s*\{[^}]*font-mono[^}]*\}/.test(css) || /kbd\s*\{\s*@apply[^}]*font-mono/.test(css), "keyboard shortcuts are drawn as keycaps (kbd has a style)");
+  const ds = read("src/app/data-settings/page.tsx");
+  ok(g, !/\$\{TRUST_STATUS_STYLE\[entry\.status\]\}`\}>\{entry\.category\}/.test(ds), "a trust dimension's name keeps the text colour (colour only on its status dot)");
+  ok(g, /TRUST_STATUS_DOT\[entry\.status\]/.test(ds), "the status is a dot");
+  ok(g, /sr-only[^<]*\{entry\.status\}/.test(ds), "the status is also in text for screen readers");
+}

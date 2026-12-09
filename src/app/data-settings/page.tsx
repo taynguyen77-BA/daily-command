@@ -663,11 +663,12 @@ function JiraWorkRelevancePolicyPanel({
   );
 }
 
-const TRUST_STATUS_STYLE: Record<TrustDiagnosticStatus, string> = {
-  good: "text-green",
-  warn: "text-yellow",
-  bad: "text-red",
-  info: "text-text3",
+// Colour lives in a small dot; the name keeps the text colour and the status is also written for screen readers.
+const TRUST_STATUS_DOT: Record<TrustDiagnosticStatus, string> = {
+  good: "bg-green",
+  warn: "bg-yellow",
+  bad: "bg-red",
+  info: "bg-text3",
 };
 
 
@@ -913,7 +914,11 @@ export default function DataSettingsPage() {
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {trustDiagnostic.map((entry) => (
             <div key={entry.category} className="rounded-md border border-border bg-surface2 p-3 text-xs">
-              <p className={`font-medium ${TRUST_STATUS_STYLE[entry.status]}`}>{entry.category}</p>
+              <p className="flex items-center gap-2 font-medium text-text">
+                <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${TRUST_STATUS_DOT[entry.status]}`} />
+                {entry.category}
+                <span className="sr-only"> — {entry.status}</span>
+              </p>
               <p className="mt-0.5 text-text2">{entry.answer}</p>
             </div>
           ))}

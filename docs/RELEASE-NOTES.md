@@ -4,6 +4,8 @@ Moved verbatim from README.md in V2.45.0 (C3): every `(V2.NN)` section, the page
 
 ## Round 4: AI call foundation, report narrative, honest labels, self-test coverage (V2.49 · V2.50 · V2.51 · V2.52)
 
+**V2.56.4 — keycaps and calmer trust cards.** `<kbd>` now looks like a keycap (small mono, hairline) wherever shortcuts are listed (My Work, Morning mode); in "Why can't I trust this?" the dimension name keeps the text colour and the good/warn/bad status is a small dot (also read out as text). Test group `U2 Keycaps and trust dimensions` (red first).
+
 **V2.56.3 — labels read as words.** Badges print enum values as words (`High`, `Partially effective`, `Re-escalated`) through `humanizeLabel` instead of capitals; an Attention card no longer shows the default `Active` chip, and its category and "Decision needed" are quiet text, so the relation and the severity are the only chips with colour; sub-section titles are sentence case (names of areas that are in the navigation keep their capitals, a test locks those labels). Test `87-label-casing.test.mts` (red first).
 
 **V2.56.2 — Next best action badge.** Every card showed `#6 TOP` because the badge printed the rule tier (`rank`, 1–6) that several cards share, which read as "sixth". It now shows the place in the list and a plain reason (`1 · Top score`). The ordering and `NbaCard.rank` are unchanged. Test `86-ui-unslop.test.mts` (red first).
