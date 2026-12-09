@@ -62,3 +62,10 @@ const contrast = (a: string, b: string) => {
   ok(g, hits(/transition-all/).length === 0, "no transition-all");
   ok(g, /prefers-reduced-motion/.test(read("src/app/globals.css")), "motion is cut for people who ask for less");
 }
+{
+  const g = "U1 Next best action label";
+  const nba = read("src/components/command-center/NextBestActions.tsx");
+  ok(g, !/#\{card\.rank\}/.test(nba), "the card shows its place in the list, not the rule tier (three Top-score cards all read #6 before)");
+  ok(g, /\{i \+ 1\}/.test(nba), "the place is the list index plus one");
+  ok(g, !/\{card\.kind\}<\/span>/.test(nba), "the kind is shown with a readable name, not the raw code");
+}

@@ -5,13 +5,24 @@
 // Deterministic; an optional one-call-a-day AI narration can phrase the summary when its flag is on.
 
 import { useEffect, useMemo, useState } from "react";
-import { nextBestActions, nbaDeferUntil, type NbaCard } from "@/lib/command-center/next-best-action";
+import { nextBestActions, nbaDeferUntil, type NbaCard, type NbaKind } from "@/lib/command-center/next-best-action";
 import { nbaInputFrom } from "@/lib/command-center/nba-inputs";
 import { deterministicNarration, narrateNextBestActions, type NarrationResult, type NarrationStorage } from "@/lib/command-center/nba-narration";
 import { getAIProvider } from "@/lib/command-center/ai";
 import { checkAiModelStatus } from "@/lib/command-center/ai/claude-provider";
 import type { WhyShouldICareContent } from "@/lib/command-center/why-should-i-care";
 import { Panel, SectionHeading, TrustLabel } from "./ui";
+
+// The card's `rank` is the rule tier (1-6), so several cards share it. The badge shows the place in the
+// list instead, plus the reason the ticket is here in plain words.
+const KIND_LABEL: Record<NbaKind, string> = {
+  REPLY: "Waiting on your reply",
+  OVERDUE: "Overdue",
+  SLIP: "Likely to slip",
+  NUDGE: "Nudge due",
+  RECHECK: "Re-check today",
+  TOP: "Top score",
+};
 import { AiFailureNote } from "./AiFailureNote";
 import { WhyShouldICareDrawer } from "./WhyShouldICareDrawer";
 import { MentionReplyDrafter } from "./MentionReplyDrafter";
@@ -112,14 +123,14 @@ export function NextBestActions({ compact = false }: { compact?: boolean }) {
           )}
           {flagOn && !compact && narration?.failure && <AiFailureNote reason={narration.failure} httpStatus={narration.httpStatus} />}
           <ul className="space-y-3">
-            {cards.map((card) => {
+            {cards.map((card, i) => {
               const rows = card.primary.intent === "nudge" ? followUpRowsFor(card.ticketKey) : [];
               const mention = card.primary.intent === "draft-reply" ? mentionFor(card.ticketKey) : null;
               const w = state.data.workItems.find((x) => x.key === card.ticketKey);
               return (
                 <li key={card.id} data-nba-card={card.kind} data-nba-ticket={card.ticketKey} className="rounded-lg border border-border p-3">
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="rounded border border-border px-2 py-0.5 text-xs text-text3">#{card.rank} {card.kind}</span>
+                    <span className="rounded border border-border px-2 py-0.5 text-xs text-text3">{i + 1} · {KIND_LABEL[card.kind]}</span>
                     <TicketLink ticketKey={card.ticketKey} url={w?.sourceUrl} className="font-mono text-xs text-text3" />
                     <span className="text-text">{card.headline}</span>
                   </div>
