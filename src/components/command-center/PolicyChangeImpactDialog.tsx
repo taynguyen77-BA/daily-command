@@ -69,7 +69,7 @@ export function PolicyChangeImpactDialog({ change, onCancel, onApply }: { change
         </div>
 
         <div className="mt-4 rounded-md border border-border bg-surface2 p-3 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">This change may affect</p>
+          <p className="text-xs font-medium text-text3">This change may affect</p>
           {change.affectedCount === null ? (
             <p className="mt-1 text-yellow">Impact unavailable — could not be calculated from current data.</p>
           ) : (

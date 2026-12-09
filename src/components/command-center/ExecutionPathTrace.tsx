@@ -44,7 +44,7 @@ function TraceRow({
             {label}: <span className="text-text">{detail}</span>
           </span>
           {why && (
-            <button onClick={why.onToggle} aria-expanded={why.open} className="ml-2 text-[11px] link">
+            <button onClick={why.onToggle} aria-expanded={why.open} className="ml-2 text-xs link">
               {why.open ? "Hide why" : "Why?"}
             </button>
           )}
@@ -107,7 +107,7 @@ export function ExecutionPathTrace({
       </button>
       {open && (
         <div className="mt-2 space-y-1 rounded-md border border-border bg-surface2 p-3 text-xs">
-          <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+          <p className="mb-1 flex items-center gap-1 font-medium text-text3">
             <TrustLabel kind="calculated" /> Execution path
           </p>
 

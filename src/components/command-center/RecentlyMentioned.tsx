@@ -34,7 +34,7 @@ function MentionRow({ mention, nowMs, onResolve, onComplete, replied, onReplied 
           {mention.groupCount > 1 && <span className="text-accent2">{mentionGroupLabel(mention.groupCount)}</span>}
           {mention.reactivation && <ReactivatedBadge reactivation={mention.reactivation} now={new Date(nowMs)} />}
           {replied && (
-            <span data-mention-replied={replied.source} className="rounded bg-green/15 px-1.5 py-0.5 text-[10px] font-medium text-green">
+            <span data-mention-replied={replied.source} className="rounded bg-green/15 px-2 py-0.5 text-xs font-medium text-green">
               {replied.source === "jira" ? "✓ You replied in Jira" : "✓ Replied"}
             </span>
           )}

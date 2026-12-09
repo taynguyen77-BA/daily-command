@@ -69,7 +69,7 @@ export function BackupReminderBar() {
     <div className="mx-auto mb-4 w-full max-w-shell px-4 sm:px-6" data-backup-reminder>
       <div className="flex flex-col gap-2 rounded-lg border border-yellow/40 bg-yellow/10 px-4 py-3 text-sm text-text sm:flex-row sm:items-center sm:justify-between" role="status">
         <p>
-          <span className="font-semibold text-yellow">Back up your data.</span>{" "}
+          <span className="font-medium text-yellow">Back up your data.</span>{" "}
           {state.lastBackupAt ? `Last backup: ${new Date(state.lastBackupAt).toLocaleDateString()}.` : "You have never downloaded a backup."} Everything lives only in this browser — cross-device
           sync isn&apos;t on.
         </p>

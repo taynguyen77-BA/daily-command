@@ -144,7 +144,7 @@ export function RiskCard({
         }}
       />
 
-      <div className="mt-2 flex items-center gap-1 text-[10px] text-text3">
+      <div className="mt-2 flex items-center gap-1 text-xs text-text3">
         <TrustLabel kind="calculated" />
         <span>risk level is deterministic; AI content above is on-demand and clearly labeled.</span>
       </div>

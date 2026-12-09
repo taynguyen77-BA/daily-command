@@ -98,7 +98,7 @@ export function PriorityCard({
         <TrustLabel kind="calculated" />
         {item.sourceType === "jira" && item.sourceUrl && <TrustLabel kind="source" />}
       </div>
-      <h3 className="font-display text-base font-semibold leading-snug text-text">{item.title}</h3>
+      <h3 className="font-display text-base font-medium leading-snug text-text">{item.title}</h3>
       <p className="mt-1 text-sm text-text2">{result.reasoning}</p>
       <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-text3">
         <span>Status: {item.status}</span>
@@ -111,7 +111,7 @@ export function PriorityCard({
         {/* V2.2.1 — recommendedAction() below is a plain deterministic template (blocked?
             no owner?), never an AI call; labeling it "calculated" (not "ai-recommendation")
             matches what it actually is. */}
-        <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+        <p className="flex items-center gap-1 text-xs font-medium text-text3">
           <TrustLabel kind="calculated" /> Recommended action
         </p>
         <p className="mt-1 text-sm text-text2">{recommendedAction(item)}</p>

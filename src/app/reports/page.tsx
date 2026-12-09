@@ -52,7 +52,7 @@ function TicketList({ tickets, showAssignee = false, empty = "None.", onReplied 
           {/* The rest of the line, exactly as the plain-text export prints it. */}
           {formatTicketLine({ ...t, key: undefined, url: undefined }, "text", { showAssignee })}
           {onReplied && t.mention && (
-            <button onClick={() => onReplied(t)} title="I've answered this — remove it from 'awaiting my reply'" className="ml-2 rounded border border-border px-1.5 py-0.5 text-[11px] text-text3 hover:border-accent hover:text-text">
+            <button onClick={() => onReplied(t)} title="I've answered this — remove it from 'awaiting my reply'" className="ml-2 rounded border border-border px-2 py-0.5 text-xs text-text3 hover:border-accent hover:text-text">
               Replied
             </button>
           )}
@@ -65,7 +65,7 @@ function TicketList({ tickets, showAssignee = false, empty = "None.", onReplied 
 function Section({ title, tickets, showAssignee, empty, onReplied }: { title: string; tickets: ReportTicket[]; showAssignee?: boolean; empty?: string; onReplied?: (t: ReportTicket) => void }) {
   return (
     <div>
-      <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">
+      <h3 className="mb-1 text-xs font-medium text-text3">
         {title} ({tickets.length})
       </h3>
       <TicketList tickets={tickets} showAssignee={showAssignee} empty={empty} onReplied={onReplied} />
@@ -77,7 +77,7 @@ function Section({ title, tickets, showAssignee, empty, onReplied }: { title: st
 function NeedsDecision({ groups }: { groups: NeedsDecisionGroup[] }) {
   return (
     <div data-needs-decision>
-      <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Needs decision from ({groups.length})</h3>
+      <h3 className="mb-1 text-xs font-medium text-text3">Needs decision from ({groups.length})</h3>
       {groups.length === 0 ? (
         <p className="text-sm text-text3">Nobody — no open decisions.</p>
       ) : (
@@ -98,7 +98,7 @@ function ShareButtons({ subject, render }: { subject: string; render: (format: R
   const [status, setStatus] = useState<string | null>(null);
   const email = emailDraftUrl(subject, render("text"));
   return (
-    <div className="flex flex-wrap items-center gap-1.5" data-report-share>
+    <div className="flex flex-wrap items-center gap-2" data-report-share>
       <button
         className={BTN}
         onClick={async () => {
@@ -121,7 +121,7 @@ function ShareButtons({ subject, render }: { subject: string; render: (format: R
 function CopyButtons({ render, summary }: { render: (format: ReportFormat) => string; summary?: string }) {
   const [copied, setCopied] = useState<ReportFormat | "summary" | null>(null);
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap gap-2">
       {summary && (
         <button
           className={BTN}
@@ -234,7 +234,7 @@ export default function ReportsPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="flex items-center gap-2 text-sm text-text2">
               Day
-              <input type="date" value={date} max={today} onChange={(e) => e.target.value && setDate(e.target.value)} className="rounded border border-border bg-surface px-1.5 py-1 text-xs" />
+              <input type="date" value={date} max={today} onChange={(e) => e.target.value && setDate(e.target.value)} className="rounded border border-border bg-surface px-2 py-1 text-xs" />
             </label>
             <CopyButtons summary={dailyNarrative} render={(format) => renderDailyReport(v, format, { includeTeam, narrative: dailyNarrative })} />
             {state.features.reportExport && <ShareButtons subject={`Daily Report — ${v.date}`} render={(format) => renderDailyReport(v, format, { includeTeam, narrative: dailyNarrative })} />}
@@ -267,13 +267,13 @@ export default function ReportsPage() {
               {v.needsDecisionFrom && <NeedsDecision groups={v.needsDecisionFrom} />}
               {v.decisions.length > 0 && (
                 <div>
-                  <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Decisions ({v.decisions.length})</h3>
+                  <h3 className="mb-1 text-xs font-medium text-text3">Decisions ({v.decisions.length})</h3>
                   <ul className="list-disc pl-5 text-sm text-text2">{v.decisions.map((d, i) => <li key={i}>{d}</li>)}</ul>
                 </div>
               )}
               {includeTeam && (
                 <details>
-                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-text3">Team: done ({v.teamDone.length})</summary>
+                  <summary className="cursor-pointer text-xs font-medium text-text3">Team: done ({v.teamDone.length})</summary>
                   <div className="mt-2">
                     <TicketList tickets={v.teamDone} showAssignee />
                   </div>
@@ -288,14 +288,14 @@ export default function ReportsPage() {
             <div className="flex flex-wrap items-center gap-3 text-sm text-text2">
               <label className="flex items-center gap-2">
                 Week of
-                <input type="date" value={weekAnchor} max={today} onChange={(e) => e.target.value && setWeekAnchor(e.target.value)} className="rounded border border-border bg-surface px-1.5 py-1 text-xs" />
+                <input type="date" value={weekAnchor} max={today} onChange={(e) => e.target.value && setWeekAnchor(e.target.value)} className="rounded border border-border bg-surface px-2 py-1 text-xs" />
               </label>
               <span className="text-xs text-text3">
                 {w.weekStart} → {w.weekEnd} ({w.mode === "calendar" ? "7 days" : "Mon–Fri"})
               </span>
               <label className="flex items-center gap-1 text-xs">
                 Group by
-                <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as WeeklyGroupBy)} className="rounded border border-border bg-surface px-1.5 py-1 text-xs">
+                <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as WeeklyGroupBy)} className="rounded border border-border bg-surface px-2 py-1 text-xs">
                   <option value="project">Project</option>
                   <option value="sprint" disabled={!state.jiraSprintFieldId}>
                     Sprint{state.jiraSprintFieldId ? "" : " (set the sprint field in Data & Settings)"}
@@ -308,8 +308,8 @@ export default function ReportsPage() {
             {state.features.audienceReports && <ReportRewrite key={`w:${w.weekStart}`} report={{ kind: "weekly", view: w }} includeTeam={includeTeam} />}
             {weekInsights && (
               <details data-report-insights className="rounded-md border border-border bg-surface2 p-3">
-                <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-text3">AI insights for this week</summary>
-                <label className="mt-2 flex items-center gap-1.5 text-xs text-text3">
+                <summary className="cursor-pointer text-xs font-medium text-text3">AI insights for this week</summary>
+                <label className="mt-2 flex items-center gap-2 text-xs text-text3">
                   <input type="checkbox" checked={includeInsights} onChange={(e) => setIncludeInsights(e.target.checked)} /> Include in copies
                 </label>
                 <div className="mt-2">
@@ -326,7 +326,7 @@ export default function ReportsPage() {
             {w.missingDays.length > 0 ? ` (missing: ${w.missingDays.join(", ")})` : ""}
           </p>
           <div>
-            <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Done by {w.groupBy} ({w.totals.doneMine})</h3>
+            <h3 className="mb-1 text-xs font-medium text-text3">Done by {w.groupBy} ({w.totals.doneMine})</h3>
             {w.doneGroups.length === 0 ? (
               <p className="text-sm text-text3">None.</p>
             ) : (
@@ -347,13 +347,13 @@ export default function ReportsPage() {
           <Section title="Skipped" tickets={w.skipped} />
           <Section title="New received this week" tickets={w.newReceived} />
           <div>
-            <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Decisions ({w.decisions.length})</h3>
+            <h3 className="mb-1 text-xs font-medium text-text3">Decisions ({w.decisions.length})</h3>
             {w.decisions.length === 0 ? <p className="text-sm text-text3">None.</p> : <ul className="list-disc pl-5 text-sm text-text2">{w.decisions.map((d, i) => <li key={i}>{d}</li>)}</ul>}
           </div>
           <Section title="Next week (open assigned + scheduled re-checks)" tickets={w.nextWeek} />
           {includeTeam && (
             <details>
-              <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-text3">Team: done this week ({w.teamDone.length})</summary>
+              <summary className="cursor-pointer text-xs font-medium text-text3">Team: done this week ({w.teamDone.length})</summary>
               <div className="mt-2">
                 <TicketList tickets={w.teamDone} showAssignee />
               </div>

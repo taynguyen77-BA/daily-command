@@ -81,28 +81,28 @@ export function MeetingNotesActions() {
           {failure && <AiFailureNote reason={failure.reason} httpStatus={failure.httpStatus} />}
           {review.droppedKeys.length > 0 && <p className="text-xs text-orange">Unknown ticket keys dropped (not created): {review.droppedKeys.join(", ")}</p>}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">Decisions ({review.decisions.length})</p>
+            <p className="text-xs font-medium text-text3">Decisions ({review.decisions.length})</p>
             {review.decisions.map((d) => (
               <label key={d.id} className="mt-1 flex items-center gap-2">
                 <input type="checkbox" checked={d.selected} onChange={(e) => patch("decisions", d.id, { selected: e.target.checked })} />
-                <input value={d.title} onChange={(e) => patch("decisions", d.id, { title: e.target.value })} aria-label="Decision" className="flex-1 rounded border border-border bg-surface px-1.5 py-0.5" />
+                <input value={d.title} onChange={(e) => patch("decisions", d.id, { title: e.target.value })} aria-label="Decision" className="flex-1 rounded border border-border bg-surface px-2 py-0.5" />
               </label>
             ))}
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">Action items ({review.actions.length})</p>
+            <p className="text-xs font-medium text-text3">Action items ({review.actions.length})</p>
             {review.actions.map((a) => (
               <div key={a.id} className="mt-1 flex flex-wrap items-center gap-2">
                 <input type="checkbox" aria-label={`Create action ${a.title}`} checked={a.selected} onChange={(e) => patch("actions", a.id, { selected: e.target.checked })} />
-                <input value={a.title} onChange={(e) => patch("actions", a.id, { title: e.target.value })} aria-label="Action" className="min-w-0 flex-1 rounded border border-border bg-surface px-1.5 py-0.5" />
-                <input value={a.owner ?? ""} onChange={(e) => patch("actions", a.id, { owner: e.target.value || undefined })} placeholder="owner" aria-label="Owner" className="w-24 rounded border border-border bg-surface px-1.5 py-0.5" />
+                <input value={a.title} onChange={(e) => patch("actions", a.id, { title: e.target.value })} aria-label="Action" className="min-w-0 flex-1 rounded border border-border bg-surface px-2 py-0.5" />
+                <input value={a.owner ?? ""} onChange={(e) => patch("actions", a.id, { owner: e.target.value || undefined })} placeholder="owner" aria-label="Owner" className="w-24 rounded border border-border bg-surface px-2 py-0.5" />
                 <input type="date" value={a.dueDate ?? ""} onChange={(e) => patch("actions", a.id, { dueDate: e.target.value || undefined })} aria-label="Due" title={a.dueText ? `Notes said: ${a.dueText}` : undefined} className="rounded border border-border bg-surface px-1 py-0.5 text-xs" />
                 {a.relatedTicketKey && <span className="font-mono text-xs text-text3">{a.relatedTicketKey}</span>}
               </div>
             ))}
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">Ticket status changes ({review.statusChanges.length})</p>
+            <p className="text-xs font-medium text-text3">Ticket status changes ({review.statusChanges.length})</p>
             {review.statusChanges.map((c) => (
               <label key={c.id} className="mt-1 flex flex-wrap items-center gap-2">
                 <input type="checkbox" checked={c.selected} onChange={(e) => patch("statusChanges", c.id, { selected: e.target.checked })} />
@@ -114,7 +114,7 @@ export function MeetingNotesActions() {
           </div>
           {review.openQuestions.length > 0 && (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-text3">Open questions</p>
+              <p className="text-xs font-medium text-text3">Open questions</p>
               <ul className="list-disc pl-5 text-text2">{review.openQuestions.map((q, i) => <li key={i}>{q}</li>)}</ul>
             </div>
           )}

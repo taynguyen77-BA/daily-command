@@ -126,7 +126,7 @@ function PrioritiesInner() {
               onChange={setRelationFilter}
               labels={{ ALL: "All", ASSIGNED: "Assigned to you", MENTIONED: "Mentioned you", FOLLOWING: "Following" }}
             />
-            <label className="flex items-center gap-1.5 text-xs text-text3">
+            <label className="flex items-center gap-2 text-xs text-text3">
               <input type="checkbox" checked={myActionItemsOnly} onChange={(e) => store.setMyActionItemsOnly("priorities", e.target.checked)} className="h-3.5 w-3.5" />
               My action items only
             </label>

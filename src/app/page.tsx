@@ -83,7 +83,7 @@ export default function CommandCenterPage() {
 
   // F1 — compact mode: KPI strip + My Work summary + Release, toggled from this header.
   const compactToggle = (
-    <label className="flex items-center gap-1.5 whitespace-nowrap rounded-md border border-border px-2.5 py-1.5 text-xs text-text2 hover:border-border2" data-compact-toggle>
+    <label className="flex items-center gap-2 whitespace-nowrap rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-border2" data-compact-toggle>
       <input type="checkbox" checked={state.commandCenterCompact} onChange={(e) => store.setCommandCenterCompact(e.target.checked)} className="h-3.5 w-3.5 accent-accent" />
       Compact
     </label>
@@ -425,5 +425,5 @@ export default function CommandCenterPage() {
 }
 
 function MorningBriefHeading() {
-  return <h2 className="font-display text-sm uppercase tracking-wide text-text3">Good morning</h2>;
+  return <h2 className="font-display text-sm text-text3">Today</h2>;
 }

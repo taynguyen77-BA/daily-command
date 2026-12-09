@@ -17,6 +17,7 @@ import { commandCenterStore } from "@/lib/command-center/store";
 import { artifactUsageKey } from "@/lib/command-center/usage";
 import type { AiEvaluationResult, ArtifactDraft, ArtifactSegmentKind } from "@/lib/command-center/types";
 import { AiProviderIndicator, ConfidenceTag, Panel, TrustLabel } from "./ui";
+import { WarnIcon } from "@/components/command-center/WarnIcon";
 
 const SEGMENT_KIND_TO_TRUST_LABEL: Record<ArtifactSegmentKind, "calculated" | "evidence" | "ai-draft" | "user-input" | "unknown"> = {
   CALCULATED: "calculated",
@@ -144,7 +145,7 @@ export function ArtifactEditor({
       >
         <div className="mb-1 flex items-center gap-2">
           <TrustLabel kind="calculated" />
-          <span className="text-xs uppercase tracking-wide text-text3">{draft.type.replace(/_/g, " ")}</span>
+          <span className="text-xs text-text3">{draft.type.replace(/_/g, " ")}</span>
         </div>
         <h2 id="artifact-editor-title" className="font-display text-lg text-text">
           {draft.sourceContext}
@@ -171,7 +172,7 @@ export function ArtifactEditor({
             const sectionEvidence = draft.evidence.filter((e) => evidenceIds.has(e.id));
             return (
               <Panel key={s.heading} className="p-3">
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">{s.heading}</p>
+                <p className="mb-1 text-xs font-medium text-text3">{s.heading}</p>
                 <div className="space-y-1">
                   {s.segments.map((sg, i) => (
                     <p key={i} className="flex items-start gap-2 text-sm text-text2">
@@ -205,14 +206,14 @@ export function ArtifactEditor({
 
         <div className="mt-4 border-t border-border pt-4">
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">AI-drafted wording</p>
+            <p className="text-xs font-medium text-text3">AI-drafted wording</p>
             <button onClick={aiDraft ? regenerate : generateAiDraft} disabled={aiLoading} className="btn btn-sm btn-secondary disabled:opacity-50">
               {aiLoading ? "Drafting…" : aiDraft ? "Regenerate" : "Generate AI wording"}
             </button>
           </div>
           {aiDraft && (
             <div className="rounded-md border border-border bg-surface2 p-3 text-xs">
-              <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+              <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                 <TrustLabel kind="ai-draft" />
                 <AiProviderIndicator state={aiDraft.cacheState === "cached" ? "CACHED" : aiDraft.mode === "mock" ? "MOCK_FALLBACK" : "REAL_CLAUDE"} />
               </p>
@@ -241,7 +242,7 @@ export function ArtifactEditor({
         </div>
 
         <div className="mt-4 border-t border-border pt-4">
-          <label htmlFor="artifact-editor-text" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-text3">
+          <label htmlFor="artifact-editor-text" className="mb-1 block text-xs font-medium text-text3">
             Editable draft
           </label>
           <textarea
@@ -256,7 +257,7 @@ export function ArtifactEditor({
           Contains: {trustSummary.calculatedCount > 0 && "✓ Calculated delivery metrics "}
           {trustSummary.evidenceCount > 0 && "✓ Evidence "}
           {(aiDraft || trustSummary.aiDraftCount > 0) && "✓ AI-generated wording "}
-          {(trustSummary.unknownCount > 0) && <span className="text-yellow">⚠ {trustSummary.unknownCount} unknown(s)</span>}
+          {(trustSummary.unknownCount > 0) && <span className="text-yellow"><WarnIcon />{trustSummary.unknownCount} unknown(s)</span>}
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">

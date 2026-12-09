@@ -30,7 +30,7 @@ export function DailyGuidancePanel({ personalFocus, planItems, outcomeScorecard 
     <Panel className="p-4">
       <div className="mb-2 flex items-center gap-2">
         <TrustLabel kind="ai-assessment" />
-        <span className="text-xs uppercase tracking-wide text-text3">AI daily guidance (on-demand)</span>
+        <span className="text-xs text-text3">AI daily guidance (on-demand)</span>
       </div>
       {!result ? (
         <button onClick={generate} disabled={loading} className="btn btn-secondary disabled:opacity-60">
@@ -56,7 +56,7 @@ export function DailyGuidancePanel({ personalFocus, planItems, outcomeScorecard 
               </p>
               {result.evidenceReferences.length > 0 && (
                 <div>
-                  <p className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+                  <p className="mb-1 flex items-center gap-1 text-xs font-medium text-text3">
                     <TrustLabel kind="evidence" /> Evidence references
                   </p>
                   <ul className="space-y-0.5 text-xs text-text2">

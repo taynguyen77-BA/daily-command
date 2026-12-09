@@ -56,7 +56,7 @@ export function MeetingModePanel() {
     <div className="space-y-4 pb-16">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SectionHeading level="page" title="Meeting Mode" subtitle="Before a stand-up or status meeting — six questions, each backed by evidence you can inspect." />
-        <label className="flex items-center gap-1.5 text-xs text-text3">
+        <label className="flex items-center gap-2 text-xs text-text3">
           Meeting scope
           <select
             value={sessionProjectKey}

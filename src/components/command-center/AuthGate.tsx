@@ -81,7 +81,7 @@ export function AuthGate({ shell, children }: { shell: React.ReactNode; children
   if (phase.kind === "message") {
     return (
       <div className="mx-auto max-w-xl p-8 text-sm text-text2" role="alert" data-auth-gate-error>
-        <p className="font-semibold text-text">{phase.title}</p>
+        <p className="font-medium text-text">{phase.title}</p>
         <p className="mt-1">{phase.text}</p>
         {phase.missing && phase.missing.length > 0 && (
           <ul className="mt-2 list-disc pl-5 font-mono text-xs">

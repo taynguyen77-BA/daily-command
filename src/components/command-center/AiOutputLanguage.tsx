@@ -12,7 +12,7 @@ export function AiOutputLanguage() {
   return (
     <label className="flex flex-wrap items-center gap-2 text-sm text-text2" data-ai-output-language>
       AI answer language
-      <select value={lang} onChange={(e) => commandCenterStore.setAiOutputLanguage(e.target.value === "vi" ? "vi" : "en")} className="rounded border border-border bg-surface px-1.5 py-1 text-xs">
+      <select value={lang} onChange={(e) => commandCenterStore.setAiOutputLanguage(e.target.value === "vi" ? "vi" : "en")} className="rounded border border-border bg-surface px-2 py-1 text-xs">
         <option value="en">English</option>
         <option value="vi">Tiếng Việt</option>
       </select>

@@ -40,7 +40,7 @@ function ResultList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <div className="mt-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-text3">{title}</p>
+      <p className="text-xs font-medium text-text3">{title}</p>
       <ul className="mt-0.5 list-disc space-y-0.5 pl-4">
         {items.map((g, i) => (
           <li key={i}>{g}</li>
@@ -97,7 +97,7 @@ export function TicketAiPanel({ item }: { item: WorkItem }) {
     <div data-ticket-ai className="mt-2 rounded-md border border-border bg-surface2 p-3 text-xs text-text2">
       <div className="flex flex-wrap items-center gap-2">
         <TrustLabel kind="ai-assessment" />
-        <span className="font-semibold text-text">Requirement check</span>
+        <span className="font-medium text-text">Requirement check</span>
         {(phase.kind === "idle" || phase.kind === "error" || phase.kind === "done") && (
           <button title={readiness.title} onClick={() => void start(phase.kind === "done")} className="btn btn-sm btn-secondary">
             {phase.kind === "done" ? "Refresh" : "Check requirements"}
@@ -116,7 +116,7 @@ export function TicketAiPanel({ item }: { item: WorkItem }) {
           </p>
           <details className="mt-1">
             <summary className="cursor-pointer text-accent2">What will be sent</summary>
-            <pre className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-[11px]">{describeTicketPayload(phase.input)}</pre>
+            <pre className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-xs">{describeTicketPayload(phase.input)}</pre>
           </details>
           <div className="mt-2 flex gap-2">
             <button

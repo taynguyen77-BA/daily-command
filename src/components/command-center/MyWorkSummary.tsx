@@ -35,8 +35,8 @@ export function MyWorkSummary({ topN = 3 }: { topN?: number }) {
             data-my-work-count={v.id}
             className="group rounded-lg border border-border bg-surface px-3 py-2 transition-colors hover:border-accent/60 hover:bg-surface2"
           >
-            <span className="block truncate text-[11px] font-medium text-text3 group-hover:text-text2">{v.label}</span>
-            <span className={`tabular block text-lg font-semibold leading-6 ${work.counts[v.id] > 0 ? "text-text" : "text-text3"}`}>{work.counts[v.id]}</span>
+            <span className="block truncate text-xs font-medium text-text3 group-hover:text-text2">{v.label}</span>
+            <span className={`tabular block text-lg font-medium leading-6 ${work.counts[v.id] > 0 ? "text-text" : "text-text3"}`}>{work.counts[v.id]}</span>
           </Link>
         ))}
       </div>

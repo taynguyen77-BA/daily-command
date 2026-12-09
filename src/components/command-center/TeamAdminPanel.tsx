@@ -81,7 +81,7 @@ export function TeamAdminPanel() {
         )}
         {team && (
           <div data-team-invites>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">Invites</p>
+            <p className="text-xs font-medium text-text3">Invites</p>
             <ul className="mt-1 flex flex-wrap gap-2">
               {team.invites.length === 0 && <li className="text-text3">None.</li>}
               {team.invites.map((email) => (

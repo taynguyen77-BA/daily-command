@@ -36,7 +36,7 @@ export function FirstSeenBadge({ firstSeenAt, now }: { firstSeenAt?: string; now
     <span
       title={firstSeenAt}
       data-first-seen={fresh ? "today" : "earlier"}
-      className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${fresh ? "bg-accent/15 text-accent2" : "bg-surface2 text-text3"}`}
+      className={`rounded px-2 py-0.5 text-xs font-medium ${fresh ? "bg-accent/15 text-accent2" : "bg-surface2 text-text3"}`}
     >
       First seen: {label}
     </span>

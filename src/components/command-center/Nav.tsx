@@ -294,7 +294,7 @@ export function Nav() {
           entire mobile screen before any real content appeared, and long link labels
           overflowed the viewport width. Collapsed behind a toggle showing the current
           page; the full flat flex-wrap layout is unchanged at md and above. */}
-      <div className="mx-auto flex w-full max-w-shell items-center justify-between gap-2 px-4 py-2.5 sm:px-6 md:hidden">
+      <div className="mx-auto flex w-full max-w-shell items-center justify-between gap-2 px-4 py-3 sm:px-6 md:hidden">
         <span className="text-sm font-medium text-text">{activeLink.label}</span>
         <div className="flex items-center gap-2">
           <SyncJiraHeaderButton />
@@ -318,7 +318,7 @@ export function Nav() {
       </div>
       <div
         id="mobile-nav-links"
-        className={`${open ? "flex" : "hidden"} mx-auto w-full max-w-shell flex-col gap-0.5 px-4 pb-3 sm:px-6 md:flex md:flex-row md:flex-wrap md:items-center md:gap-x-1 md:gap-y-1 md:py-1.5`}
+        className={`${open ? "flex" : "hidden"} mx-auto w-full max-w-shell flex-col gap-0.5 px-4 pb-3 sm:px-6 md:flex md:flex-row md:flex-wrap md:items-center md:gap-x-1 md:gap-y-1 md:py-2`}
       >
         {NAV_GROUPS.map((group, groupIndex) => {
           const groupLinks = group.links.filter((link) => !link.advanced || showAdvanced);
@@ -327,7 +327,7 @@ export function Nav() {
             <div key={group.label} data-nav-group={group.label} className="flex flex-col gap-0.5 md:flex-row md:items-center md:gap-0.5">
               {/* Group names label the mobile menu; on desktop the dividers between groups carry
                   the grouping (names come back on very wide screens) so the bar stays one row. */}
-              <span className="eyebrow px-3 pt-3 md:hidden 2xl:block 2xl:px-1.5 2xl:pt-0">{group.label}</span>
+              <span className="eyebrow px-3 pt-3 md:hidden 2xl:block 2xl:px-2 2xl:pt-0">{group.label}</span>
               {groupLinks.map((link) => {
                 const active = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
                 const badge = link.href === "/my-work" ? myWorkBadge : link.href === "/reminders" ? remindersBadge : 0;
@@ -337,20 +337,20 @@ export function Nav() {
                     href={link.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors md:px-2.5 ${
+                    className={`relative flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors md:px-2 ${
                       active ? "bg-surface2 text-text" : "text-text3 hover:bg-surface2/60 hover:text-text"
                     }`}
                   >
                     {link.label}
                     {badge > 0 && (
-                      <span data-nav-badge title="Unreviewed New tickets + re-checks due today" className="tabular rounded-full bg-accent px-1.5 text-[11px] font-semibold leading-4 text-white">
+                      <span data-nav-badge title="Unreviewed New tickets + re-checks due today" className="tabular rounded bg-accent-strong px-2 font-mono text-xs font-medium leading-4 text-white">
                         {badge}
                       </span>
                     )}
                   </Link>
                 );
               })}
-              {groupIndex < NAV_GROUPS.length - 1 && <span aria-hidden="true" className="hidden h-4 w-px bg-border2 md:mx-1.5 md:block" />}
+              {groupIndex < NAV_GROUPS.length - 1 && <span aria-hidden="true" className="hidden h-4 w-px bg-border2 md:mx-2 md:block" />}
             </div>
           );
         })}

@@ -55,6 +55,7 @@ import { ArtifactEditor } from "@/components/command-center/ArtifactEditor";
 import { ProjectMemoryContent } from "@/components/command-center/ProjectMemoryContent";
 import { TicketLink } from "@/components/command-center/TicketLink";
 import type { ArtifactDraft, ArtifactRecord, JiraConformanceReport, JiraProjectScopeMode, JiraProjectSummary } from "@/lib/command-center/types";
+import { WarnIcon } from "@/components/command-center/WarnIcon";
 
 const PILOT_STATUS_STYLE: Record<PilotReadinessStatus, string> = {
   NOT_TESTED: "text-text3",
@@ -73,7 +74,7 @@ function PilotChecklistRow({ item }: { item: PilotCheckItem }) {
     <div className="rounded-md border border-border bg-surface2 p-3 text-xs">
       <div className="mb-1 flex items-center gap-2">
         <span className="font-medium text-text">{item.label}</span>
-        <span className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${PILOT_STATUS_STYLE[item.status]}`}>{item.status.replace(/_/g, " ")}</span>
+        <span className={`rounded border px-2 py-0.5 text-xs font-medium ${PILOT_STATUS_STYLE[item.status]}`}>{item.status.replace(/_/g, " ")}</span>
       </div>
       <p className="text-text2">{item.what}</p>
       <p className="mt-1 text-text3">Why it matters: {item.whyItMatters}</p>
@@ -244,7 +245,7 @@ function CrossDeviceSyncPanel() {
       )}
 
       {status?.paired && (
-        <button onClick={handleUnpair} className="mt-3 rounded-md border border-border px-3 py-1.5 text-xs text-text2 hover:border-red hover:text-red">
+        <button onClick={handleUnpair} className="mt-3 rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-red hover:text-red">
           Unpair this device
         </button>
       )}
@@ -392,7 +393,7 @@ function JiraProjectScopePanel({
         </div>
 
         {mode === "ALL" && (
-          <p className="rounded-md border border-yellow/30 bg-yellow/5 p-2.5 text-xs text-text2">
+          <p className="rounded-md border border-yellow/30 bg-yellow/5 p-3 text-xs text-text2">
             Daily Command Center will include all discoverable Jira projects. For large Jira environments, Focus Projects is recommended.
           </p>
         )}
@@ -403,7 +404,7 @@ function JiraProjectScopePanel({
             <button
               onClick={openPicker}
               aria-expanded={pickerOpen}
-              className="rounded-md border border-border px-3 py-1.5 text-xs text-text2 hover:border-accent hover:text-text"
+              className="rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-accent hover:text-text"
             >
               {pickerOpen ? "Hide project picker" : `Select projects (${selected.size} selected)`}
             </button>
@@ -417,7 +418,7 @@ function JiraProjectScopePanel({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search projects…"
-                  className="w-full rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-text placeholder:text-text3"
+                  className="w-full rounded-md border border-border bg-surface px-3 py-2 text-xs text-text placeholder:text-text3"
                 />
                 <div className="mt-2 max-h-64 space-y-0.5 overflow-y-auto" role="group" aria-label="Focus project selection">
                   {discoverLoading && <p className="p-2 text-xs text-text3">Discovering Jira projects…</p>}
@@ -449,7 +450,7 @@ function JiraProjectScopePanel({
           {saved && !dirty && <span className="text-xs text-green">Saved</span>}
         </div>
 
-        <div className="rounded-md border border-border bg-surface2 p-2.5 text-xs">
+        <div className="rounded-md border border-border bg-surface2 p-3 text-xs">
           <p className="text-text3">Current scope</p>
           {persisted.mode === "ALL" ? (
             <p className="mt-0.5 text-text">ALL — every discoverable Jira project.</p>
@@ -491,7 +492,7 @@ const COVERAGE_STATE_STYLE: Record<WorkRelevanceCoverageState, string> = {
 
 function CoverageStatBar({ coverage }: { coverage: WorkRelevanceCoverage }) {
   return (
-    <div className="rounded-md border border-border bg-surface p-2.5 text-xs">
+    <div className="rounded-md border border-border bg-surface p-3 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-text2">
           {coverage.observedStatusCount} observed status{coverage.observedStatusCount === 1 ? "" : "es"} · {coverage.classifiedStatusCount} classified · {coverage.unclassifiedStatusCount} unclassified
@@ -502,7 +503,7 @@ function CoverageStatBar({ coverage }: { coverage: WorkRelevanceCoverage }) {
       </div>
       {coverage.state !== "NO_JIRA_DATA" && coverage.state !== "FULLY_CLASSIFIED" && (
         <p className="mt-1 text-text3">
-          ⚠ {coverage.unclassifiedStatusCount} status{coverage.unclassifiedStatusCount === 1 ? "" : "es"} need{coverage.unclassifiedStatusCount === 1 ? "s" : ""} classification
+          <WarnIcon />{coverage.unclassifiedStatusCount} status{coverage.unclassifiedStatusCount === 1 ? "" : "es"} need{coverage.unclassifiedStatusCount === 1 ? "s" : ""} classification
         </p>
       )}
     </div>
@@ -587,7 +588,7 @@ function JiraWorkRelevancePolicyPanel({
         subtitle="A Jira workflow status is delivery/process state, not automatically a task for you. Classify each observed status so Daily Command Center knows the difference — one policy, shared by every Jira project."
       />
       {migrationNotice && (
-        <div className="mb-3 rounded-md border border-accent/40 bg-accent/10 p-2.5 text-xs text-text2">
+        <div className="mb-3 rounded-md border border-accent/40 bg-accent/10 p-3 text-xs text-text2">
           <p>
             Policy was consolidated from {migrationNotice.fromProjectCount} per-project setting{migrationNotice.fromProjectCount === 1 ? "" : "s"} into one shared policy — review below.
           </p>
@@ -606,7 +607,7 @@ function JiraWorkRelevancePolicyPanel({
         </div>
       )}
       {!isFocusedScope && allKnownProjects.length > 1 && (
-        <p className="mb-3 rounded-md border border-yellow/30 bg-yellow/5 p-2.5 text-xs text-text2">
+        <p className="mb-3 rounded-md border border-yellow/30 bg-yellow/5 p-3 text-xs text-text2">
           Your Jira Project Scope is ALL PROJECTS — this panel shows the status vocabulary across every synced project. Consider Focus Projects above to narrow it.
         </p>
       )}
@@ -625,13 +626,13 @@ function JiraWorkRelevancePolicyPanel({
                 if (statuses.length === 0) return null;
                 return (
                   <div key={relevance} className="rounded-md border border-border bg-surface2 p-3">
-                    <p className={`text-xs font-semibold uppercase tracking-wide ${RELEVANCE_SELECT_STYLE[relevance]}`}>
+                    <p className={`text-xs font-medium ${RELEVANCE_SELECT_STYLE[relevance]}`}>
                       {relevance === "UNKNOWN" ? "UNMAPPED" : relevance}
                     </p>
                     <p className="mt-0.5 text-xs text-text3">{WORK_RELEVANCE_EXPLANATIONS[relevance]}</p>
-                    <div className="mt-2 space-y-1.5">
+                    <div className="mt-2 space-y-2">
                       {statuses.map((status) => (
-                        <div key={status} className="flex flex-wrap items-center justify-between gap-2 rounded border border-border bg-surface px-2.5 py-1.5">
+                        <div key={status} className="flex flex-wrap items-center justify-between gap-2 rounded border border-border bg-surface px-3 py-2">
                           <span className="font-mono text-xs text-text">{status}</span>
                           <select
                             value={statusMap[status] ?? "UNKNOWN"}
@@ -910,8 +911,8 @@ export default function DataSettingsPage() {
         <SectionHeading title="Why can't I trust this?" subtitle="A quick, actionable answer for each trust dimension — composed from the signals below, never a separate blended score." />
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {trustDiagnostic.map((entry) => (
-            <div key={entry.category} className="rounded-md border border-border bg-surface2 p-2.5 text-xs">
-              <p className={`font-semibold ${TRUST_STATUS_STYLE[entry.status]}`}>{entry.category}</p>
+            <div key={entry.category} className="rounded-md border border-border bg-surface2 p-3 text-xs">
+              <p className={`font-medium ${TRUST_STATUS_STYLE[entry.status]}`}>{entry.category}</p>
               <p className="mt-0.5 text-text2">{entry.answer}</p>
             </div>
           ))}
@@ -1165,7 +1166,7 @@ export default function DataSettingsPage() {
                   }
                 }}
                 disabled={resetConfirmText !== "RESET"}
-                className="rounded-md bg-red px-3 py-1.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md bg-red px-3 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Reset all data
               </button>
@@ -1174,7 +1175,7 @@ export default function DataSettingsPage() {
                   setConfirmingReset(false);
                   setResetConfirmText("");
                 }}
-                className="rounded-md border border-border px-3 py-1.5 text-sm text-text2"
+                className="rounded-md border border-border px-3 py-2 text-sm text-text2"
               >
                 Cancel
               </button>
@@ -1256,7 +1257,7 @@ export default function DataSettingsPage() {
                     >
                       Yes, connect to Jira
                     </button>
-                    <button onClick={() => setPendingFirstSync(false)} className="rounded-md border border-border px-3 py-1.5 text-xs text-text2 hover:text-text">
+                    <button onClick={() => setPendingFirstSync(false)} className="rounded-md border border-border px-3 py-2 text-xs text-text2 hover:text-text">
                       Cancel
                     </button>
                   </div>
@@ -1273,14 +1274,14 @@ export default function DataSettingsPage() {
                   <button
                     onClick={() => requestSync(true)}
                     disabled={syncing || syncingElsewhere}
-                    className="rounded-md border border-border px-3 py-1.5 text-xs text-text2 hover:border-accent hover:text-text disabled:opacity-60"
+                    className="rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-accent hover:text-text disabled:opacity-60"
                   >
                     Full re-sync
                   </button>
                   {state.dataSource === "jira" && (
                     <button
                       onClick={() => store.disconnectJira()}
-                      className="rounded-md border border-border px-3 py-1.5 text-xs text-text2 hover:border-red hover:text-red"
+                      className="rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-red hover:text-red"
                     >
                       Disconnect
                     </button>
@@ -1308,7 +1309,7 @@ export default function DataSettingsPage() {
                   {sync.warnings && sync.warnings.length > 0 && (
                     <div className="col-span-2 text-yellow sm:col-span-4">
                       {sync.warnings.map((w, i) => (
-                        <p key={i}>⚠ {w}</p>
+                        <p key={i}><WarnIcon />{w}</p>
                       ))}
                     </div>
                   )}
@@ -1348,7 +1349,7 @@ export default function DataSettingsPage() {
           <div className="mt-3 space-y-3 text-sm">
             <p className="text-xs">
               <span
-                className={`rounded border px-1.5 py-0.5 font-mono font-semibold ${
+                className={`rounded border px-2 py-0.5 font-mono font-medium ${
                   conformance.source === "live" ? "border-green/40 text-green" : conformance.source === "live-failed" ? "border-red/40 text-red" : "border-border text-text2"
                 }`}
               >
@@ -1359,23 +1360,23 @@ export default function DataSettingsPage() {
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
               {conformance.jiraHostname && (
-                <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+                <div className="rounded-md border border-border bg-surface2 px-2 py-2">
                   <p className="text-text3">Jira host</p>
                   <p className="font-mono text-text">{conformance.jiraHostname}</p>
                 </div>
               )}
-              <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+              <div className="rounded-md border border-border bg-surface2 px-2 py-2">
                 <p className="text-text3">Projects</p>
                 <p className="font-display text-text">
                   {conformance.projectsDiscovered ?? "—"}
                   {conformance.scopeMode === "FOCUSED" && <span className="ml-1 text-xs text-text3">({conformance.focusedProjectCount ?? 0} in scope)</span>}
                 </p>
               </div>
-              <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+              <div className="rounded-md border border-border bg-surface2 px-2 py-2">
                 <p className="text-text3">Issues</p>
                 <p className="font-display text-text">{conformance.issuesFetched ?? "—"}</p>
               </div>
-              <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+              <div className="rounded-md border border-border bg-surface2 px-2 py-2">
                 <p className="text-text3">Truncated</p>
                 <p className={`font-display ${conformance.truncated ? "text-yellow" : "text-text"}`}>{conformance.truncated === undefined ? "—" : conformance.truncated ? "Yes — results truncated at safety limit" : "No"}</p>
               </div>
@@ -1399,15 +1400,15 @@ export default function DataSettingsPage() {
               ))}
             </div>
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Field quality (code capability)</p>
+              <p className="mb-1 text-xs font-medium text-text3">Field quality (code capability)</p>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[400px] text-xs">
                   <caption className="sr-only">Field quality — per-field support level and detail, a property of this app&apos;s connector code, not of any one sync&apos;s data.</caption>
                   <thead>
                     <tr className="border-b border-border text-left text-text3">
-                      <th scope="col" className="py-1 pr-3 font-semibold">Field</th>
-                      <th scope="col" className="py-1 pr-3 font-semibold">Support level</th>
-                      <th scope="col" className="py-1 font-semibold">Detail</th>
+                      <th scope="col" className="py-1 pr-3 font-medium">Field</th>
+                      <th scope="col" className="py-1 pr-3 font-medium">Support level</th>
+                      <th scope="col" className="py-1 font-medium">Detail</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1424,15 +1425,15 @@ export default function DataSettingsPage() {
             </div>
             {conformance.dataContract && (
               <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Data contract (this sample, {conformance.dataContract.sampleSize} issue(s))</p>
+                <p className="mb-1 text-xs font-medium text-text3">Data contract (this sample, {conformance.dataContract.sampleSize} issue(s))</p>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[400px] text-xs">
                     <caption className="sr-only">Data contract — per-field support level observed on this {conformance.dataContract.sampleSize}-issue sample.</caption>
                     <thead>
                       <tr className="border-b border-border text-left text-text3">
-                        <th scope="col" className="py-1 pr-3 font-semibold">Field</th>
-                        <th scope="col" className="py-1 pr-3 font-semibold">Support level</th>
-                        <th scope="col" className="py-1 font-semibold">Detail</th>
+                        <th scope="col" className="py-1 pr-3 font-medium">Field</th>
+                        <th scope="col" className="py-1 pr-3 font-medium">Support level</th>
+                        <th scope="col" className="py-1 font-medium">Detail</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1450,7 +1451,7 @@ export default function DataSettingsPage() {
             )}
             {conformance.mappingDrift && (
               <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Mapping drift (this sample, {conformance.mappingDrift.sampleSize} issue(s))</p>
+                <p className="mb-1 text-xs font-medium text-text3">Mapping drift (this sample, {conformance.mappingDrift.sampleSize} issue(s))</p>
                 <div className="space-y-2">
                   {conformance.mappingDrift.fields.map((f) => (
                     <div key={f.field} className="overflow-x-auto">
@@ -1459,10 +1460,10 @@ export default function DataSettingsPage() {
                         <caption className="sr-only">Mapping drift for the {f.field} field — observed values, occurrence counts, and mapping confidence.</caption>
                         <thead>
                           <tr className="border-b border-border text-left text-text3">
-                            <th scope="col" className="py-1 pr-3 font-semibold">Observed value</th>
-                            <th scope="col" className="py-1 pr-3 font-semibold">Count</th>
-                            <th scope="col" className="py-1 pr-3 font-semibold">Maps to</th>
-                            <th scope="col" className="py-1 font-semibold">Confidence</th>
+                            <th scope="col" className="py-1 pr-3 font-medium">Observed value</th>
+                            <th scope="col" className="py-1 pr-3 font-medium">Count</th>
+                            <th scope="col" className="py-1 pr-3 font-medium">Maps to</th>
+                            <th scope="col" className="py-1 font-medium">Confidence</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1483,16 +1484,16 @@ export default function DataSettingsPage() {
             )}
             {conformance.shapeDiscovery && conformance.shapeDiscovery.observations.some((o) => o.category !== "EXPECTED") && (
               <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Real data shape discovery — non-EXPECTED observations</p>
+                <p className="mb-1 text-xs font-medium text-text3">Real data shape discovery — non-EXPECTED observations</p>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[400px] text-xs">
                     <caption className="sr-only">Real data shape discovery — field values that were AMBIGUOUS, a NEW_VARIATION, UNSUPPORTED, or a BUG, excluding EXPECTED observations.</caption>
                     <thead>
                       <tr className="border-b border-border text-left text-text3">
-                        <th scope="col" className="py-1 pr-3 font-semibold">Field</th>
-                        <th scope="col" className="py-1 pr-3 font-semibold">Observed value</th>
-                        <th scope="col" className="py-1 pr-3 font-semibold">Category</th>
-                        <th scope="col" className="py-1 font-semibold">Detail</th>
+                        <th scope="col" className="py-1 pr-3 font-medium">Field</th>
+                        <th scope="col" className="py-1 pr-3 font-medium">Observed value</th>
+                        <th scope="col" className="py-1 pr-3 font-medium">Category</th>
+                        <th scope="col" className="py-1 font-medium">Detail</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1568,7 +1569,7 @@ export default function DataSettingsPage() {
         </div>
         {dataHealth.unclassifiedJiraStatusCount !== undefined && workRelevanceCoverage.state !== "NO_JIRA_DATA" && workRelevanceCoverage.state !== "FULLY_CLASSIFIED" && (
           <div className="mt-3 rounded-md border border-border bg-surface2 p-3 text-xs">
-            <p className="font-semibold uppercase tracking-wide text-text3">Jira Work Relevance</p>
+            <p className="font-medium text-text3">Jira Work Relevance</p>
             <p className="mt-1 text-text2">
               {workRelevanceCoverage.coveragePct}% classified — {workRelevanceCoverage.unclassifiedStatusCount} observed status{workRelevanceCoverage.unclassifiedStatusCount === 1 ? "" : "es"} unclassified.
             </p>
@@ -1582,7 +1583,7 @@ export default function DataSettingsPage() {
         )}
         {calibrationHealthState === "REVIEW" && (
           <div className="mt-3 rounded-md border border-border bg-surface2 p-3 text-xs">
-            <p className="font-semibold uppercase tracking-wide text-text3">Work Relevance Calibration</p>
+            <p className="font-medium text-text3">Work Relevance Calibration</p>
             <p className="mt-1 text-text2">Some statuses show behavior worth reviewing — real Action evidence doesn&apos;t line up with the current policy for at least one observed status.</p>
             <button
               onClick={() => document.getElementById("work-relevance-calibration-panel")?.scrollIntoView({ behavior: "smooth", block: "start" })}
@@ -1596,7 +1597,7 @@ export default function DataSettingsPage() {
             "scope score"; a plain fact, styled like the trust-diagnostic rows above. */}
         {state.dataSource === "jira" && (
           <div className="mt-3 rounded-md border border-border bg-surface2 p-3 text-xs">
-            <p className="font-semibold uppercase tracking-wide text-text3">Jira Scope</p>
+            <p className="font-medium text-text3">Jira Scope</p>
             {state.jiraProjectScope.mode === "FOCUSED" ? (
               <p className="mt-1 text-text2">
                 <span className="text-text">FOCUSED</span> — {state.jiraProjectScope.projectKeys.length} of {state.jiraSync.projectsDiscovered ?? "—"} Jira projects selected.
@@ -1614,7 +1615,7 @@ export default function DataSettingsPage() {
         )}
         {dataHealth.remediation && dataHealth.remediation.length > 0 && (
           <div className="mt-4 space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">What to do about it</p>
+            <p className="text-xs font-medium text-text3">What to do about it</p>
             {dataHealth.remediation.map((r, i) => (
               <div key={i} className="rounded-md border border-border bg-surface2 p-3 text-xs">
                 <p className="font-medium text-text">{r.dimension}</p>
@@ -1742,27 +1743,27 @@ export default function DataSettingsPage() {
             live per-call evaluation count can't be honestly computed from trace alone
             without an invasive signature change across every provider method. */}
         <div className="mb-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-6">
-          <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+          <div className="rounded-md border border-border bg-surface2 px-2 py-2">
             <p className="text-text3">Provider</p>
             <p className="font-display text-text">{claudeAvailable ? "Configured" : "Not configured"}</p>
           </div>
-          <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+          <div className="rounded-md border border-border bg-surface2 px-2 py-2">
             <p className="text-text3">Calls today</p>
             <p className="font-display text-text">{aiTraceSummary.callsToday}</p>
           </div>
-          <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+          <div className="rounded-md border border-border bg-surface2 px-2 py-2">
             <p className="text-text3">Cache hits</p>
             <p className="font-display text-text">{cacheStats.hits}</p>
           </div>
-          <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+          <div className="rounded-md border border-border bg-surface2 px-2 py-2">
             <p className="text-text3">Cache misses</p>
             <p className="font-display text-text">{cacheStats.misses}</p>
           </div>
-          <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+          <div className="rounded-md border border-border bg-surface2 px-2 py-2">
             <p className="text-text3">Cached entries</p>
             <p className="font-display text-text">{cachedEntryCount}</p>
           </div>
-          <div className="rounded-md border border-border bg-surface2 px-2 py-1.5">
+          <div className="rounded-md border border-border bg-surface2 px-2 py-2">
             <p className="text-text3">Failed validation</p>
             <p className={`font-display ${aiTraceSummary.failedValidationCount > 0 ? "text-red" : "text-text"}`}>{aiTraceSummary.failedValidationCount}</p>
           </div>
@@ -1785,17 +1786,17 @@ export default function DataSettingsPage() {
         {/* V2.11 §3A — this registry (ai/usage-policy.ts) existed since V2.0 but was never
             surfaced anywhere; a BA/PO debugging "why didn't this AI call re-run" can now see
             each task's real cache duration/trigger/dedupe behavior directly. */}
-        <p className="mb-1 mt-4 text-xs font-semibold uppercase tracking-wide text-text3">AI Usage Policy</p>
+        <p className="mb-1 mt-4 text-xs font-medium text-text3">AI Usage Policy</p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] text-xs">
             <caption className="sr-only">Per-task AI usage policy: trigger, cache duration, max calls per interaction, and in-flight dedupe.</caption>
             <thead>
               <tr className="border-b border-border text-left text-text3">
-                <th scope="col" className="py-1 pr-3 font-semibold">Task</th>
-                <th scope="col" className="py-1 pr-3 font-semibold">Trigger</th>
-                <th scope="col" className="py-1 pr-3 text-right font-semibold">Cache duration</th>
-                <th scope="col" className="py-1 pr-3 text-right font-semibold">Max calls/interaction</th>
-                <th scope="col" className="py-1 font-semibold">Dedupe in-flight</th>
+                <th scope="col" className="py-1 pr-3 font-medium">Task</th>
+                <th scope="col" className="py-1 pr-3 font-medium">Trigger</th>
+                <th scope="col" className="py-1 pr-3 text-right font-medium">Cache duration</th>
+                <th scope="col" className="py-1 pr-3 text-right font-medium">Max calls/interaction</th>
+                <th scope="col" className="py-1 font-medium">Dedupe in-flight</th>
               </tr>
             </thead>
             <tbody>
@@ -1855,7 +1856,7 @@ export default function DataSettingsPage() {
             <button
               onClick={() => setActivityLogExpanded((v) => !v)}
               aria-expanded={activityLogExpanded}
-              className="rounded-md border border-border px-3 py-1.5 text-xs text-text2 hover:border-accent hover:text-text"
+              className="rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-accent hover:text-text"
             >
               {activityLogExpanded ? "Collapse" : "Expand"}
             </button>

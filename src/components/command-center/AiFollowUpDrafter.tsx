@@ -77,13 +77,13 @@ export function AiFollowUpDrafter({ ticketKeys }: { ticketKeys: string[] }) {
                 </p>
                 {m.subject && <p className="text-text3">Subject: {m.subject}</p>}
                 <pre className="mt-1 whitespace-pre-wrap">{m.text}</pre>
-                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                <div className="mt-1 flex flex-wrap items-center gap-2">
                   <button onClick={async () => { await navigator.clipboard.writeText(m.subject ? `${m.subject}\n\n${m.text}` : m.text); note(m.person, "Copied ✓"); }} className="btn btn-sm btn-secondary">
                     Copy
                   </button>
                   {channel === "slack" &&
                     (confirming === m.person ? (
-                      <span className="flex items-center gap-1.5" data-ai-follow-up-confirm>
+                      <span className="flex items-center gap-2" data-ai-follow-up-confirm>
                         Send to the Slack channel configured on the server?
                         <button
                           onClick={async () => {

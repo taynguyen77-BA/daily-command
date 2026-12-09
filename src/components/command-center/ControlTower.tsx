@@ -18,7 +18,7 @@ import { DriftBadge, HeatBadge, MetaPill, Panel, TrajectoryBadge, TrustLabel } f
 function Tile({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 border-l border-border pl-3 first:border-l-0 first:pl-0">
-      <span className="text-[10px] font-semibold uppercase tracking-wide text-text3">{label}</span>
+      <span className="text-xs font-medium text-text3">{label}</span>
       {children}
     </div>
   );
@@ -124,7 +124,7 @@ export function ControlTower({
             {freshness && <span className={freshness === "stale" ? "text-yellow" : freshness === "unknown" ? "text-text3" : "text-text2"}>{FRESHNESS_LABEL[freshness]}</span>}
             {lastSyncedLabel ? ` · ${lastSyncedLabel}` : freshness ? "" : "Live"}
           </p>
-          {(freshness === "stale" || freshness === "aging") && <p className="text-[10px] text-text3">Delivery confidence above is a live calculation — this is about how fresh the underlying data is, not whether delivery is unhealthy.</p>}
+          {(freshness === "stale" || freshness === "aging") && <p className="text-xs text-text3">Delivery confidence above is a live calculation — this is about how fresh the underlying data is, not whether delivery is unhealthy.</p>}
         </Tile>
       </div>
       {(proactive.drift.level === "DRIFTING" || proactive.drift.level === "SEVERE") && (

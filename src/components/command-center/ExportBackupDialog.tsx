@@ -21,7 +21,7 @@ export function ExportBackupDialog({ onDone, onCancel }: { onDone?: () => void; 
   return (
     <div data-export-backup-dialog className="mt-3 rounded-md border border-border bg-surface2 p-3 text-sm">
       <p role="note" className="text-text">
-        <span className="font-semibold text-yellow">Heads-up:</span> {BACKUP_DATA_WARNING}
+        <span className="font-medium text-yellow">Heads-up:</span> {BACKUP_DATA_WARNING}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
         <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Passphrase (optional)" aria-label="Backup passphrase (optional)" autoComplete="new-password" className="w-48 rounded-md border border-border bg-surface px-2 py-1" />

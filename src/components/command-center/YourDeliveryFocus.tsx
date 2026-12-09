@@ -77,7 +77,7 @@ export function YourDeliveryFocus({ personalFocus, compact = false }: { personal
         <Panel className="mt-3 border-orange/30 p-4">
           <div className="mb-1 flex items-center gap-2">
             <TrustLabel kind="calculated" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-orange">Focus Overload</span>
+            <span className="text-xs font-medium text-orange">Focus Overload</span>
           </div>
           <p className="text-sm text-text2">{personalFocus.overload.reason}</p>
           <p className="mt-1 text-xs text-text3">Now what: {personalFocus.overload.nowWhat}</p>
@@ -88,7 +88,7 @@ export function YourDeliveryFocus({ personalFocus, compact = false }: { personal
         <Panel className="mt-3 p-4">
           <div className="mb-1 flex items-center gap-2">
             <TrustLabel kind="calculated" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-text3">Context Switching</span>
+            <span className="text-xs font-medium text-text3">Context Switching</span>
           </div>
           <p className="text-sm text-text2">
             You have {personalFocus.contextSwitch.itemCount} planned item(s) across {personalFocus.contextSwitch.projectCount} project(s).
@@ -98,7 +98,7 @@ export function YourDeliveryFocus({ personalFocus, compact = false }: { personal
       )}
 
       <div className="mt-3">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text3">If you only have 30 minutes</p>
+        <p className="mb-2 text-xs font-medium text-text3">If you only have 30 minutes</p>
         {thirtyMinutePlan.length === 0 ? (
           <Panel className="p-4 text-sm text-text3">No personal focus items fit the next 30 minutes.</Panel>
         ) : (

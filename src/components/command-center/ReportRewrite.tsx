@@ -31,7 +31,7 @@ export function ReportRewrite({ report, includeTeam }: { report: { kind: "daily"
 
   return (
     <div data-report-rewrite className="rounded-md border border-border bg-surface2 p-3 text-sm">
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-2">
         <TrustLabel kind="ai-draft" />
         <span className="text-xs text-text3">Rewrite for…</span>
         {REPORT_AUDIENCES.map((a) => (

@@ -78,7 +78,7 @@ export function ReactivatedBadge({ reactivation, now }: { reactivation: TaskReac
     <span
       data-reactivated={reactivation.reason}
       title={when ? `Reactivated ${when}` : undefined}
-      className="rounded bg-orange/15 px-1.5 py-0.5 text-[10px] font-medium text-orange"
+      className="rounded bg-orange/15 px-2 py-0.5 text-xs font-medium text-orange"
     >
       ↺ Reactivated — {REACTIVATION_COPY[reactivation.reason]}
     </span>
@@ -99,7 +99,7 @@ const STATUS_BADGE: Record<TaskExecutionState["kind"], { label: string; tone: st
 export function TicketStatusBadge({ kind }: { kind: TaskExecutionState["kind"] }) {
   const b = STATUS_BADGE[kind];
   return (
-    <span data-ticket-status={kind} className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-3 tracking-wider ${b.tone}`}>
+    <span data-ticket-status={kind} className={`whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium leading-3 ${b.tone}`}>
       {b.label}
     </span>
   );
@@ -111,7 +111,7 @@ export function SignalChips({ signals }: { signals?: FocusSignal[] }) {
   return (
     <span className="flex flex-wrap gap-1" data-signal-chips={signals.length}>
       {signals.map((s) => (
-        <span key={`${s.kind}:${s.candidateId}`} data-signal={s.kind} className="whitespace-nowrap rounded-md border border-border bg-surface2 px-1.5 py-0.5 text-[10px] font-medium leading-3 text-text2">
+        <span key={`${s.kind}:${s.candidateId}`} data-signal={s.kind} className="whitespace-nowrap rounded-md border border-border bg-surface2 px-2 py-0.5 text-xs font-medium leading-3 text-text2">
           {s.label}
           {(s.count ?? 1) > 1 ? ` ×${s.count}` : ""}
         </span>
@@ -259,7 +259,7 @@ export function TaskReferenceRowView({
   };
 
   return (
-    <Tag data-task-row={ticketKey} data-task-state={k} className={`flex flex-col gap-2 border-b border-border py-2.5 last:border-b-0 ${stacked ? "" : "sm:flex-row sm:items-center sm:justify-between sm:gap-4"}`}>
+    <Tag data-task-row={ticketKey} data-task-state={k} className={`flex flex-col gap-2 border-b border-border py-3 last:border-b-0 ${stacked ? "" : "sm:flex-row sm:items-center sm:justify-between sm:gap-4"}`}>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text3">
           <TicketStatusBadge kind={k} />
@@ -288,7 +288,7 @@ export function TaskReferenceRowView({
       </div>
 
       {actions && k !== "done-in-jira" && (
-        <div className={`flex flex-wrap items-center gap-1.5 ${stacked ? "" : "sm:max-w-[60%] sm:justify-end"}`}>
+        <div className={`flex flex-wrap items-center gap-2 ${stacked ? "" : "sm:max-w-[60%] sm:justify-end"}`}>
           {picker === null && (
             <>
               {url && !hidden.has("open") && (

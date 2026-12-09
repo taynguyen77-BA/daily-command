@@ -131,7 +131,7 @@ export function DecisionAssistant({ item, onClose }: { item: AttentionItem; onCl
       >
         <div className="mb-1 flex items-center gap-2">
           <TrustLabel kind="ai-recommendation" />
-          <span className="text-xs uppercase tracking-wide text-text3">What should I do?</span>
+          <span className="text-xs text-text3">What should I do?</span>
         </div>
         <h2 id="decision-assistant-title" className="font-display text-lg text-text">{item.what}</h2>
         <p className="mt-1 text-sm text-text2">
@@ -149,7 +149,7 @@ export function DecisionAssistant({ item, onClose }: { item: AttentionItem; onCl
             <p className="text-sm text-text2">{result.summary}</p>
 
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text3">Options</p>
+              <p className="mb-2 text-xs font-medium text-text3">Options</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {result.options.map((opt) => (
                   <button
@@ -175,7 +175,7 @@ export function DecisionAssistant({ item, onClose }: { item: AttentionItem; onCl
             </div>
 
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text3">Decision matrix</p>
+              <p className="mb-2 text-xs font-medium text-text3">Decision matrix</p>
               <div className="overflow-x-auto rounded-md border border-border">
                 <table className="w-full min-w-[500px] text-xs">
                   <caption className="sr-only">Decision matrix — delivery impact, risk, dependency impact, and trade-off per option.</caption>

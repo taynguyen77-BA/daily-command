@@ -119,7 +119,7 @@ export function NextBestActions({ compact = false }: { compact?: boolean }) {
               return (
                 <li key={card.id} data-nba-card={card.kind} data-nba-ticket={card.ticketKey} className="rounded-lg border border-border p-3">
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text3">#{card.rank} {card.kind}</span>
+                    <span className="rounded border border-border px-2 py-0.5 text-xs text-text3">#{card.rank} {card.kind}</span>
                     <TicketLink ticketKey={card.ticketKey} url={w?.sourceUrl} className="font-mono text-xs text-text3" />
                     <span className="text-text">{card.headline}</span>
                   </div>

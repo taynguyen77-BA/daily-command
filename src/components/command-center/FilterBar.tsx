@@ -28,7 +28,7 @@ function Select({
     // whole bar to overflow the viewport; the select itself gets a bounded, responsive
     // max-width with text-overflow ellipsis so a long real project/client name (this app
     // sees real Jira names up to ~50 characters) truncates instead of pushing off-screen.
-    <label className="flex min-w-0 items-center gap-1.5 text-xs text-text3">
+    <label className="flex min-w-0 items-center gap-2 text-xs text-text3">
       {label}
       <select
         value={value}

@@ -62,12 +62,12 @@ export function TicketBrief({ ticketKey, workItemUpdated }: { ticketKey: string;
     <div data-ticket-brief={ticketKey} className="mt-1 rounded-md border border-border bg-surface2 p-2 text-xs text-text2">
       <div className="flex flex-wrap items-center gap-2">
         <TrustLabel kind="ai-assessment" />
-        <span className="font-semibold text-text">Brief</span>
+        <span className="font-medium text-text">Brief</span>
         {phase.kind === "shown" && (
           <>
             <span className="text-text3">{phase.stored.mode === "claude" ? "AI" : "Deterministic (AI not used)"} · {phase.stored.createdAt.slice(0, 10)}</span>
             {phase.failure && <AiFailureNote reason={phase.failure.reason} httpStatus={phase.failure.httpStatus} />}
-            {phase.stale && <span data-brief-stale className="rounded bg-orange/15 px-1.5 py-0.5 text-[10px] font-medium text-orange">Updated since brief</span>}
+            {phase.stale && <span data-brief-stale className="rounded bg-orange/15 px-2 py-0.5 text-xs font-medium text-orange">Updated since brief</span>}
             <button onClick={() => void open({ regenerate: true })} className="link text-xs">
               Regenerate
             </button>
@@ -84,7 +84,7 @@ export function TicketBrief({ ticketKey, workItemUpdated }: { ticketKey: string;
           <p className="text-text">First AI use for this project — this is exactly what will be sent. Nothing has been sent yet.</p>
           <details className="mt-1">
             <summary className="cursor-pointer text-accent2">What will be sent</summary>
-            <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-[11px]">{phase.preview}</pre>
+            <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-xs">{phase.preview}</pre>
           </details>
           <div className="mt-1 flex gap-2">
             <button onClick={() => void open({ regenerate: true, previewConfirmed: true })} className="btn btn-sm btn-primary">
@@ -99,16 +99,16 @@ export function TicketBrief({ ticketKey, workItemUpdated }: { ticketKey: string;
       {phase.kind === "shown" && (
         <dl className="mt-1 space-y-1">
           <div>
-            <dt className="font-semibold text-text3">What is asked</dt>
+            <dt className="font-medium text-text3">What is asked</dt>
             <dd>{phase.stored.brief.whatIsAsked}</dd>
           </div>
           <div>
-            <dt className="font-semibold text-text3">Current state</dt>
+            <dt className="font-medium text-text3">Current state</dt>
             <dd>{phase.stored.brief.currentState}</dd>
           </div>
           {phase.stored.brief.waitingOn.length > 0 && (
             <div>
-              <dt className="font-semibold text-text3">Waiting on</dt>
+              <dt className="font-medium text-text3">Waiting on</dt>
               <dd>
                 <ul className="list-disc pl-4">
                   {phase.stored.brief.waitingOn.map((w, i) => (
@@ -122,7 +122,7 @@ export function TicketBrief({ ticketKey, workItemUpdated }: { ticketKey: string;
           )}
           {phase.stored.brief.openQuestions.length > 0 && (
             <div>
-              <dt className="font-semibold text-text3">Open questions</dt>
+              <dt className="font-medium text-text3">Open questions</dt>
               <dd>
                 <ul className="list-disc pl-4">
                   {phase.stored.brief.openQuestions.map((q, i) => (
@@ -133,7 +133,7 @@ export function TicketBrief({ ticketKey, workItemUpdated }: { ticketKey: string;
             </div>
           )}
           <div>
-            <dt className="font-semibold text-text3">Suggested next step</dt>
+            <dt className="font-medium text-text3">Suggested next step</dt>
             <dd>{phase.stored.brief.suggestedNextStep}</dd>
           </div>
           {phase.stored.brief.suggestedStatus && (

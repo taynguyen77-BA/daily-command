@@ -20,6 +20,7 @@ import { WhyShouldICareDrawer } from "./WhyShouldICareDrawer";
 import { AskClaudeAbout } from "./AskClaudeAbout";
 import { RelatedTickets } from "./TaskReferenceRow";
 import { ArtifactEditor } from "./ArtifactEditor";
+import { WarnIcon } from "@/components/command-center/WarnIcon";
 
 const OUTCOME_CLASSES: DecisionEffectivenessClass[] = ["EFFECTIVE", "PARTIALLY_EFFECTIVE", "INEFFECTIVE", "UNKNOWN"];
 
@@ -54,7 +55,7 @@ function ConflictAssessment({ conflict }: { conflict: DecisionConflictCandidate 
         </button>
       ) : (
         <div>
-          <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+          <p className="mb-1 flex items-center gap-1 font-medium text-text3">
             <TrustLabel kind="ai-assessment" /> AI assessment
             {cacheState && <AiProviderIndicator state={cacheState === "cached" ? "CACHED" : mode === "mock" ? "MOCK_FALLBACK" : "REAL_CLAUDE"} />}
           </p>
@@ -149,12 +150,12 @@ export function DecisionCard({
       {conflict && (
         <div className="mt-3 rounded-md border border-orange/30 bg-orange/10 p-3">
           <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="text-xs font-medium text-orange hover:underline">
-            {open ? "Hide" : "⚠ Potential conflict detected — why am I seeing this?"}
+            {open ? "Hide" : <><WarnIcon />Potential conflict detected — why am I seeing this?</>}
           </button>
           {open && (
             <div className="mt-2 space-y-2 text-xs">
               <div>
-                <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+                <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                   <TrustLabel kind="calculated" /> Evidence
                 </p>
                 <ul className="space-y-0.5 text-text2">
@@ -193,7 +194,7 @@ export function DecisionCard({
         <div className="mt-3 rounded-md border border-border bg-surface2 p-3">
           <div className="mb-1 flex items-center gap-2">
             <TrustLabel kind="calculated" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-text3">Outcome check</span>
+            <span className="text-xs font-medium text-text3">Outcome check</span>
             <DecisionEffectivenessBadge classification={effectiveness.classification} />
           </div>
           <ul className="mt-1 space-y-0.5 text-xs text-text2">
@@ -207,7 +208,7 @@ export function DecisionCard({
               <button
                 key={c}
                 onClick={() => commandCenterStore.confirmDecisionOutcome(decision.id, c)}
-                className="rounded border border-border px-2 py-1 text-[11px] text-text2 hover:border-accent hover:text-text"
+                className="rounded border border-border px-2 py-1 text-xs text-text2 hover:border-accent hover:text-text"
               >
                 {c.replace(/_/g, " ")}
               </button>

@@ -100,19 +100,19 @@ export function TakeActionPanel({
         )}
 
         <section className="mb-4">
-          <h3 className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+          <h3 className="mb-1 flex items-center gap-1 text-xs font-medium text-text3">
             <TrustLabel kind="calculated" /> Recommended next step
           </h3>
           <p className="text-sm text-text2">{recommendedStep}</p>
         </section>
 
         <section className="mb-4">
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Why</h3>
+          <h3 className="mb-1 text-xs font-medium text-text3">Why</h3>
           <p className="text-sm text-text2">{result?.reasoning ?? "No scoring data available."}</p>
         </section>
 
         <section className="mb-4">
-          <h3 className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+          <h3 className="mb-1 flex items-center gap-1 text-xs font-medium text-text3">
             <TrustLabel kind="ai-recommendation" /> Suggested communication
             {messageMode && <AiProviderIndicator state={messageMode === "mock" ? "MOCK_FALLBACK" : "REAL_CLAUDE"} />}
           </h3>
@@ -169,10 +169,10 @@ export function TakeActionPanel({
           >
             {handled ? "Handled ✓" : "Mark as handled"}
           </button>
-          <button onClick={onClose} className="rounded-md px-3 py-1.5 text-sm text-text3 hover:text-text2">
+          <button onClick={onClose} className="rounded-md px-3 py-2 text-sm text-text3 hover:text-text2">
             Snooze
           </button>
-          <button onClick={onClose} className="rounded-md px-3 py-1.5 text-sm text-text3 hover:text-text2">
+          <button onClick={onClose} className="rounded-md px-3 py-2 text-sm text-text3 hover:text-text2">
             Close
           </button>
         </div>

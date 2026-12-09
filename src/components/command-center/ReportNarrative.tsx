@@ -70,7 +70,7 @@ export function ReportNarrative({ report, compact = false, onText }: { report: N
   return (
     <div data-report-narrative data-narrative-source={trust} className="rounded-md border border-border bg-surface2 px-3 py-2">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-text3">Summary</h3>
+        <h3 className="text-xs font-medium text-text3">Summary</h3>
         <TrustLabel kind={trust} />
         <span className="ml-auto flex flex-wrap items-center gap-1">
           <button className={seg(style === "standup")} onClick={() => setPrefs({ style: "standup" })}>Standup</button>

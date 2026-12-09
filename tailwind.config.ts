@@ -18,6 +18,8 @@ const config: Config = {
         text3: "#8790a1",
         accent: "#4f7cff",
         accent2: "#7da0ff",
+        // Solid fill behind white text (5.4:1). `accent` stays for borders, rings and tints.
+        "accent-strong": "#3a60dc",
         green: "#3ccb91",
         red: "#f06478",
         orange: "#f2994a",
@@ -28,6 +30,8 @@ const config: Config = {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
+      // Radius by size: controls 8, cards 12, panels 16 (inner radius = outer minus padding, never under 4).
+      borderRadius: { DEFAULT: "4px", md: "8px", lg: "12px", xl: "16px", "2xl": "20px" },
       maxWidth: {
         // One container for header, nav and page content, so every edge lines up.
         shell: "84rem",

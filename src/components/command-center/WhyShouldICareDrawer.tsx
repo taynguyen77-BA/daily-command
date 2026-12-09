@@ -65,7 +65,7 @@ export function WhyShouldICareDrawer({
       {open && (
         <div className="mt-2 space-y-3 rounded-md border border-border bg-surface2 p-3 text-xs">
           <section>
-            <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 font-medium text-text3">
               <TrustLabel kind="calculated" /> Fact
             </p>
             <ul className="space-y-0.5 text-text2">
@@ -74,14 +74,14 @@ export function WhyShouldICareDrawer({
           </section>
 
           <section>
-            <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 font-medium text-text3">
               <TrustLabel kind="calculated" /> Signal
             </p>
             <p className="text-text2">{content.signal}</p>
           </section>
 
           <section>
-            <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 font-medium text-text3">
               <TrustLabel kind="calculated" /> Impact if nothing changes
             </p>
             <p className="text-text2">{content.impact.unresolvedSignal}</p>
@@ -89,7 +89,7 @@ export function WhyShouldICareDrawer({
           </section>
 
           <section>
-            <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 font-medium text-text3">
               <TrustLabel kind="calculated" /> Unknown
             </p>
             <ul className="space-y-0.5 text-text2">
@@ -98,7 +98,7 @@ export function WhyShouldICareDrawer({
           </section>
 
           <section>
-            <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 font-medium text-text3">
               <TrustLabel kind="calculated" /> Next move
             </p>
             <p className="text-text2">{content.nextMove}</p>
@@ -106,7 +106,7 @@ export function WhyShouldICareDrawer({
 
           {content.evidence.length > 0 && (
             <section>
-              <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+              <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                 <TrustLabel kind="evidence" /> Evidence
               </p>
               <ul className="space-y-0.5 text-text2">
@@ -133,7 +133,7 @@ export function WhyShouldICareDrawer({
                 </button>
               ) : (
                 <div>
-                  <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+                  <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                     <TrustLabel kind="ai-recommendation" /> AI recommendation
                     <AiProviderIndicator state={ai.cacheState === "cached" ? "CACHED" : ai.mode === "mock" ? "MOCK_FALLBACK" : "REAL_CLAUDE"} />
                   </p>

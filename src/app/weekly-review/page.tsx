@@ -25,7 +25,7 @@ function renderReview(text: string) {
         const header = headerLine.replace(/^##\s*/, "").trim();
         return (
           <div key={i}>
-            <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">{header || "Summary"}</h3>
+            <h3 className="mb-1 text-xs font-medium text-text3">{header || "Summary"}</h3>
             <p className="whitespace-pre-wrap text-sm text-text2">{rest.join("\n").trim()}</p>
           </div>
         );
@@ -151,7 +151,7 @@ export default function WeeklyReviewPage() {
               leaving two same-looking numbers to silently disagree. This one is the frozen,
               append-only completion record for each calendar day this range actually has a
               Daily Report for (never re-derived from today's live ticket/action state). */}
-          <p className="mt-2 text-[11px] text-text3">
+          <p className="mt-2 text-xs text-text3">
             From {weeklyReport.dateRange[0]} to {weeklyReport.dateRange[weeklyReport.dateRange.length - 1]} — recorded completion events on the day they happened, frozen at Close Day. Distinct from DELIVERY&apos;s live count below.
           </p>
           {weeklyReport.byProject.length > 0 && (
@@ -189,7 +189,7 @@ export default function WeeklyReviewPage() {
             <div className="space-y-3">
               {clientReport.clients.map((client) => (
                 <div key={client.clientName}>
-                  <p className="text-sm font-semibold text-text">{client.clientName}</p>
+                  <p className="text-sm font-medium text-text">{client.clientName}</p>
                   <ul className="mt-1 space-y-0.5 pl-3 text-xs text-text2">
                     {client.projects.map((p) => (
                       <li key={p.projectName}>
@@ -228,7 +228,7 @@ export default function WeeklyReviewPage() {
                 actual stored snapshot history (which can be shorter or longer than a fixed
                 7-day range — see "hasEnoughHistory" above), not a frozen daily record. The two
                 sections can legitimately disagree; this is not a bug in either one. */}
-            <p className="mt-2 text-[11px] text-text3">
+            <p className="mt-2 text-xs text-text3">
               Live count over the last {facts.windowDays} day(s) of stored snapshot history — recomputed from today&apos;s ticket/action state, not frozen at the time of completion. Distinct from WEEKLY REPORT&apos;s recorded-events count above.
             </p>
             {facts.recurringRisks.length > 0 && (
@@ -244,7 +244,7 @@ export default function WeeklyReviewPage() {
                 <button
                   onClick={generate}
                   disabled={loading}
-                  className="rounded-md border border-border px-3 py-1.5 text-xs font-medium text-accent2 hover:border-accent hover:text-text disabled:opacity-60"
+                  className="rounded-md border border-border px-3 py-2 text-xs font-medium text-accent2 hover:border-accent hover:text-text disabled:opacity-60"
                 >
                   {loading ? "Generating…" : "Generate AI narrative"}
                 </button>
@@ -282,7 +282,7 @@ export default function WeeklyReviewPage() {
             {/* V2.21 §11 — a third, independent evidence source (Personal Plan items you
                 explicitly planned — not every Action or memory event), so this "Completed"
                 count is expected to differ from both counts above too. */}
-            <p className="mt-2 text-[11px] text-text3">
+            <p className="mt-2 text-xs text-text3">
               Personal Plan items you explicitly planned and completed this window — a narrower population than either count above, which is expected.
             </p>
             <p className="mt-3 text-sm text-text2">
@@ -291,7 +291,7 @@ export default function WeeklyReviewPage() {
 
             {personalReview.stillRelevantSkipped.length > 0 && (
               <div className="mt-3 border-t border-border pt-3">
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Skipped — still relevant</p>
+                <p className="mb-1 text-xs font-medium text-text3">Skipped — still relevant</p>
                 <ul className="space-y-0.5 text-sm text-text2">
                   {personalReview.stillRelevantSkipped.map((s, i) => (
                     <li key={i}>{s.title}</li>

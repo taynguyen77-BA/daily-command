@@ -52,7 +52,7 @@ export function BaRequirementCheck({ ticketKey, workItemUpdated }: { ticketKey: 
     <div data-ba-check={ticketKey} className="mt-1 rounded-md border border-border bg-surface2 p-2 text-xs text-text2">
       <div className="flex flex-wrap items-center gap-2">
         <TrustLabel kind="ai-assessment" />
-        <span className="font-semibold text-text">Requirement check</span>
+        <span className="font-medium text-text">Requirement check</span>
         {phase.kind === "done" && <span className="text-text3">{phase.mode === "claude" ? "AI (deep)" : "Deterministic (AI not used)"}</span>}
         {phase.kind === "done" && phase.failure && <AiFailureNote reason={phase.failure.reason} httpStatus={phase.failure.httpStatus} />}
         <button onClick={() => setPhase({ kind: "closed" })} className="ml-auto text-text3 hover:text-text" aria-label="Close requirement check">
@@ -66,7 +66,7 @@ export function BaRequirementCheck({ ticketKey, workItemUpdated }: { ticketKey: 
           <p className="text-text">First AI use for this project — this is exactly what will be sent. Nothing has been sent yet.</p>
           <details className="mt-1">
             <summary className="cursor-pointer text-accent2">What will be sent</summary>
-            <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-[11px]">{phase.preview}</pre>
+            <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-xs">{phase.preview}</pre>
           </details>
           <button onClick={() => void run(true)} className="btn btn-sm btn-primary mt-1">
             Send
@@ -76,7 +76,7 @@ export function BaRequirementCheck({ ticketKey, workItemUpdated }: { ticketKey: 
       {phase.kind === "done" && (
         <div className="mt-1 space-y-2">
           <div>
-            <p className="font-semibold text-text3">Acceptance criteria</p>
+            <p className="font-medium text-text3">Acceptance criteria</p>
             {(Object.keys(CATEGORY) as (keyof typeof CATEGORY)[]).map((cat) => {
               const items = phase.result.acceptanceCriteria.filter((a) => a.category === cat);
               if (!items.length) return null;
@@ -85,14 +85,14 @@ export function BaRequirementCheck({ ticketKey, workItemUpdated }: { ticketKey: 
                   <p className="text-text3">{CATEGORY[cat]}</p>
                   <ul className="space-y-0.5">
                     {items.map((a, i) => (
-                      <li key={i} data-ac-source={a.source.kind} className="flex gap-1.5">
+                      <li key={i} data-ac-source={a.source.kind} className="flex gap-2">
                         <span aria-hidden="true">☐</span>
                         <span>
                           {a.text}{" "}
                           {a.source.kind === "assumption" ? (
-                            <span className="rounded bg-orange/15 px-1 text-[10px] text-orange">assumption</span>
+                            <span className="rounded bg-orange/15 px-1 text-xs text-orange">assumption</span>
                           ) : (
-                            <span className="text-[10px] text-text3" title={a.source.quote}>
+                            <span className="text-xs text-text3" title={a.source.quote}>
                               ({a.source.kind})
                             </span>
                           )}
@@ -106,7 +106,7 @@ export function BaRequirementCheck({ ticketKey, workItemUpdated }: { ticketKey: 
           </div>
           {phase.result.questionsByStakeholder.length > 0 && (
             <div>
-              <p className="font-semibold text-text3">Clarification questions</p>
+              <p className="font-medium text-text3">Clarification questions</p>
               {phase.result.questionsByStakeholder.map((g) => (
                 <div key={g.stakeholder} className="mt-0.5">
                   <p className="text-text">{g.stakeholder}</p>
@@ -121,13 +121,13 @@ export function BaRequirementCheck({ ticketKey, workItemUpdated }: { ticketKey: 
           )}
           {phase.result.missingInformation.length > 0 && (
             <div>
-              <p className="font-semibold text-text3">Missing information</p>
+              <p className="font-medium text-text3">Missing information</p>
               <ul className="list-disc pl-4">{phase.result.missingInformation.map((m, i) => <li key={i}>{m}</li>)}</ul>
             </div>
           )}
           {phase.result.risks.length > 0 && (
             <div>
-              <p className="font-semibold text-text3">Risks</p>
+              <p className="font-medium text-text3">Risks</p>
               <ul className="list-disc pl-4">{phase.result.risks.map((m, i) => <li key={i}>{m}</li>)}</ul>
             </div>
           )}

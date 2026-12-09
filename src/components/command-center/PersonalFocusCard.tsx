@@ -79,7 +79,7 @@ export function PersonalFocusCard({
           logic, nothing computed here that personal-focus.ts didn't already compute. */}
       {(candidate.category === "DO_NOW" || candidate.category === "DO_TODAY") && (
         <div className="mt-2 rounded-md border border-border bg-surface2 p-2 text-xs">
-          <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+          <p className="mb-1 flex items-center gap-1 font-medium text-text3">
             <TrustLabel kind="calculated" /> Why this is here
           </p>
           <dl className="space-y-0.5 text-text2">

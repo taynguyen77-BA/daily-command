@@ -6,17 +6,11 @@ import { useCommandCenter } from "./use-command-center";
 import { BackupReminderBar } from "./BackupReminder";
 import { JiraWriteBackPrompt } from "./JiraWriteBackPrompt";
 import { UserMenu } from "./UserMenu";
+import { WarnIcon } from "./WarnIcon";
 import { ServerCheckChip } from "./ServerCheckChip";
 import { ensurePersistentStorage } from "@/lib/command-center/storage-persistence";
 import { computeFreshness, FRESHNESS_LABEL } from "@/lib/command-center/freshness";
 import { JIRA_ERROR_HELP } from "@/lib/command-center/jira/error-help";
-
-function greeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-}
 
 const SOURCE_LABEL: Record<string, string> = { demo: "Demo", "local-import": "Local Import", jira: "Jira" };
 
@@ -27,7 +21,7 @@ function DataSourceBadge() {
 
   const label = SOURCE_LABEL[state.dataSource] ?? state.dataSource;
   if (state.dataSource !== "jira") {
-    return <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] text-text3"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-text3" />Data source: {label}</span>;
+    return <span className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1 text-xs text-text3"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-text3" />{label}</span>;
   }
 
   const freshness = computeFreshness(state.jiraSync.lastSyncCompletedAt);
@@ -43,15 +37,15 @@ function DataSourceBadge() {
       ? "Sync failed"
       : "Not synced";
   return (
-    <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] text-text3">
-      <span className="inline-flex items-center gap-1.5">
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md border border-border bg-surface px-3 py-1 text-xs text-text3">
+      <span className="inline-flex items-center gap-2">
         <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${state.jiraSync.lastSyncStatus === "success" ? "bg-green" : state.jiraSync.lastSyncStatus === "failed" ? "bg-red" : "bg-yellow"}`} />
-        Data source: {label}
+        {label}
       </span>
       <span>·</span>
-      <span>Last synced: {time}</span>
+      <span>Synced {time}</span>
       <span>·</span>
-      <span>Status: {statusLabel}</span>
+      <span>{statusLabel}</span>
       <span>{FRESHNESS_LABEL[freshness]}</span>
     </span>
   );
@@ -93,7 +87,7 @@ function SyncFailedBanner() {
 
   return (
     <div className="mx-auto mb-4 w-full max-w-shell px-4 sm:px-6"><div className="rounded-lg border border-red/40 bg-red/10 px-4 py-3 text-sm text-text" role="alert">
-      <p className="font-semibold text-red">⚠ Jira sync is failing — what you see may be missing recent tickets.</p>
+      <p className="font-medium text-red"><WarnIcon />Jira sync is failing — what you see may be missing recent tickets.</p>
       <p className="mt-1 text-text2">
         {staleLabel} {state.jiraSync.lastSyncError ?? "The last sync attempt failed."}{" "}
         {state.jiraSync.lastSyncErrorKind && JIRA_ERROR_HELP[state.jiraSync.lastSyncErrorKind]}
@@ -117,14 +111,10 @@ export function Header() {
     <>
       <header className="mx-auto flex w-full max-w-shell flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pb-3 pt-4 sm:px-6 md:pt-5">
         <div className="flex min-w-0 items-center gap-3">
-          <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/15 text-sm font-bold text-accent2 ring-1 ring-inset ring-accent/30">
-            CC
-          </span>
           <div className="min-w-0">
-            <h1 className="truncate font-display text-[15px] font-semibold tracking-tight text-text sm:text-base">BA/PO/PM Command Center</h1>
+            <h1 className="truncate font-display text-[15px] font-medium tracking-tight text-text sm:text-base">BA/PO/PM Command Center</h1>
             <p className="truncate text-xs text-text3">
               {today}
-              <span className="hidden sm:inline"> · {greeting()}. Here&apos;s what matters today.</span>
             </p>
           </div>
         </div>

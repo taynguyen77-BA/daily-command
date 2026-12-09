@@ -40,6 +40,7 @@ import { getJiraWriteSecret, isSessionAuthMode } from "@/lib/command-center/devi
 import { fetchServerHealthCached, selectServerCheck } from "@/lib/command-center/health-client";
 import { describeTimeZoneInUse, type TimeZoneInUse } from "@/lib/command-center/time-zone-source";
 import type { CommandCenterData, DataSourceType, PersonalIdentity } from "@/lib/command-center/types";
+import { WarnIcon } from "@/components/command-center/WarnIcon";
 
 /** C4 — additional, independently-loaded facts. Every field optional: undefined/null means
  *  "not known yet" and never produces a row. */
@@ -285,10 +286,10 @@ export function SetupHealthBanner() {
 
   return (
     <div className="mb-4 rounded-md border border-yellow/40 bg-yellow/10 px-4 py-3 text-sm text-text" role="alert">
-      <p className="font-semibold text-yellow">
-        ⚠ Setup Health — {rows.length} item{rows.length === 1 ? "" : "s"} need attention
+      <p className="font-medium text-yellow">
+        <WarnIcon />Setup Health — {rows.length} item{rows.length === 1 ? "" : "s"} need attention
       </p>
-      <ul className="mt-1.5 list-inside list-disc space-y-1 text-text2">
+      <ul className="mt-2 list-inside list-disc space-y-1 text-text2">
         {rows.map((r) => (
           <li key={r.id}>{r.text}</li>
         ))}

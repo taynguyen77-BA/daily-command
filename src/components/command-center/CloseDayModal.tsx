@@ -175,19 +175,19 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
             <p className="font-display text-sm text-text">TODAY&apos;S CONTROL</p>
             <div className="mt-2 grid gap-3 sm:grid-cols-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">What got better</p>
+                <p className="text-xs font-medium text-text3">What got better</p>
                 <ul className="mt-1 space-y-0.5 text-xs text-text2">
                   {trend.gettingBetter.length === 0 ? <li>None.</li> : trend.gettingBetter.map((s, i) => <li key={i}>{s}</li>)}
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">What got worse</p>
+                <p className="text-xs font-medium text-text3">What got worse</p>
                 <ul className="mt-1 space-y-0.5 text-xs text-text2">
                   {trend.gettingWorse.length === 0 ? <li>None.</li> : trend.gettingWorse.map((s, i) => <li key={i}>{s}</li>)}
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Unchanged</p>
+                <p className="text-xs font-medium text-text3">Unchanged</p>
                 <p className="mt-1 text-xs text-text2">{trend.hasHistory ? `${stableMetricsCount} metric(s) held steady.` : "No previous snapshot to compare against yet."}</p>
               </div>
             </div>
@@ -198,19 +198,19 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
             <p className="font-display text-sm text-text">DECISIONS</p>
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Made today</p>
+                <p className="text-xs font-medium text-text3">Made today</p>
                 <p className="mt-1 text-xs text-text2">{decisionsToday.length === 0 ? "None." : decisionsToday.map((d) => d.title).join("; ")}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Pending</p>
+                <p className="text-xs font-medium text-text3">Pending</p>
                 <p className="mt-1 text-xs text-text2">{decisionsPending.length} decision(s) awaiting action.</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Outcome known</p>
+                <p className="text-xs font-medium text-text3">Outcome known</p>
                 <p className="mt-1 text-xs text-text2">{decisionsOutcomeKnown.length} decision(s).</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Outcome unknown</p>
+                <p className="text-xs font-medium text-text3">Outcome unknown</p>
                 <p className="mt-1 text-xs text-text2">{decisionsOutcomeUnknown.length} decision(s) made but not yet measured.</p>
               </div>
             </div>
@@ -221,23 +221,23 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
             <p className="mt-1 text-xs text-text3">Actions completed today — same classification the Outcome Scorecard below uses, so these numbers always agree.</p>
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Completed</p>
+                <p className="text-xs font-medium text-text3">Completed</p>
                 <p className="mt-1 text-xs text-text2">{actionsToday.length} action(s).</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Effective</p>
+                <p className="text-xs font-medium text-text3">Effective</p>
                 <p className="mt-1 text-xs text-text2">{effectiveActions.length} action(s).</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Partially effective</p>
+                <p className="text-xs font-medium text-text3">Partially effective</p>
                 <p className="mt-1 text-xs text-text2">{partiallyEffectiveActions.length} action(s).</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Ineffective</p>
+                <p className="text-xs font-medium text-text3">Ineffective</p>
                 <p className="mt-1 text-xs text-text2">{failedActions.length} action(s).</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Unknown</p>
+                <p className="text-xs font-medium text-text3">Unknown</p>
                 <p className="mt-1 text-xs text-text2">{unknownOutcomeActions.length} action(s) not yet classified.</p>
               </div>
             </div>
@@ -247,15 +247,15 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
             <p className="font-display text-sm text-text">DELIVERY LOOPS</p>
             <div className="mt-2 grid gap-3 sm:grid-cols-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Completed</p>
+                <p className="text-xs font-medium text-text3">Completed</p>
                 <p className="mt-1 text-xs text-text2">{completedLoops.length} loop(s).</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Stalled</p>
+                <p className="text-xs font-medium text-text3">Stalled</p>
                 <p className="mt-1 text-xs text-text2">{stalledLoops.length} loop(s).</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Still open</p>
+                <p className="text-xs font-medium text-text3">Still open</p>
                 <p className="mt-1 text-xs text-text2">{openLoops.length} loop(s).</p>
               </div>
             </div>
@@ -274,17 +274,17 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
             <p className="font-display text-sm text-text">TOMORROW</p>
             <div className="mt-2 grid gap-3 sm:grid-cols-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Carry forward</p>
+                <p className="text-xs font-medium text-text3">Carry forward</p>
                 <p className="mt-1 text-xs text-text2">{deferred.length} deferred, {blocked.length} blocked.</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">New priority</p>
+                <p className="text-xs font-medium text-text3">New priority</p>
                 <ul className="mt-1 space-y-0.5 text-xs text-text2">
                   {newPriorityTomorrow.length === 0 ? <li>None flagged yet.</li> : newPriorityTomorrow.map((c) => <li key={c.id}>{c.title}</li>)}
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text3">Watch</p>
+                <p className="text-xs font-medium text-text3">Watch</p>
                 <ul className="mt-1 space-y-0.5 text-xs text-text2">
                   {watchTomorrow.length === 0 ? <li>Nothing on watch.</li> : watchTomorrow.map((c) => <li key={c.id}>{c.title}</li>)}
                 </ul>
@@ -296,7 +296,7 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
             <section className="rounded-md border border-border bg-surface2 p-3">
               <div className="mb-2 flex items-center gap-2">
                 <TrustLabel kind="calculated" />
-                <span className="text-xs font-semibold uppercase tracking-wide text-text3">Outcome scorecard</span>
+                <span className="text-xs font-medium text-text3">Outcome scorecard</span>
               </div>
               <div className="grid grid-cols-2 gap-1 text-xs text-text2 sm:grid-cols-4">
                 <span>Risks: {scorecard.risksDelta >= 0 ? "-" : "+"}{Math.abs(scorecard.risksDelta)}</span>
@@ -318,7 +318,7 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
             <div className="mb-2 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <TrustLabel kind="calculated" />
-                <span className="text-xs font-semibold uppercase tracking-wide text-text3">Daily Report</span>
+                <span className="text-xs font-medium text-text3">Daily Report</span>
               </div>
               {!dailyReport ? (
                 <button onClick={generateDailyReport} className="btn btn-sm btn-primary">
@@ -365,7 +365,7 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
           <section className="rounded-md border border-border bg-surface2 p-3">
             <div className="mb-2 flex items-center gap-2">
               <TrustLabel kind="user-input" />
-              <span className="text-xs font-semibold uppercase tracking-wide text-text3">Pilot feedback</span>
+              <span className="text-xs font-medium text-text3">Pilot feedback</span>
             </div>
             {todaysPilotFeedback ? (
               <p className="text-xs text-text2">
@@ -386,7 +386,7 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
                 <button
                   onClick={submitPilotFeedback}
                   disabled={pilotUsefulness === null || pilotClarity === null || pilotTrust === null}
-                  className="rounded-md border border-border px-3 py-1.5 text-xs font-medium text-text2 hover:border-accent hover:text-text disabled:opacity-50"
+                  className="rounded-md border border-border px-3 py-2 text-xs font-medium text-text2 hover:border-accent hover:text-text disabled:opacity-50"
                 >
                   Submit feedback
                 </button>
@@ -405,7 +405,7 @@ export function CloseDayModal({ onClose }: { onClose: () => void }) {
           </button>
         ) : (
           <div className="mt-5">
-            <p className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 text-xs font-medium text-text3">
               <TrustLabel kind="ai-recommendation" /> Tomorrow&apos;s starting point
               {entryMode && <AiProviderIndicator state={entryMode === "mock" ? "MOCK_FALLBACK" : "REAL_CLAUDE"} />}
             </p>

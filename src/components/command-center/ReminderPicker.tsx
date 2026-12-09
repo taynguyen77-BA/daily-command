@@ -11,7 +11,7 @@ import { reminderChips, smartDefaultRemindOn } from "@/lib/command-center/remind
 import { todayLocalIso } from "@/lib/command-center/date-utils";
 
 const FIELD = "rounded-md border border-border2 bg-surface px-2 py-1 text-xs text-text";
-const CHIP = "rounded-full border border-border px-2 py-0.5 text-[11px] text-text2 hover:bg-surface2";
+const CHIP = "rounded-full border border-border px-2 py-0.5 text-xs text-text2 hover:bg-surface2";
 
 export interface ReminderChoice { remindOn: string; noReminder: boolean }
 
@@ -40,8 +40,8 @@ export function ReminderPicker({ status, value, noReminder, onChange, slaBusines
   const smart = smartDefaultRemindOn({ status, today, slaBusinessDays, jiraDueDate, chosenDate: status === "DEFERRED" ? value : undefined });
   const verdict = reminderConfirmable({ remindOn: value, noReminder }, required, today);
   return (
-    <div data-reminder-picker className="flex flex-wrap items-center gap-1.5" role="group" aria-label={label}>
-      <span className="text-[11px] text-text3">{label}{required ? "" : " (optional)"}:</span>
+    <div data-reminder-picker className="flex flex-wrap items-center gap-2" role="group" aria-label={label}>
+      <span className="text-xs text-text3">{label}{required ? "" : " (optional)"}:</span>
       {reminderChips(today).map((c) => (
         <button key={c.id} type="button" className={CHIP} aria-pressed={!noReminder && value === c.date} onClick={() => onChange({ remindOn: c.date, noReminder: false })}>
           {c.label}
@@ -51,11 +51,11 @@ export function ReminderPicker({ status, value, noReminder, onChange, slaBusines
         Suggested · {smart}
       </button>
       <input type="date" min={today} value={noReminder ? "" : value} disabled={noReminder} onChange={(e) => onChange({ remindOn: e.target.value, noReminder: false })} aria-label="Re-check on (optional)" title="Re-check on (optional) — shows up in My Work and is sent to Slack that day; nothing changes until you act" className={FIELD} />
-      <label className="flex items-center gap-1 text-[11px] text-text3">
+      <label className="flex items-center gap-1 text-xs text-text3">
         <input type="checkbox" checked={noReminder} onChange={(e) => onChange({ remindOn: e.target.checked ? "" : value, noReminder: e.target.checked })} />
         No reminder (I&apos;ll find it myself)
       </label>
-      {!verdict.ok && <span role="alert" className="text-[11px] text-red">{verdict.message}</span>}
+      {!verdict.ok && <span role="alert" className="text-xs text-red">{verdict.message}</span>}
     </div>
   );
 }

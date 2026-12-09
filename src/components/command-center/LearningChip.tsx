@@ -21,7 +21,7 @@ export function LearningChip({ ticketKey }: { ticketKey: string }) {
   if (look.delta === 0 || !look.adjustment) return null;
   const sign = look.delta > 0 ? `+${look.delta}` : String(look.delta);
   return (
-    <span data-learning-chip={mode} title={look.adjustment.evidence} className="mt-1 inline-flex w-fit items-center rounded-full border border-border px-2 py-0.5 text-[11px] text-text3">
+    <span data-learning-chip={mode} title={look.adjustment.evidence} className="mt-1 inline-flex w-fit items-center rounded-full border border-border px-2 py-0.5 text-xs text-text3">
       {mode === "on" ? `Learned ${sign}` : `Learning would move this ${sign}`} · n={look.adjustment.n}
     </span>
   );

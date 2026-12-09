@@ -40,7 +40,7 @@ export function MyAccountPanel() {
       <SectionHeading title="My account" subtitle={`Signed in as ${user.email} (${user.role === "admin" ? "admin" : "member"}). Your data and settings here are yours alone.`} />
       <div className="space-y-4 text-sm text-text2">
         <div data-my-jira>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Jira connection{options.jiraHost ? ` — ${options.jiraHost}` : ""}</p>
+          <p className="text-xs font-medium text-text3">Jira connection{options.jiraHost ? ` — ${options.jiraHost}` : ""}</p>
           {profile.jira.connected ? (
             <div className="mt-1">
               <p>
@@ -94,7 +94,7 @@ export function MyAccountPanel() {
         </div>
 
         <div data-my-slack>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Slack</p>
+          <p className="text-xs font-medium text-text3">Slack</p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             {(["none", "personal", "team"] as const).map((mode) => (
               <label key={mode} className="flex items-center gap-1">
@@ -132,7 +132,7 @@ export function MyAccountPanel() {
         </div>
 
         <div data-my-server-features className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">While the app is closed</p>
+          <p className="text-xs font-medium text-text3">While the app is closed</p>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={profile.notifyEnabled} disabled={busy} onChange={(e) => void run(() => updateMe({ notifyEnabled: e.target.checked }), "Saved.")} />
             Server notifications — new assignments and mentions to your Slack destination

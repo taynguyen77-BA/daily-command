@@ -61,7 +61,7 @@ export function AiSelfTest({ configured, onDone }: { configured: boolean; onDone
         ) : (
           <>
             <span className="text-xs text-text2">This will use about {estimate.toLocaleString("en-US")} tokens.</span>
-            <button type="button" onClick={() => void run()} className="rounded bg-accent px-3 py-1 text-sm font-semibold text-white">Confirm and run</button>
+            <button type="button" onClick={() => void run()} className="rounded bg-accent-strong px-3 py-1 text-sm font-medium text-white">Confirm and run</button>
             <button type="button" onClick={() => setConfirming(false)} className="rounded border border-border px-3 py-1 text-sm">Cancel</button>
           </>
         )}
@@ -76,7 +76,7 @@ export function AiSelfTest({ configured, onDone }: { configured: boolean; onDone
               {report.rows.map((r) => (
                 <tr key={r.id} className="align-top">
                   <td className="pr-2 text-text2">{r.label}</td>
-                  <td className={`pr-2 font-semibold ${VERDICT[r.outcome]}`}>{r.outcome}</td>
+                  <td className={`pr-2 font-medium ${VERDICT[r.outcome]}`}>{r.outcome}</td>
                   <td className="pr-2 font-mono">{r.model}</td>
                   <td className="pr-2">{r.ms}</td>
                   <td className="pr-2">{r.inputTokens + r.outputTokens}</td>

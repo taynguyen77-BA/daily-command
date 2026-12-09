@@ -158,7 +158,7 @@ export function AiProviderPanel() {
       {status && (
         <div className="space-y-3 text-sm text-text2">
           <p>
-            <span className={`font-semibold ${chip!.cls}`}>● {chip!.text}</span>
+            <span className={`font-medium ${chip!.cls}`}>● {chip!.text}</span>
             {status.configured && status.source && <span className="text-text3"> · using {SOURCE_TEXT[status.source]}{status.last4 ? ` …${status.last4}` : ""}{status.fingerprint ? ` (id ${status.fingerprint})` : ""}{status.verifiedAt ? ` · verified ${new Date(status.verifiedAt).toLocaleString()}` : ""}</span>}
           </p>
           {status.overridesEnv && <p className="text-xs text-text3">The saved key overrides the server environment key. Remove it to fall back to the environment key.</p>}
@@ -202,7 +202,7 @@ export function AiProviderPanel() {
               {!status.customBaseUrlAllowed && <span className="text-xs text-text3">Not allowed for your account on this server (ask an admin, or set AI_ALLOW_CUSTOM_BASE_URL=true).</span>}
             </label>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => void save()} className="rounded bg-accent px-3 py-1 text-sm font-semibold text-white disabled:opacity-50">{busy === "save" ? "Saving…" : "Save & test"}</button>
+              <button type="button" onClick={() => void save()} className="rounded bg-accent-strong px-3 py-1 text-sm font-medium text-white disabled:opacity-50">{busy === "save" ? "Saving…" : "Save & test"}</button>
               <button type="button" onClick={() => void runTest()} disabled={!status.configured} className="rounded border border-border px-3 py-1 text-sm disabled:opacity-50">{busy === "test" ? "Testing…" : "Test connection"}</button>
               {status.source && status.source !== "env" && <button type="button" onClick={() => void remove()} className="rounded border border-border px-3 py-1 text-sm text-red">Remove key</button>}
             </div>
@@ -234,7 +234,7 @@ export function AiProviderPanel() {
                   const bad = Object.entries(h.byOutcome).filter(([k]) => k !== "ok");
                   return (
                     <li key={h.task} data-ai-health-task={h.task} data-ai-health-alert={h.alert ? "red" : undefined} className={h.alert ? "text-red" : undefined}>
-                      <span className={h.alert ? "font-semibold text-red" : "text-text2"}>{h.task}</span>: ok {Math.round(((h.byOutcome.ok ?? 0) * 100) / h.calls)}% of {h.calls}
+                      <span className={h.alert ? "font-medium text-red" : "text-text2"}>{h.task}</span>: ok {Math.round(((h.byOutcome.ok ?? 0) * 100) / h.calls)}% of {h.calls}
                       {bad.length > 0 && ` · ${bad.map(([k, n]) => `${OUTCOME_LABEL[k] ?? k} ${n}`).join(", ")}`}
                       {h.topViolations.length > 0 && ` · reasons: ${h.topViolations.map((v) => `${KIND_LABEL[v.kind] ?? v.kind}: ${v.count}`).join(", ")}`}
                       {h.repaired > 0 && ` · repaired ${h.repaired}`}

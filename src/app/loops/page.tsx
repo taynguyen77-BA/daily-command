@@ -32,15 +32,15 @@ function CreateFollowUpAction({ loop, onDone }: { loop: DeliveryLoop; onDone: ()
 
   return (
     <div className="mt-2 space-y-2 rounded-md border border-border bg-surface2 p-2">
-      <label className="block text-[11px] text-text3">
+      <label className="block text-xs text-text3">
         Title
         <input value={title} onChange={(e) => setTitle(e.target.value)} className="mt-0.5 w-full rounded border border-border bg-surface px-2 py-1 text-xs text-text" />
       </label>
-      <label className="block text-[11px] text-text3">
+      <label className="block text-xs text-text3">
         Owner (optional)
         <input value={owner} onChange={(e) => setOwner(e.target.value)} className="mt-0.5 w-full rounded border border-border bg-surface px-2 py-1 text-xs text-text" placeholder="Not set" />
       </label>
-      <label className="block text-[11px] text-text3">
+      <label className="block text-xs text-text3">
         Due date (optional — never invented)
         <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="mt-0.5 w-full rounded border border-border bg-surface px-2 py-1 text-xs text-text" />
       </label>

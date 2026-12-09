@@ -94,14 +94,14 @@ export function AiDataProtectionPanel() {
       />
       <div className="space-y-4 text-sm text-text2">
         <div data-ai-allow-list>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Projects allowed to use AI on ticket content</p>
+          <p className="text-xs font-medium text-text3">Projects allowed to use AI on ticket content</p>
           {projects.length === 0 ? (
             <p className="mt-1 text-xs text-text3">No Jira projects synced yet.</p>
           ) : (
             <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
               {projects.map((p) => (
                 <li key={p.key}>
-                  <label className="flex items-center gap-1.5">
+                  <label className="flex items-center gap-2">
                     <input type="checkbox" checked={settings.allowedProjectKeys.includes(p.key)} onChange={(e) => store.setAiProjectAllowed(p.key, e.target.checked)} />
                     <span className="font-mono text-text">{p.key}</span>
                     {p.name && <span className="text-xs text-text3">{p.name}</span>}
@@ -113,7 +113,7 @@ export function AiDataProtectionPanel() {
           )}
           <p className="mt-1 text-xs text-text3">Default: none. A ticket in any other project shows &ldquo;AI disabled for this project&rdquo; and nothing from it is sent.</p>
           <p data-ai-server-policy className="mt-2 text-xs text-text3">
-            <span className="font-semibold text-text2">Server policy</span> (<span className="font-mono">AI_ALLOWED_PROJECT_KEYS</span>, read-only):{" "}
+            <span className="font-medium text-text2">Server policy</span> (<span className="font-mono">AI_ALLOWED_PROJECT_KEYS</span>, read-only):{" "}
             {serverPolicy === undefined
               ? "checking…"
               : serverPolicy === "unknown"
@@ -127,7 +127,7 @@ export function AiDataProtectionPanel() {
         </div>
 
         <div data-ai-redaction>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Redaction</p>
+          <p className="text-xs font-medium text-text3">Redaction</p>
           <p className="mt-1 text-xs text-text3">
             Always replaced before sending: email addresses, phone numbers, URLs carrying tokens, Jira account ids, card- and IBAN-like numbers. Add client names or other terms below — one per line,
             optionally <span className="font-mono">Term =&gt; Alias</span>. The model sees the alias; you see the real name again in the answer.
@@ -142,7 +142,7 @@ export function AiDataProtectionPanel() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Acceptance-criteria field</p>
+          <p className="text-xs font-medium text-text3">Acceptance-criteria field</p>
           <div className="mt-1 flex flex-wrap items-center gap-2">
             <input value={acDraft} onChange={(e) => { setAcDraft(e.target.value); setAcError(false); }} placeholder="customfield_10050 (optional)" aria-label="Acceptance-criteria custom field id" className="w-56 rounded-md border border-border bg-surface px-2 py-1 font-mono text-xs" />
             <button onClick={() => setAcError(!store.setAiAcceptanceCriteriaFieldId(acDraft))} className="btn btn-sm btn-secondary">
@@ -154,7 +154,7 @@ export function AiDataProtectionPanel() {
         </div>
 
         <div data-ai-context-cache>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Ticket context cache</p>
+          <p className="text-xs font-medium text-text3">Ticket context cache</p>
           <p className="mt-1 text-xs">
             {cache.entries} ticket(s), {fmt(Math.round(cache.bytes / 1024))} KB on this device. A ticket is fetched again once Jira shows it changed.{" "}
             {cache.entries > 0 && (
@@ -171,7 +171,7 @@ export function AiDataProtectionPanel() {
 
         <div data-ai-usage>
           <div className="flex items-center gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">AI usage</p>
+            <p className="text-xs font-medium text-text3">AI usage</p>
             <button onClick={refreshUsage} className="link text-xs">
               Refresh
             </button>

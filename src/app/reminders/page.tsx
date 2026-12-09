@@ -36,7 +36,7 @@ function RowControls({ row, today, onSnooze, onDate, onStop }: { row: ReminderRo
   const [date, setDate] = useState("");
   const [err, setErr] = useState<string | null>(null);
   return (
-    <div className="mb-2 flex flex-wrap items-center gap-1.5 pl-1 text-xs text-text3" data-reminder-controls={row.ticketKey}>
+    <div className="mb-2 flex flex-wrap items-center gap-2 pl-1 text-xs text-text3" data-reminder-controls={row.ticketKey}>
       <span>
         {row.snoozedUntil ? `Snoozed until ${row.snoozedUntil}` : row.remindOn ? `Remind on ${row.remindOn}` : "No reminder date"}
         {row.level > 0 ? ` · reminder ${row.level + 1}` : ""}
@@ -49,7 +49,7 @@ function RowControls({ row, today, onSnooze, onDate, onStop }: { row: ReminderRo
           Snooze {c.label}
         </button>
       ))}
-      <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} aria-label={`Change date for ${row.ticketKey}`} className="rounded border border-border bg-surface px-1.5 py-0.5 text-xs" />
+      <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} aria-label={`Change date for ${row.ticketKey}`} className="rounded border border-border bg-surface px-2 py-0.5 text-xs" />
       <button type="button" className={BTN} disabled={!date} onClick={() => setErr(onDate(date))}>
         Change date
       </button>
@@ -93,9 +93,9 @@ export default function RemindersPage() {
         <TrustLabel kind="user-input" /> Dates are yours; reminders go out at {String(prefs.deliveryHourLocal).padStart(2, "0")}:00 local{prefs.skipWeekends ? " (weekends move to Monday)" : ""}.{" "}
         {server.checked ? (server.active ? "Server reminders are active: Slack gets them even when this app is closed." : `Server reminders are inactive${server.kvConfigured ? " (needs Slack and the Jira account id configured)" : " (needs the server key-value store)"} — reminders show here and in Morning Mode only.`) : "Checking server reminders…"}
       </p>
-      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Reminder lists">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Reminder lists">
         {TABS.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`rounded-md border px-2.5 py-1 text-xs ${tab === t.id ? "border-accent bg-accent/10 text-text" : "border-border text-text2 hover:bg-surface2"}`}>
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`rounded-md border px-3 py-1 text-xs ${tab === t.id ? "border-accent bg-accent/10 text-text" : "border-border text-text2 hover:bg-surface2"}`}>
             {t.label} ({counts[t.id]})
           </button>
         ))}

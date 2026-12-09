@@ -32,7 +32,7 @@ export function CommunicationCard({ comm }: { comm: Communication }) {
             passes through an AI call, so "user input" is the honest label here, not
             "AI recommendation". The genuinely AI-drafted variant lives in TakeActionPanel
             (getAIProvider().generateCommunication), labeled separately there. */}
-        <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-text3">
+        <p className="flex items-center gap-1 text-xs font-medium text-text3">
           <TrustLabel kind="user-input" /> Suggested message
         </p>
         <p className="mt-1 text-xs text-text2">{comm.suggestedMessage}</p>

@@ -15,6 +15,7 @@ import { buildWhyShouldICare } from "@/lib/command-center/why-should-i-care";
 import { repeatedlyIneffective } from "@/lib/command-center/action-effectiveness";
 import { WhyShouldICareDrawer } from "./WhyShouldICareDrawer";
 import { addDays } from "@/lib/command-center/date-utils";
+import { WarnIcon } from "@/components/command-center/WarnIcon";
 
 const ACTION_TITLE = "Applies to this action only. It comes back to the plan on the date you pick (default tomorrow); Blocked stays out until you reopen it.";
 const COMPLETE_ACTION_TITLE = "Completes this planned action — and, when it is about a ticket, marks the ticket done everywhere.";
@@ -98,8 +99,8 @@ export function PlanCandidateRow({ candidate }: { candidate: PlanCandidate }) {
             {status !== "open" && <MetaPill>{status}</MetaPill>}
             {liveAction?.outcomeStatus && <ActionOutcomeBadge status={liveAction.outcomeStatus} />}
             {repeated !== undefined && (
-              <span data-repeated-ineffective title="The same work was completed before without resolving the issue — consider a different approach." className="rounded bg-red/15 px-1.5 py-0.5 text-[10px] font-medium text-red">
-                ⚠ Repeated without effect ({repeated}×)
+              <span data-repeated-ineffective title="The same work was completed before without resolving the issue — consider a different approach." className="rounded bg-red/15 px-2 py-0.5 text-xs font-medium text-red">
+                <WarnIcon />Repeated without effect ({repeated}×)
               </span>
             )}
           </div>
@@ -134,7 +135,7 @@ export function PlanCandidateRow({ candidate }: { candidate: PlanCandidate }) {
           Only a ticketless action has its own Defer (+date) / Snooze (+until) / Blocked
           (+reason), and those wake up on their date. */}
       <p className="eyebrow mt-3">{candidate.item ? "This planned action" : "This action"}</p>
-      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs" data-action-controls={candidate.item ? "ticket-backed" : "ticketless"}>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs" data-action-controls={candidate.item ? "ticket-backed" : "ticketless"}>
         {picker === null && (
           <>
             <button onClick={() => completeActionAndTicket()} title={COMPLETE_ACTION_TITLE} className="btn btn-sm btn-secondary">
@@ -200,13 +201,13 @@ export function PlanCandidateRow({ candidate }: { candidate: PlanCandidate }) {
 
       {status === "completed" && !liveAction?.outcomeStatus && (
         <div className="mt-3 border-t border-border pt-3">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Did it work?</p>
+          <p className="mb-1 text-xs font-medium text-text3">Did it work?</p>
           <div className="flex flex-wrap gap-1">
             {OUTCOME_STATUSES.map((s) => (
               <button
                 key={s}
                 onClick={() => commandCenterStore.recordActionOutcomeStatus(ensureActionId(), s)}
-                className="rounded border border-border px-2 py-1 text-[11px] text-text2 hover:border-accent hover:text-text"
+                className="rounded border border-border px-2 py-1 text-xs text-text2 hover:border-accent hover:text-text"
               >
                 {s.replace(/_/g, " ")}
               </button>

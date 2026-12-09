@@ -41,7 +41,7 @@ export function DataImportPanel() {
               setResult(null);
             }}
             aria-pressed={mode === m}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium ${mode === m ? "bg-surface2 text-text" : "text-text3 hover:text-text2"}`}
+            className={`rounded-md px-3 py-2 text-sm font-medium ${mode === m ? "bg-surface2 text-text" : "text-text3 hover:text-text2"}`}
           >
             {m.toUpperCase()}
           </button>
@@ -72,7 +72,7 @@ export function DataImportPanel() {
 
       {result && !result.ok && (
         <div className="mt-3 rounded-md border border-red/30 bg-red/10 p-3 text-xs text-red">
-          <p className="mb-1 font-semibold">Import failed — nothing was changed:</p>
+          <p className="mb-1 font-medium">Import failed — nothing was changed:</p>
           <ul className="space-y-0.5">
             {result.errors.map((e, i) => (
               <li key={i}>- {e}</li>

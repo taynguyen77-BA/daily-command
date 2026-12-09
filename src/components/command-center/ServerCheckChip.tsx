@@ -21,7 +21,7 @@ export function ServerCheckChip() {
   }, []);
   if (!check) return null;
   return (
-    <span title={check.tooltip} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] text-text3">
+    <span title={check.tooltip} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-0.5 text-xs text-text3">
       <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${DOT[check.tone]}`} />
       {check.label}
     </span>

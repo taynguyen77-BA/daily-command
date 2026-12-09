@@ -24,15 +24,15 @@ export function BeforeYouTrustThisData({ summary, label }: { summary: TrustSumma
     <Panel className="p-4">
       <div className="mb-2 flex items-center gap-2">
         <TrustLabel kind="calculated" />
-        <span className="text-xs uppercase tracking-wide text-text3">Before You Trust This Data{label ? ` — ${label}` : ""}</span>
+        <span className="text-xs text-text3">Before You Trust This Data{label ? ` — ${label}` : ""}</span>
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3">
         {summary.rows.map((r) => (
           <div key={r.label} className="flex items-baseline justify-between gap-2 rounded border border-border bg-surface2 px-2 py-1">
             <span className="text-text3">{r.label}</span>
-            <span className="flex items-baseline gap-1.5">
+            <span className="flex items-baseline gap-2">
               <span className="font-mono text-text">{r.value}</span>
-              <span className={`text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLES[r.status]}`}>{r.status}</span>
+              <span className={`text-xs font-medium ${STATUS_STYLES[r.status]}`}>{r.status}</span>
             </span>
           </div>
         ))}

@@ -35,7 +35,7 @@ const RISK_STYLES: Record<RiskLevel, string> = {
 
 export function SeverityBadge({ level }: { level: Severity }) {
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${SEVERITY_STYLES[level]}`}>
+    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${SEVERITY_STYLES[level]}`}>
       {level}
     </span>
   );
@@ -43,7 +43,7 @@ export function SeverityBadge({ level }: { level: Severity }) {
 
 export function RiskBadge({ level }: { level: RiskLevel }) {
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${RISK_STYLES[level]}`}>
+    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${RISK_STYLES[level]}`}>
       {level}
     </span>
   );
@@ -60,7 +60,7 @@ const ATTENTION_SEVERITY_STYLES: Record<AttentionSeverity, string> = {
 };
 
 export function AttentionSeverityBadge({ severity }: { severity: AttentionSeverity }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${ATTENTION_SEVERITY_STYLES[severity]}`}>{severity}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${ATTENTION_SEVERITY_STYLES[severity]}`}>{severity}</span>;
 }
 
 const DRIFT_STYLES: Record<DriftLevel, string> = {
@@ -71,7 +71,7 @@ const DRIFT_STYLES: Record<DriftLevel, string> = {
 };
 
 export function DriftBadge({ level }: { level: DriftLevel }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${DRIFT_STYLES[level]}`}>{level}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${DRIFT_STYLES[level]}`}>{level}</span>;
 }
 
 const TRAJECTORY_STYLES: Record<TrajectoryLevel, string> = {
@@ -91,7 +91,7 @@ const TRAJECTORY_LABELS: Record<TrajectoryLevel, string> = {
 };
 
 export function TrajectoryBadge({ level }: { level: TrajectoryLevel }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${TRAJECTORY_STYLES[level]}`}>{TRAJECTORY_LABELS[level]}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${TRAJECTORY_STYLES[level]}`}>{TRAJECTORY_LABELS[level]}</span>;
 }
 
 const HEAT_STYLES: Record<DependencyHeat, string> = {
@@ -102,7 +102,7 @@ const HEAT_STYLES: Record<DependencyHeat, string> = {
 };
 
 export function HeatBadge({ heat }: { heat: DependencyHeat }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${HEAT_STYLES[heat]}`}>{heat}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${HEAT_STYLES[heat]}`}>{heat}</span>;
 }
 
 const CATEGORY_LABELS: Record<AttentionCategory, string> = {
@@ -120,7 +120,7 @@ const CATEGORY_LABELS: Record<AttentionCategory, string> = {
 };
 
 export function CategoryBadge({ category }: { category: AttentionCategory }) {
-  return <span className="inline-flex items-center whitespace-nowrap rounded-md border border-border bg-surface2 px-2 py-0.5 text-[11px] font-medium leading-4 text-text2">{CATEGORY_LABELS[category]}</span>;
+  return <span className="inline-flex items-center whitespace-nowrap rounded-md border border-border bg-surface2 px-2 py-0.5 text-xs font-medium leading-4 text-text2">{CATEGORY_LABELS[category]}</span>;
 }
 
 const LIFECYCLE_STYLES: Record<AttentionLifecycle, string> = {
@@ -134,7 +134,7 @@ const LIFECYCLE_STYLES: Record<AttentionLifecycle, string> = {
 };
 
 export function LifecycleBadge({ lifecycle }: { lifecycle: AttentionLifecycle }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-3 tracking-wider ${LIFECYCLE_STYLES[lifecycle]}`}>{lifecycle}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-3 ${LIFECYCLE_STYLES[lifecycle]}`}>{lifecycle}</span>;
 }
 
 // ===== V1.5 — Decision & Action Intelligence badges =====
@@ -147,7 +147,7 @@ const DECISION_EFFECTIVENESS_STYLES: Record<DecisionEffectivenessClass, string> 
 };
 
 export function DecisionEffectivenessBadge({ classification }: { classification: DecisionEffectivenessClass }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${DECISION_EFFECTIVENESS_STYLES[classification]}`}>{classification.replace(/_/g, " ")}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${DECISION_EFFECTIVENESS_STYLES[classification]}`}>{classification.replace(/_/g, " ")}</span>;
 }
 
 const LOOP_HEALTH_STYLES: Record<LoopHealth, string> = {
@@ -159,7 +159,7 @@ const LOOP_HEALTH_STYLES: Record<LoopHealth, string> = {
 };
 
 export function LoopHealthBadge({ health }: { health: LoopHealth }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${LOOP_HEALTH_STYLES[health]}`}>{health.replace(/_/g, " ")}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${LOOP_HEALTH_STYLES[health]}`}>{health.replace(/_/g, " ")}</span>;
 }
 
 const ACTION_OUTCOME_STYLES: Record<ActionOutcomeStatus, string> = {
@@ -172,7 +172,7 @@ const ACTION_OUTCOME_STYLES: Record<ActionOutcomeStatus, string> = {
 };
 
 export function ActionOutcomeBadge({ status }: { status: ActionOutcomeStatus }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${ACTION_OUTCOME_STYLES[status]}`}>{status.replace(/_/g, " ")}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${ACTION_OUTCOME_STYLES[status]}`}>{status.replace(/_/g, " ")}</span>;
 }
 
 // V2.0 §9 — decision review reminders. NOT_DUE_YET renders nothing (a decision with a
@@ -192,7 +192,7 @@ const REVIEW_STATUS_LABELS: Partial<Record<DecisionReviewStatus, string>> = {
 
 export function DecisionReviewStatusBadge({ status }: { status: DecisionReviewStatus }) {
   if (status === "NOT_DUE_YET") return null;
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-3 tracking-wider ${REVIEW_STATUS_STYLES[status]}`}>{REVIEW_STATUS_LABELS[status]}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-3 ${REVIEW_STATUS_STYLES[status]}`}>{REVIEW_STATUS_LABELS[status]}</span>;
 }
 
 // ===== V1.6 — Personal Delivery Copilot badges =====
@@ -216,7 +216,7 @@ const FOCUS_CATEGORY_LABELS: Record<FocusCategory, string> = {
 };
 
 export function FocusCategoryBadge({ category }: { category: FocusCategory }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold leading-4 tracking-wide ${FOCUS_CATEGORY_STYLES[category]}`}>{FOCUS_CATEGORY_LABELS[category]}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${FOCUS_CATEGORY_STYLES[category]}`}>{FOCUS_CATEGORY_LABELS[category]}</span>;
 }
 
 // ===== V2.14 §2 — "Is this mine to act on?" relation badge =====
@@ -234,27 +234,26 @@ const RELATION_LABELS: Partial<Record<PersonalRelation, string>> = {
 };
 
 const RELATION_STYLES: Partial<Record<PersonalRelation, string>> = {
-  ASSIGNED: "bg-accent/20 text-accent2 border-accent/40 font-semibold",
-  ASSIGNED_AND_MENTIONED: "bg-accent/20 text-accent2 border-accent/40 font-semibold",
+  ASSIGNED: "bg-accent/20 text-accent2 border-accent/40 font-medium",
+  ASSIGNED_AND_MENTIONED: "bg-accent/20 text-accent2 border-accent/40 font-medium",
   MENTIONED: "bg-accent/10 text-accent2 border-accent/25 font-medium",
   FOLLOWING: "bg-surface2 text-text3 border-border font-normal",
 };
 
 export function RelationBadge({ relation }: { relation: PersonalRelation | undefined }) {
   if (!relation || relation === "UNKNOWN") return null;
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] leading-4 tracking-wide ${RELATION_STYLES[relation]}`}>{RELATION_LABELS[relation]}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs leading-4 ${RELATION_STYLES[relation]}`}>{RELATION_LABELS[relation]}</span>;
 }
 
 // ===== V2.17 Task 3 — MetaPill: the shared primitive behind every quiet, secondary label
 // this app renders (a status word, a session-state indicator, a "Pinned"/"Reopened"/"Handled"
 // flag, a decision-review note). Before this pass, ~25 call sites across the app each
-// hand-wrote their own `<span className="rounded border ... px-1.5 py-0.5 text-[10px]
-// uppercase tracking-wide ...">` — visually near-identical (the audit found no real color/
+// hand-wrote their own `<span className="rounded border ... px-2 py-0.5 text-xs
+//  ...">` — visually near-identical (the audit found no real color/
 // shape drift once compared side by side), but duplicated in ~25 places rather than shared,
 // so a future spacing/accessibility/dark-mode fix would mean hunting down every one of them
 // individually. `variant` covers the handful of colors those call sites actually used;
-// `uppercase` defaults to true (the overwhelming majority) but is escapable for the couple of
-// sentence-case exceptions (e.g. "Unchanged 5d"). See the V2.17 Task 3 audit report for the
+// `uppercase` is accepted for compatibility and ignored (sentence case since the unslop pass). See the V2.17 Task 3 audit report for the
 // full before/after list of migrated call sites. */
 export type MetaPillVariant = "neutral" | "accent" | "success" | "danger";
 const META_PILL_STYLES: Record<MetaPillVariant, string> = {
@@ -266,16 +265,16 @@ const META_PILL_STYLES: Record<MetaPillVariant, string> = {
 export function MetaPill({
   children,
   variant = "neutral",
-  uppercase = true,
   className = "",
 }: {
   children: ReactNode;
   variant?: MetaPillVariant;
+  /** Kept so existing call sites compile; pills are sentence case now. */
   uppercase?: boolean;
   className?: string;
 }) {
   return (
-    <span className={`inline-flex max-w-full items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-3 ${uppercase ? "uppercase tracking-wider" : ""} ${META_PILL_STYLES[variant]} ${className}`}>
+    <span className={`inline-flex max-w-full items-center rounded-md border px-2 py-0.5 text-xs font-medium leading-3 ${META_PILL_STYLES[variant]} ${className}`}>
       {children}
     </span>
   );
@@ -288,7 +287,7 @@ export function Filter<T extends string>({ label, value, options, onChange, labe
   return (
     <label className="flex items-center justify-between gap-3 text-xs font-medium text-text3">
       {label}
-      <select value={value} onChange={(e) => onChange(e.target.value as T)} className="min-w-[9rem] rounded-md border border-border2 bg-surface2 px-2 py-1.5 text-sm text-text hover:border-accent/60">
+      <select value={value} onChange={(e) => onChange(e.target.value as T)} className="min-w-[9rem] rounded-md border border-border2 bg-surface2 px-2 py-2 text-sm text-text hover:border-accent/60">
         {options.map((o) => (
           <option key={o} value={o}>
             {labels?.[o] ?? o}
@@ -326,7 +325,7 @@ export function FilterPanel({ summary, children }: { summary?: string; children:
         // right-0 (not left-0): both current call sites place this trigger at the right edge
         // of its row, so opening toward the left keeps the panel on-screen instead of
         // overflowing past the viewport's right edge.
-        <div className="absolute right-0 top-full z-20 mt-1.5 flex min-w-[280px] flex-col gap-3 rounded-lg border border-border2 bg-surface p-4 shadow-pop">
+        <div className="absolute right-0 top-full z-20 mt-2 flex min-w-[280px] flex-col gap-3 rounded-lg border border-border2 bg-surface p-4 shadow-pop">
           {children}
         </div>
       )}
@@ -350,9 +349,9 @@ export function SectionHeading({ title, subtitle, action, level = "section" }: {
     <div className={`flex flex-wrap items-end justify-between gap-x-4 gap-y-2 ${isPage ? "mb-5" : "mb-3"}`}>
       <div className="min-w-0">
         {isPage ? (
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-text">{title}</h2>
+          <h2 className="font-display text-2xl font-medium tracking-tight text-text">{title}</h2>
         ) : (
-          <h2 className="font-display text-lg font-semibold tracking-tight text-text">{title}</h2>
+          <h2 className="font-display text-lg font-medium tracking-tight text-text">{title}</h2>
         )}
         {subtitle && <p className={`mt-0.5 max-w-3xl text-sm ${isPage ? "text-text2" : "text-text3"}`}>{subtitle}</p>}
       </div>
@@ -458,7 +457,7 @@ export function ReasoningTraceBlock({ trace }: { trace: ReasoningTrace }) {
         </p>
       )}
       <div>
-        <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+        <p className="mb-1 flex items-center gap-1 font-medium text-text3">
           <TrustLabel kind="calculated" /> Facts
         </p>
         <ul className="space-y-0.5">
@@ -467,7 +466,7 @@ export function ReasoningTraceBlock({ trace }: { trace: ReasoningTrace }) {
       </div>
       {trace.evidence.length > 0 && (
         <div>
-          <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+          <p className="mb-1 flex items-center gap-1 font-medium text-text3">
             <TrustLabel kind="evidence" /> Evidence
           </p>
           <ul className="space-y-0.5">
@@ -478,13 +477,13 @@ export function ReasoningTraceBlock({ trace }: { trace: ReasoningTrace }) {
         </div>
       )}
       <div>
-        <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+        <p className="mb-1 flex items-center gap-1 font-medium text-text3">
           <TrustLabel kind="ai-assessment" /> Inference
         </p>
         <p className="text-text">{trace.inference}</p>
       </div>
       <div>
-        <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+        <p className="mb-1 flex items-center gap-1 font-medium text-text3">
           <TrustLabel kind="ai-recommendation" /> Recommendation
         </p>
         <p className="text-text">{trace.recommendation}</p>
@@ -526,7 +525,7 @@ export function TrustLabel({ kind }: { kind: "calculated" | "ai-assessment" | "a
     forecast: "Forecast",
   };
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[10px] font-medium normal-case leading-3 tracking-normal ${styles[kind]}`}>
+    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium normal-case leading-3 tracking-normal ${styles[kind]}`}>
       {labels[kind]}
     </span>
   );
@@ -566,7 +565,7 @@ export function AiProviderIndicator({ state }: { state: "REAL_CLAUDE" | "MOCK_FA
     GROUNDING_REJECTED: "Ungrounded — rejected",
   };
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[10px] font-medium normal-case leading-3 tracking-normal ${styles[state]}`}>
+    <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium normal-case leading-3 tracking-normal ${styles[state]}`}>
       {labels[state]}
     </span>
   );

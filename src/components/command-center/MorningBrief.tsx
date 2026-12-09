@@ -48,7 +48,7 @@ export function MorningBrief({
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <TrustLabel kind="calculated" />
-          <span className="text-xs uppercase tracking-wide text-text3">Your delivery morning</span>
+          <span className="text-xs text-text3">Your delivery morning</span>
         </div>
         {proactive && (
           <button
@@ -74,7 +74,7 @@ export function MorningBrief({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">What got worse</p>
+            <p className="text-xs font-medium text-text3">What got worse</p>
             {trend.gettingWorse.length > 0 ? (
               <>
                 <ul className="mt-1 space-y-0.5 text-sm text-text2">
@@ -89,7 +89,7 @@ export function MorningBrief({
             )}
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text3">What got better</p>
+            <p className="text-xs font-medium text-text3">What got better</p>
             {trend.gettingBetter.length > 0 ? (
               <ul className="mt-1 space-y-0.5 text-sm text-text2">
                 {trend.gettingBetter.map((s, i) => (
@@ -109,7 +109,7 @@ export function MorningBrief({
             wouldn't already see a few seconds later, just the same recommendation twice. */}
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Actions not working</p>
+          <p className="text-xs font-medium text-text3">Actions not working</p>
           {actionsNotWorking.length > 0 ? (
             <ul className="mt-1 space-y-0.5 text-sm text-text2">
               {actionsNotWorking.map((r) => (
@@ -122,7 +122,7 @@ export function MorningBrief({
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Who needs to act</p>
+          <p className="text-xs font-medium text-text3">Who needs to act</p>
           <p className="mt-1 text-sm text-text2">
             {topComm ? `${topComm.who} — ${topComm.why} (${topComm.when})` : topStakeholder ? topStakeholder.reason : openComms.length > 0 ? `${openComms[0].who} (${openComms[0].audience})` : "No one currently needs to be contacted."}
           </p>
@@ -134,7 +134,7 @@ export function MorningBrief({
 
         <p className="border-t border-border pt-4 font-display text-sm text-text">WATCH</p>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Items that don&apos;t need immediate action</p>
+          <p className="text-xs font-medium text-text3">Items that don&apos;t need immediate action</p>
           {watch.length > 0 ? (
             <ul className="mt-1 space-y-0.5 text-sm text-text2">
               {watch.map((c) => (
@@ -148,7 +148,7 @@ export function MorningBrief({
 
         <p className="border-t border-border pt-4 font-display text-sm text-text">DON&apos;T FORGET</p>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Important, unresolved, not in today&apos;s top 3</p>
+          <p className="text-xs font-medium text-text3">Important, unresolved, not in today&apos;s top 3</p>
           {dontForget.length > 0 ? (
             <ul className="mt-1 space-y-0.5 text-sm text-text2">
               {dontForget.map((c) => (
@@ -161,7 +161,7 @@ export function MorningBrief({
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-text3">Expected outcomes</p>
+          <p className="text-xs font-medium text-text3">Expected outcomes</p>
           {expectedOutcomes.length > 0 ? (
             <ul className="mt-1 space-y-0.5 text-sm text-text2">
               {expectedOutcomes.map((d) => (

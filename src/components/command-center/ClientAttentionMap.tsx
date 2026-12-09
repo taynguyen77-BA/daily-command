@@ -22,7 +22,7 @@ export function ClientAttentionMap({ rows }: { rows: ClientAttentionRow[] }) {
         <table className="w-full min-w-[560px] text-sm">
           <caption className="sr-only">Client Attention Map — confidence, trend, top risk, open decisions, and critical dependencies per client.</caption>
           <thead>
-            <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-text3">
+            <tr className="border-b border-border text-left text-xs text-text3">
               <th scope="col" className="px-4 py-2">Client</th>
               <th scope="col" className="px-4 py-2">Confidence</th>
               <th scope="col" className="px-4 py-2">Trend</th>

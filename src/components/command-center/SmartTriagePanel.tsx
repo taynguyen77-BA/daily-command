@@ -60,7 +60,7 @@ export function SmartTriagePanel({ candidates, today, onApplied }: { candidates:
     <div data-smart-triage className="mb-4 rounded-md border border-border bg-surface2 p-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
         <TrustLabel kind="ai-recommendation" />
-        <span className="font-semibold text-text">Smart triage</span>
+        <span className="font-medium text-text">Smart triage</span>
         {!suggestions && (
           <button title={readiness.title} onClick={() => void suggest()} disabled={busy} className="btn btn-sm btn-secondary">
             {busy ? "Thinking…" : `Suggest for ${candidates.length} item(s)`}
@@ -73,7 +73,7 @@ export function SmartTriagePanel({ candidates, today, onApplied }: { candidates:
         <>
           {groupByCategory(suggestions).map((g) => (
             <div key={g.category} className="mt-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-text3">
+              <p className="text-xs font-medium text-text3">
                 {g.category} ({g.items.length})
               </p>
               <ul>
@@ -94,7 +94,7 @@ export function SmartTriagePanel({ candidates, today, onApplied }: { candidates:
                     <span className="min-w-0 flex-1">
                       <span className="font-mono text-xs text-text">{s.key}</span> <span className="text-text">{actionText(s)}</span>{" "}
                       <span className={`text-xs ${s.confidence < 0.6 ? "text-orange" : "text-text3"}`}>({Math.round(s.confidence * 100)}%)</span>
-                      {metadataOnly.includes(s.key) && <span className="ml-1 text-[10px] text-text3">metadata only</span>}
+                      {metadataOnly.includes(s.key) && <span className="ml-1 text-xs text-text3">metadata only</span>}
                       <span className="block text-xs text-text3">{s.rationale}</span>
                     </span>
                   </li>

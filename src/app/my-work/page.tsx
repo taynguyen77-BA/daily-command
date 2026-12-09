@@ -204,7 +204,7 @@ function MyWorkInner() {
                   Morning Mode
                 </button>
               ))}
-            <label className="flex items-center gap-1.5 whitespace-nowrap rounded-md border border-border px-2.5 py-1.5 text-xs text-text2 hover:border-border2">
+            <label className="flex items-center gap-2 whitespace-nowrap rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-border2">
               <input type="checkbox" checked={myActionItemsOnly} onChange={(e) => store.setMyActionItemsOnly("myDay", e.target.checked)} className="h-3.5 w-3.5 accent-accent" />
               My action items only
             </label>

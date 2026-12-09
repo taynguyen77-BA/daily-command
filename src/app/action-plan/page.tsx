@@ -59,7 +59,7 @@ export default function ActionPlanPage() {
           <p className="tabular text-xs text-text3">{Math.min(100, Math.round((totalMinutes / budget) * 100))}% of the time budget</p>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface2" role="progressbar" aria-label="Time budget used" aria-valuemin={0} aria-valuemax={budget} aria-valuenow={totalMinutes}>
-          <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${Math.min(100, (totalMinutes / budget) * 100)}%` }} />
+          <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, (totalMinutes / budget) * 100)}%` }} />
         </div>
       </Panel>
 

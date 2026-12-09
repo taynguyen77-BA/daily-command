@@ -23,7 +23,7 @@ function ReleaseCard({ release, data }: { release: ReleaseHealth; data: CommandC
     <Panel className="p-4">
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-semibold tracking-wide ${READINESS_STYLE[release.readiness]}`}>
+          <span className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${READINESS_STYLE[release.readiness]}`}>
             {release.readiness.replace("_", " ")}
           </span>
           <TrustLabel kind="calculated" />

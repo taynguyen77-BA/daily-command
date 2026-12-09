@@ -194,7 +194,7 @@ export function BackupPanel() {
             </label>
           </fieldset>
           <div className="mt-3 flex gap-2">
-            <button onClick={confirmImport} className={mode === "replace" ? "rounded-md bg-red px-3 py-1.5 text-sm font-medium text-white" : "btn btn-primary"}>
+            <button onClick={confirmImport} className={mode === "replace" ? "rounded-md bg-red px-3 py-2 text-sm font-medium text-white" : "btn btn-primary"}>
               {mode === "replace" ? "Replace with backup" : "Merge backup"}
             </button>
             <button onClick={() => setPending(null)} className="btn btn-secondary">

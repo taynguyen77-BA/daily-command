@@ -108,7 +108,7 @@ export function MentionReplyDrafter({ mention }: { mention: MentionRef }) {
           <p className="text-text">First AI use for this project — this is exactly what will be sent. Nothing has been sent yet.</p>
           <details className="mt-1">
             <summary className="cursor-pointer text-accent2">What will be sent</summary>
-            <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-[11px]">{phase.preview}</pre>
+            <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded border border-border bg-surface p-2 font-mono text-xs">{phase.preview}</pre>
           </details>
           <button onClick={() => void draft(opts, true)} className="btn btn-sm btn-primary mt-1">
             Send
@@ -127,7 +127,7 @@ export function MentionReplyDrafter({ mention }: { mention: MentionRef }) {
           <textarea value={text} onChange={(e) => setText(e.target.value)} rows={5} aria-label="Reply draft" className="mt-1 w-full rounded border border-border bg-surface px-2 py-1 text-sm" />
           {phase.draft.unansweredPoints.length > 0 && (
             <div className="mt-1">
-              <p className="font-semibold text-text3">Not answered in this draft</p>
+              <p className="font-medium text-text3">Not answered in this draft</p>
               <ul className="list-disc pl-4">
                 {phase.draft.unansweredPoints.map((p, i) => (
                   <li key={i}>{p}</li>

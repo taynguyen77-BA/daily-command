@@ -112,7 +112,7 @@ export function WorkRelevanceCalibrationPanel({
       <SectionHeading title="Work Relevance Calibration" subtitle="Is your Work Relevance Policy matching how you actually work? Deterministic evidence, never a score." />
 
       {isSyntheticData ? (
-        <p className="rounded-md border border-yellow/30 bg-yellow/5 p-2.5 text-sm text-text2">
+        <p className="rounded-md border border-yellow/30 bg-yellow/5 p-3 text-sm text-text2">
           Calibration unavailable for synthetic data. This requires a real Jira sync plus real Action history — demo or local-import data cannot represent real operating behavior.
         </p>
       ) : distribution.length === 0 ? (
@@ -121,12 +121,12 @@ export function WorkRelevanceCalibrationPanel({
         <div className="space-y-4 text-sm">
           {/* §4 — Policy Effectiveness Snapshot */}
           <div>
-            <p className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 text-xs font-medium text-text3">
               <TrustLabel kind="calculated" /> Distribution by project
             </p>
             <div className="space-y-2">
               {distribution.map((row) => (
-                <div key={row.projectKey} className="rounded-md border border-border bg-surface2 p-2.5 text-xs">
+                <div key={row.projectKey} className="rounded-md border border-border bg-surface2 p-3 text-xs">
                   <p className="mb-1 font-mono text-text">
                     {row.projectKey} <span className="text-text3">({row.totalItems} item{row.totalItems === 1 ? "" : "s"})</span>
                   </p>
@@ -145,8 +145,8 @@ export function WorkRelevanceCalibrationPanel({
 
           {/* §5 — Actionable Work Calibration */}
           {actionable && (
-            <div className="rounded-md border border-border bg-surface2 p-2.5 text-xs">
-              <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <div className="rounded-md border border-border bg-surface2 p-3 text-xs">
+              <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                 <TrustLabel kind="calculated" /> Actionable calibration
               </p>
               <p className="text-text2">
@@ -161,8 +161,8 @@ export function WorkRelevanceCalibrationPanel({
 
           {/* §6 — Observe Calibration */}
           {observe && (
-            <div className="rounded-md border border-border bg-surface2 p-2.5 text-xs">
-              <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <div className="rounded-md border border-border bg-surface2 p-3 text-xs">
+              <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                 <TrustLabel kind="calculated" /> Observe calibration
               </p>
               <p className="text-text2">
@@ -175,8 +175,8 @@ export function WorkRelevanceCalibrationPanel({
 
           {/* §7 — Unknown Visibility */}
           {unknown && (
-            <div className="rounded-md border border-border bg-surface2 p-2.5 text-xs">
-              <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <div className="rounded-md border border-border bg-surface2 p-3 text-xs">
+              <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                 <TrustLabel kind="calculated" /> Unknown
               </p>
               <p className="text-text2">
@@ -191,7 +191,7 @@ export function WorkRelevanceCalibrationPanel({
               too — e.g. an ACTIONABLE status with 2 linked Actions from one project and 1
               from another reports 3 total candidates for that status, not two rows). */}
           <div>
-            <p className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 text-xs font-medium text-text3">
               <TrustLabel kind="calculated" /> Status-level calibration
             </p>
             <div className="overflow-x-auto">
@@ -199,14 +199,14 @@ export function WorkRelevanceCalibrationPanel({
                 <caption className="sr-only">Per-status calibration: policy, observed item count, candidate pool entries, linked personal Actions, completions, outcomes, and any review signal.</caption>
                 <thead>
                   <tr className="border-b border-border text-left text-text3">
-                    <th scope="col" className="py-1 pr-3 font-semibold">Status</th>
-                    <th scope="col" className="py-1 pr-3 font-semibold">Policy</th>
-                    <th scope="col" className="py-1 pr-3 text-right font-semibold">Items</th>
-                    <th scope="col" className="py-1 pr-3 text-right font-semibold">Candidates</th>
-                    <th scope="col" className="py-1 pr-3 text-right font-semibold">Actions</th>
-                    <th scope="col" className="py-1 pr-3 text-right font-semibold">Completed</th>
-                    <th scope="col" className="py-1 pr-3 text-right font-semibold">Outcomes</th>
-                    <th scope="col" className="py-1 font-semibold">Signal</th>
+                    <th scope="col" className="py-1 pr-3 font-medium">Status</th>
+                    <th scope="col" className="py-1 pr-3 font-medium">Policy</th>
+                    <th scope="col" className="py-1 pr-3 text-right font-medium">Items</th>
+                    <th scope="col" className="py-1 pr-3 text-right font-medium">Candidates</th>
+                    <th scope="col" className="py-1 pr-3 text-right font-medium">Actions</th>
+                    <th scope="col" className="py-1 pr-3 text-right font-medium">Completed</th>
+                    <th scope="col" className="py-1 pr-3 text-right font-medium">Outcomes</th>
+                    <th scope="col" className="py-1 font-medium">Signal</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -257,9 +257,9 @@ export function WorkRelevanceCalibrationPanel({
               status with repeated user Actions (V2.7 §8-9, untouched by this fix). */}
           {(actionableSignals.policyReview.length > 0 || nonActionableReviewSignals.length > 0) && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-text3">Policy review signals</p>
+              <p className="text-xs font-medium text-text3">Policy review signals</p>
               {actionableSignals.policyReview.map((s) => (
-                <div key={`actionable-${s.statusName}`} className="rounded-md border border-yellow/30 bg-yellow/5 p-2.5 text-xs">
+                <div key={`actionable-${s.statusName}`} className="rounded-md border border-yellow/30 bg-yellow/5 p-3 text-xs">
                   <p className="font-mono text-text">{s.statusName}</p>
                   <p className="mt-0.5 text-text3">
                     Current policy: <span className="text-text2">ACTIONABLE</span> for {s.daysActionable} day(s) · {s.observedItemCount} item(s) observed
@@ -271,7 +271,7 @@ export function WorkRelevanceCalibrationPanel({
                 </div>
               ))}
               {nonActionableReviewSignals.map((s) => (
-                <div key={`non-actionable-${s.statusName}`} className="rounded-md border border-yellow/30 bg-yellow/5 p-2.5 text-xs">
+                <div key={`non-actionable-${s.statusName}`} className="rounded-md border border-yellow/30 bg-yellow/5 p-3 text-xs">
                   <p className="font-mono text-text">{s.statusName}</p>
                   <p className="mt-0.5 text-text3">
                     Current policy: <span className="text-text2">{s.currentRelevance}</span>
@@ -292,12 +292,12 @@ export function WorkRelevanceCalibrationPanel({
               config screen. */}
           {actionableSignals.candidateEvaluation.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-text3">Candidate evaluation signals</p>
+              <p className="text-xs font-medium text-text3">Candidate evaluation signals</p>
               {actionableSignals.candidateEvaluation.map((s) => {
                 const expanded = expandedCandidateEvalStatus === s.statusName;
                 const items = expanded ? data.workItems.filter((w) => w.sourceType === "jira" && w.status !== "Done" && w.jiraStatusName === s.statusName) : [];
                 return (
-                  <div key={s.statusName} className="rounded-md border border-border bg-surface2 p-2.5 text-xs">
+                  <div key={s.statusName} className="rounded-md border border-border bg-surface2 p-3 text-xs">
                     <p className="font-mono text-text">{s.statusName}</p>
                     <p className="mt-1 text-text2">{s.explanation}</p>
                     <button
@@ -327,9 +327,9 @@ export function WorkRelevanceCalibrationPanel({
               Links straight to the real Jira issue when a source URL is configured. */}
           {actionableSignals.executionGap.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-text3">Execution gap signals</p>
+              <p className="text-xs font-medium text-text3">Execution gap signals</p>
               {actionableSignals.executionGap.map((s) => (
-                <div key={s.itemId} className="rounded-md border border-yellow/30 bg-yellow/5 p-2.5 text-xs">
+                <div key={s.itemId} className="rounded-md border border-yellow/30 bg-yellow/5 p-3 text-xs">
                   <p className="font-mono text-text">
                     <TicketLink ticketKey={s.itemKey} url={data.workItems.find((w) => w.id === s.itemId)?.sourceUrl} /> <span className="text-text3">({s.statusName})</span>
                   </p>

@@ -59,10 +59,10 @@ export function LearningPanel() {
             <tbody>
               {adjustments.map((a) => (
                 <tr key={a.groupKey} className="border-t border-border align-top" data-learning-row={a.groupKey}>
-                  <td className="py-1.5 pr-3">{a.projectLabel} · {a.issueType} · {a.priority} · {a.kind === "MENTION" ? "mentions" : "other"}</td>
-                  <td className="py-1.5 pr-3 tabular text-text">{a.delta > 0 ? `+${a.delta}` : a.delta}{a.decayed ? " (decayed)" : ""}</td>
-                  <td className="py-1.5 pr-3 tabular">{a.n}</td>
-                  <td className="py-1.5">{a.evidence}</td>
+                  <td className="py-2 pr-3">{a.projectLabel} · {a.issueType} · {a.priority} · {a.kind === "MENTION" ? "mentions" : "other"}</td>
+                  <td className="py-2 pr-3 tabular text-text">{a.delta > 0 ? `+${a.delta}` : a.delta}{a.decayed ? " (decayed)" : ""}</td>
+                  <td className="py-2 pr-3 tabular">{a.n}</td>
+                  <td className="py-2">{a.evidence}</td>
                 </tr>
               ))}
             </tbody>

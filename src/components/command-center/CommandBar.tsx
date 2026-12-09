@@ -303,7 +303,7 @@ export function CommandBar() {
               )}
               {result.evidence.length > 0 && (
                 <div>
-                  <p className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-text3">
+                  <p className="mb-1 flex items-center gap-1 text-xs font-medium text-text3">
                     <TrustLabel kind="evidence" /> Evidence
                   </p>
                   <ul className="space-y-0.5 text-xs text-text2">
@@ -328,7 +328,7 @@ export function CommandBar() {
             </p>
           ) : (
             <>
-              <p className="text-xs font-semibold uppercase tracking-wide text-text3">Preview — nothing changes until Apply</p>
+              <p className="text-xs font-medium text-text3">Preview — nothing changes until Apply</p>
               <ul className="space-y-0.5 text-text2">
                 {commandPlan.operations.map((o, i) => (
                   <li key={i} data-command-op={o.op}>

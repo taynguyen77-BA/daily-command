@@ -51,7 +51,7 @@ export function AttentionItemCard({ item, showViewLink = false }: { item: Attent
 
   return (
     <Panel className="flex flex-col p-4">
-      <div className="mb-2 flex flex-wrap items-center gap-1.5">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
         {/* V2.17 Task 3 §2 — relation ("is this mine?") leads, then category/severity; the
             ticket link and lifecycle recede into the quieter tail of the row. */}
         <RelationBadge relation={item.relation} />
@@ -66,8 +66,8 @@ export function AttentionItemCard({ item, showViewLink = false }: { item: Attent
           <LifecycleBadge lifecycle={item.lifecycle} />
         </span>
       </div>
-      <p className="font-display text-[15px] font-semibold leading-snug text-text">{item.what}</p>
-      <p className="mt-1.5 text-xs leading-relaxed text-text2">
+      <p className="font-display text-[15px] font-medium leading-snug text-text">{item.what}</p>
+      <p className="mt-2 text-xs leading-relaxed text-text2">
         <span className="font-medium text-text3">Why now: </span>
         {item.why}
       </p>
@@ -80,8 +80,8 @@ export function AttentionItemCard({ item, showViewLink = false }: { item: Attent
         // fixed, non-causal continuation of the item's own already-computed impact above.
         <p className="mt-1 text-xs text-text3">If no intervention occurs, this condition is expected to remain unresolved.</p>
       )}
-      <p className="mt-1.5 rounded-md bg-surface2/70 px-2.5 py-1.5 text-xs leading-relaxed text-text">
-        <span className="font-semibold text-accent2">Now what: </span>
+      <p className="mt-2 rounded-md bg-surface2/70 px-3 py-2 text-xs leading-relaxed text-text">
+        <span className="font-medium text-accent2">Now what: </span>
         {item.nowWhat}
       </p>
 
@@ -109,7 +109,7 @@ export function AttentionItemCard({ item, showViewLink = false }: { item: Attent
 
       {/* Primary moves on the left; the signal's lifecycle (acknowledge / snooze / resolve) on
           the right, quieter — every action is still one click. */}
-      <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-border pt-3">
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
         <button onClick={() => setAssisting(true)} className="btn btn-sm btn-primary">
           What should I do?
         </button>

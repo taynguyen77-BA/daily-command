@@ -57,7 +57,7 @@ export function ForecastChip({ ticketKey }: { ticketKey: string }) {
   const parts = [agingFlag ? `older than ${f!.aging!.olderThanPct}% of similar` : null, slipHigh ? "likely to slip" : null].filter(Boolean).join(" · ");
   const title = [f?.aging?.olderThanP85 ? f.aging.explanation : null, f?.slip?.level === "HIGH" ? f.slip.explanation : null].filter(Boolean).join("\n");
   return (
-    <span data-forecast-chip title={title} className="mt-1 inline-flex w-fit items-center rounded-full border border-border px-2 py-0.5 text-[11px] text-text3">
+    <span data-forecast-chip title={title} className="mt-1 inline-flex w-fit items-center rounded-full border border-border px-2 py-0.5 text-xs text-text3">
       Forecast: {parts} · n={f!.aging?.n ?? f!.slip?.n}
     </span>
   );

@@ -26,7 +26,7 @@ export function WeeklyInsightsView({ stored }: { stored: StoredWeeklyInsights })
           </li>
         ))}
       </ul>
-      <p className="text-xs font-semibold uppercase tracking-wide text-text3">Suggestions for next week</p>
+      <p className="text-xs font-medium text-text3">Suggestions for next week</p>
       <ul className="list-disc pl-5 text-text2">{stored.insights.suggestions.map((s, i) => <li key={i}>{s}</li>)}</ul>
     </div>
   );

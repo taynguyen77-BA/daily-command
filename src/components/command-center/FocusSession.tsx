@@ -95,21 +95,21 @@ export function FocusBlockPanel(props: {
 }) {
   return (
     <section className="mt-4 border-t border-border pt-3">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Why is this blocked?</p>
+      <p className="mb-1 text-xs font-medium text-text3">Why is this blocked?</p>
       <BlockReasonField listId="focus-block-reasons" value={props.reason} onChange={props.onReason} className={`w-full ${REASON_FIELD}`} />
       <textarea
         value={props.note}
         onChange={(e) => props.onNote(e.target.value)}
         placeholder="Optional note"
         rows={2}
-        className="mt-2 w-full rounded border border-border bg-surface px-2 py-1.5 text-sm text-text placeholder:text-text3"
+        className="mt-2 w-full rounded border border-border bg-surface px-2 py-2 text-sm text-text placeholder:text-text3"
       />
       <label className="mt-2 flex items-center gap-2 text-xs text-text2">
         <input type="checkbox" checked={props.createFollowUp} onChange={(e) => props.onCreateFollowUp(e.target.checked)} />
         Create a follow-up action for this
       </label>
       <div className="mt-2 flex gap-2">
-        <button onClick={props.onConfirm} className="rounded-md bg-red px-3 py-1.5 text-sm font-medium text-white hover:opacity-90">
+        <button onClick={props.onConfirm} className="rounded-md bg-red px-3 py-2 text-sm font-medium text-white hover:opacity-90">
           Confirm blocked
         </button>
         <button onClick={props.onCancel} className="btn btn-secondary">
@@ -124,7 +124,7 @@ export function FocusBlockPanel(props: {
 export function FocusSkipPanel({ reason, onReason, onConfirm, onCancel }: { reason: SkipReason | ""; onReason: (v: SkipReason | "") => void; onConfirm: () => void; onCancel: () => void }) {
   return (
     <section className="mt-4 border-t border-border pt-3">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Why skip it?</p>
+      <p className="mb-1 text-xs font-medium text-text3">Why skip it?</p>
       <SkipReasonSelect value={reason} onChange={onReason} className={`w-full ${REASON_FIELD}`} />
       <div className="mt-2 flex gap-2">
         <button onClick={onConfirm} className="btn btn-secondary">
@@ -142,7 +142,7 @@ export function FocusSkipPanel({ reason, onReason, onConfirm, onCancel }: { reas
 export function FocusDeferPanel({ until, onUntil, onConfirm, onCancel }: { until: string; onUntil: (v: string) => void; onConfirm: () => void; onCancel: () => void }) {
   return (
     <section className="mt-4 border-t border-border pt-3">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Defer until</p>
+      <p className="mb-1 text-xs font-medium text-text3">Defer until</p>
       <input type="date" value={until} onChange={(e) => onUntil(e.target.value)} aria-label="Defer until" title="Comes back to Today on this date" className={REASON_FIELD} />
       <div className="mt-2 flex gap-2">
         <button onClick={onConfirm} className="btn btn-secondary">
@@ -250,7 +250,7 @@ export function FocusSession({ candidate, planItemId, onClose }: { candidate: Pe
       >
         <div className="mb-2 flex items-center gap-2">
           <TrustLabel kind="calculated" />
-          <span className="text-xs uppercase tracking-wide text-text3">Focus Session</span>
+          <span className="text-xs text-text3">Focus Session</span>
           {sessionState === "IN_PROGRESS" && <span className="text-xs font-mono text-text3">{formatElapsed(elapsedMs)}</span>}
           <MetaPill className="ml-auto">{sessionState.replace(/_/g, " ")}</MetaPill>
         </div>
@@ -269,22 +269,22 @@ export function FocusSession({ candidate, planItemId, onClose }: { candidate: Pe
         )}
 
         <section className="mt-4">
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Why this matters</h3>
+          <h3 className="mb-1 text-xs font-medium text-text3">Why this matters</h3>
           <p className="text-sm text-text2">{candidate.why}</p>
         </section>
 
         <section className="mt-3">
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Objective</h3>
+          <h3 className="mb-1 text-xs font-medium text-text3">Objective</h3>
           <p className="text-sm text-text2">{candidate.whyOnMyList}</p>
         </section>
 
         <section className="mt-3">
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Next best action</h3>
+          <h3 className="mb-1 text-xs font-medium text-text3">Next best action</h3>
           <p className="text-sm text-text2">{candidate.nowWhat}</p>
         </section>
 
         <section className="mt-3">
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Evidence</h3>
+          <h3 className="mb-1 text-xs font-medium text-text3">Evidence</h3>
           {candidate.evidence.length === 0 ? (
             <p className="text-xs text-text3">(none)</p>
           ) : (
@@ -300,7 +300,7 @@ export function FocusSession({ candidate, planItemId, onClose }: { candidate: Pe
 
         {showOutcomeCapture && sessionState === "COMPLETED" && (
           <section className="mt-4 border-t border-border pt-3">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text3">Did it work?</p>
+            <p className="mb-1 text-xs font-medium text-text3">Did it work?</p>
             <div className="flex flex-wrap gap-1">
               {OUTCOME_STATUSES.map((s) => (
                 <button
@@ -309,7 +309,7 @@ export function FocusSession({ candidate, planItemId, onClose }: { candidate: Pe
                     if (candidate.actionId) commandCenterStore.recordActionOutcomeStatus(candidate.actionId, s);
                     setShowOutcomeCapture(false);
                   }}
-                  className="rounded border border-border px-2 py-1 text-[11px] text-text2 hover:border-accent hover:text-text"
+                  className="rounded border border-border px-2 py-1 text-xs text-text2 hover:border-accent hover:text-text"
                 >
                   {s.replace(/_/g, " ")}
                 </button>

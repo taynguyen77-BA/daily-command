@@ -10,6 +10,7 @@ import { getAIProvider } from "@/lib/command-center/ai";
 import { checkPolishPreservesFacts } from "@/lib/command-center/report-summary";
 import { explainAiFailure } from "@/lib/command-center/ai/outcome";
 import type { ReportTicket } from "@/lib/command-center/reports";
+import { WarnIcon } from "@/components/command-center/WarnIcon";
 
 export type PolishFn = (summary: string) => Promise<string>;
 
@@ -17,7 +18,7 @@ export function OverdueBlockersCallout({ tickets, sla }: { tickets?: ReportTicke
   if (!tickets || tickets.length === 0) return null;
   return (
     <p data-report-overdue className="rounded-md border border-red/40 bg-red/10 px-3 py-2 text-sm text-text">
-      <span className="font-semibold text-red">⚠ {tickets.length} blocker{tickets.length === 1 ? "" : "s"} over the {sla}-business-day SLA:</span>{" "}
+      <span className="font-medium text-red"><WarnIcon />{tickets.length} blocker{tickets.length === 1 ? "" : "s"} over the {sla}-business-day SLA:</span>{" "}
       {tickets.map((t) => `${t.key ?? t.title ?? "?"} (${t.ageBusinessDays}d)`).join(", ")}
     </p>
   );

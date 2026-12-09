@@ -34,7 +34,7 @@ export function ChangeItem({ change, workItem }: { change: ChangeEvent; workItem
         <ul className="mt-1 space-y-1">
           {evidence.map((e) => (
             <li key={e.id} className="text-xs text-text2">
-              <span className="mr-1 rounded bg-surface2 px-1 py-0.5 text-[10px] uppercase text-text3">{e.sourceType}</span>
+              <span className="mr-1 rounded bg-surface2 px-1 py-0.5 text-xs text-text3">{e.sourceType}</span>
               {e.content}
             </li>
           ))}

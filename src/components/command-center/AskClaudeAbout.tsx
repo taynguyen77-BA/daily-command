@@ -75,7 +75,7 @@ export function AskClaudeAbout({ subject, entityId, facts, evidence }: { subject
                 key={t.id}
                 onClick={() => ask(t.id)}
                 disabled={loading !== null}
-                className="rounded border border-border px-2 py-1 text-[11px] text-text2 hover:border-accent hover:text-text disabled:opacity-50"
+                className="rounded border border-border px-2 py-1 text-xs text-text2 hover:border-accent hover:text-text disabled:opacity-50"
               >
                 {loading === t.id ? "Asking…" : t.label}
               </button>
@@ -83,7 +83,7 @@ export function AskClaudeAbout({ subject, entityId, facts, evidence }: { subject
           </div>
           {answer && (
             <div className="space-y-2 border-t border-border pt-2">
-              <p className="flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+              <p className="flex items-center gap-1 font-medium text-text3">
                 <TrustLabel kind="ai-recommendation" />
                 <AiProviderIndicator state={answer.cacheState === "cached" ? "CACHED" : answer.mode === "mock" ? "MOCK_FALLBACK" : "REAL_CLAUDE"} />
               </p>
@@ -91,7 +91,7 @@ export function AskClaudeAbout({ subject, entityId, facts, evidence }: { subject
               <p className="text-text2">{answer.text}</p>
               {answer.evidence.length > 0 && (
                 <div>
-                  <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+                  <p className="mb-1 flex items-center gap-1 font-medium text-text3">
                     <TrustLabel kind="evidence" /> Evidence
                   </p>
                   <ul className="space-y-0.5 text-text2">

@@ -172,7 +172,7 @@ export function MorningMode({ onExit }: { onExit: () => void }) {
     <div className="space-y-4" data-morning-mode data-morning-step={step}>
       <SectionHeading
         level="page"
-        title="Good morning"
+        title="Morning mode"
         subtitle="Five quick steps, then you're working."
         action={
           <button onClick={onExit} className="btn btn-sm btn-ghost">
@@ -182,7 +182,7 @@ export function MorningMode({ onExit }: { onExit: () => void }) {
       />
       <ol className="flex flex-wrap gap-2 text-xs" aria-label="Morning Mode steps">
         {MORNING_STEPS.map((s, i) => (
-          <li key={s.id} aria-current={s.id === step ? "step" : undefined} className={`rounded-full border px-2.5 py-1 ${i < stepIndex ? "border-green/40 text-green" : s.id === step ? "border-accent text-text" : "border-border text-text3"}`}>
+          <li key={s.id} aria-current={s.id === step ? "step" : undefined} className={`rounded-full border px-3 py-1 ${i < stepIndex ? "border-green/40 text-green" : s.id === step ? "border-accent text-text" : "border-border text-text3"}`}>
             {i + 1}. {s.label}
           </li>
         ))}

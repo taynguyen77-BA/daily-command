@@ -60,8 +60,8 @@ export function ExecutiveView({
             {portfolio.map((p) => (
               <Panel key={p.projectId} className="p-4">
                 <p className="font-display text-sm text-text">{p.projectName}</p>
-                <p className="mt-1 text-2xl font-semibold text-text">{p.deliveryConfidence}</p>
-                <p className="mt-1 text-xs uppercase tracking-wide text-text3">Status: {p.status}</p>
+                <p className="mt-1 text-2xl font-medium text-text">{p.deliveryConfidence}</p>
+                <p className="mt-1 text-xs text-text3">Status: {p.status}</p>
               </Panel>
             ))}
           </div>
@@ -96,7 +96,7 @@ export function ExecutiveView({
           <TrustLabel kind="calculated" />
           <span className="text-xs text-text3">Delivery confidence</span>
         </div>
-        <p className={`font-display text-4xl font-semibold ${confidenceColor}`}>{view.deliveryConfidence}/100</p>
+        <p className={`font-display text-4xl font-medium ${confidenceColor}`}>{view.deliveryConfidence}/100</p>
         <p className="mt-3 text-sm text-text2">{view.summary}</p>
         {proactive && (
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">

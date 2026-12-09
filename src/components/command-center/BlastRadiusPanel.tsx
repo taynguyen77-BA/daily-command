@@ -89,13 +89,13 @@ export function BlastRadiusPanel() {
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <TicketLink ticketKey={key} url={urlOf(key)} />
                 <span className="truncate text-text2">{graph.nodes.get(key)?.title}</span>
-                {chip && <span className="rounded-full border border-border px-2 py-0.5 text-[11px] text-text2" data-blast-chip>{chip}</span>}
+                {chip && <span className="rounded-full border border-border px-2 py-0.5 text-xs text-text2" data-blast-chip>{chip}</span>}
                 <button type="button" className="ml-auto rounded-md border border-border px-2 py-0.5 text-xs text-text2 hover:bg-surface2" aria-expanded={open === key} onClick={() => { setOpen(open === key ? null : key); setSlip(null); }}>{open === key ? "Hide impact" : "Impact"}</button>
               </div>
               {r && (
                 <div className="mt-2 space-y-2 text-xs text-text2">
                   <label className="flex items-center gap-2">If it slips by
-                    <input type="number" min={0} max={60} value={days} onChange={(e) => setSlip(Math.max(0, Math.min(60, Number(e.target.value) || 0)))} className="w-16 rounded border border-border bg-surface px-1.5 py-0.5" aria-label="Slip in days" /> days
+                    <input type="number" min={0} max={60} value={days} onChange={(e) => setSlip(Math.max(0, Math.min(60, Number(e.target.value) || 0)))} className="w-16 rounded border border-border bg-surface px-2 py-0.5" aria-label="Slip in days" /> days
                     <TrustLabel kind={r.basis === "FORECAST" ? "forecast" : "calculated"} />
                   </label>
                   <ul className="list-disc pl-5">

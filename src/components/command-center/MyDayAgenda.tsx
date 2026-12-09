@@ -108,7 +108,7 @@ function PlanRow({
             {item.pinned && <MetaPill variant="accent">Pinned</MetaPill>}
             {candidate.projectName && <span className="text-xs text-text3">{candidate.projectName}</span>}
             {!item.ticketKey && <MetaPill>{TICKET_STATUS_LABEL[ticketStatusForPlanStatus(status)]}</MetaPill>}
-            {item.origin && <span className="text-[10px] text-text3">{ORIGIN_LABELS[item.origin]}</span>}
+            {item.origin && <span className="text-xs text-text3">{ORIGIN_LABELS[item.origin]}</span>}
           </div>
           <p className="font-display text-sm text-text">{candidate.title}</p>
           <p className="mt-0.5 text-xs text-text2">{candidate.nowWhat}</p>
@@ -133,7 +133,7 @@ function PlanRow({
             </button>
           </div>
           {onTogglePin && (
-            <button onClick={onTogglePin} className={`rounded border px-1.5 py-0.5 ${item.pinned ? "border-accent/30 text-accent2" : "border-border text-text3 hover:text-text"}`} aria-pressed={!!item.pinned}>
+            <button onClick={onTogglePin} className={`rounded border px-2 py-0.5 ${item.pinned ? "border-accent/30 text-accent2" : "border-border text-text3 hover:text-text"}`} aria-pressed={!!item.pinned}>
               {item.pinned ? "Unpin" : "Pin to top"}
             </button>
           )}
@@ -252,7 +252,7 @@ export function MyDayAgenda({ personalFocus }: { personalFocus: PersonalFocusRes
         <Panel className="border-red/30 p-4">
           <div className="mb-1 flex items-center gap-2">
             <TrustLabel kind="calculated" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-red">Deadline Conflict</span>
+            <span className="text-xs font-medium text-red">Deadline Conflict</span>
           </div>
           <p className="text-sm text-text2">{deadlineConflict.reason}</p>
           <p className="mt-1 text-xs text-text3">
@@ -266,7 +266,7 @@ export function MyDayAgenda({ personalFocus }: { personalFocus: PersonalFocusRes
         <Panel className="border-red/30 p-4">
           <div className="mb-1 flex items-center gap-2">
             <TrustLabel kind="calculated" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-red">Plan Updated</span>
+            <span className="text-xs font-medium text-red">Plan Updated</span>
           </div>
           <p className="text-sm text-text2">{newCritical.length} new critical item(s) detected.</p>
           {!reviewingUpdate ? (
@@ -305,7 +305,7 @@ export function MyDayAgenda({ personalFocus }: { personalFocus: PersonalFocusRes
         <Panel className="p-4">
           <div className="mb-1 flex items-center gap-2">
             <TrustLabel kind="calculated" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-text3">Carry Forward</span>
+            <span className="text-xs font-medium text-text3">Carry Forward</span>
           </div>
           <p className="text-sm text-text2">{carryForward.length} unfinished item(s) remain relevant.</p>
           <ul className="mt-2 space-y-1">
@@ -327,7 +327,7 @@ export function MyDayAgenda({ personalFocus }: { personalFocus: PersonalFocusRes
         <Panel className="p-4">
           <div className="mb-1 flex items-center gap-2">
             <TrustLabel kind="calculated" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-text3">Why Did My Plan Change?</span>
+            <span className="text-xs font-medium text-text3">Why Did My Plan Change?</span>
           </div>
 
           {pinnedNeedsReview.length > 0 && (
@@ -398,7 +398,7 @@ export function MyDayAgenda({ personalFocus }: { personalFocus: PersonalFocusRes
         </Panel>
       ) : (
         <div className="flex justify-end">
-          <button onClick={() => store.resetPersonalPlanForToday(today)} className="rounded-md border border-border px-3 py-1.5 text-xs text-text2 hover:border-red hover:text-red">
+          <button onClick={() => store.resetPersonalPlanForToday(today)} className="rounded-md border border-border px-3 py-2 text-xs text-text2 hover:border-red hover:text-red">
             Reset Plan
           </button>
         </div>

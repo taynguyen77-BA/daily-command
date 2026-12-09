@@ -31,19 +31,19 @@ export function WhyNotATaskDrawer({ item, workRelevanceIndex }: { item: WorkItem
       {open && (
         <div className="mt-2 space-y-2 rounded-md border border-border bg-surface2 p-3 text-xs">
           <div>
-            <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 font-medium text-text3">
               <TrustLabel kind="calculated" /> Status
             </p>
             <p className="text-text2">{item.jiraStatusName ?? "—"}</p>
           </div>
           <div>
-            <p className="mb-1 flex items-center gap-1 font-semibold uppercase tracking-wide text-text3">
+            <p className="mb-1 flex items-center gap-1 font-medium text-text3">
               <TrustLabel kind="calculated" /> Work relevance
             </p>
             <p className="text-text2">{explanation.relevance}</p>
           </div>
           <div>
-            <p className="mb-1 font-semibold uppercase tracking-wide text-text3">Why</p>
+            <p className="mb-1 font-medium text-text3">Why</p>
             <p className="text-text2">{explanation.answer}</p>
           </div>
           <div className="border-t border-border pt-2">

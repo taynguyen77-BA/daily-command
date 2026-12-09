@@ -16,7 +16,7 @@ export default async function SignInPage(props: { searchParams: Promise<{ error?
   const error = searchParams.error ? signInErrorMessage(searchParams.error) : null;
   return (
     <div className="mx-auto mt-12 max-w-sm rounded-md border border-border bg-surface p-6 text-sm text-text2" data-signin>
-      <h1 className="text-lg font-semibold text-text">Sign in to Daily Command</h1>
+      <h1 className="text-lg font-medium text-text">Sign in to Daily Command</h1>
       {!settings.enabled ? (
         <p className="mt-2">Sign-in isn&apos;t enabled on this server — the app is open on this device.</p>
       ) : settings.missing.length > 0 ? (

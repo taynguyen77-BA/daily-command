@@ -49,23 +49,23 @@ export function ReleaseGoNoGo({ release, data }: { release: ReleaseHealth; data:
         <div className="mt-2 space-y-1">
           {result.notice && <p className="text-orange">{result.notice}</p>}
           {result.failure && <AiFailureNote reason={result.failure.reason} httpStatus={result.failure.httpStatus} />}
-          <p className={`text-sm font-semibold ${TONE[result.brief.recommendation]}`} data-release-recommendation={result.brief.recommendation}>
+          <p className={`text-sm font-medium ${TONE[result.brief.recommendation]}`} data-release-recommendation={result.brief.recommendation}>
             {result.brief.recommendation}
           </p>
           {result.brief.conditions.length > 0 && (
             <div>
-              <p className="font-semibold text-text3">Conditions</p>
+              <p className="font-medium text-text3">Conditions</p>
               <ul className="list-disc pl-4">{result.brief.conditions.map((c, i) => <li key={i}>{c}</li>)}</ul>
             </div>
           )}
-          {result.brief.evidence.length > 0 && <p><span className="font-semibold text-text3">Evidence:</span> {result.brief.evidence.join(", ")}</p>}
+          {result.brief.evidence.length > 0 && <p><span className="font-medium text-text3">Evidence:</span> {result.brief.evidence.join(", ")}</p>}
           {result.brief.risks.length > 0 && (
             <div>
-              <p className="font-semibold text-text3">Risks</p>
+              <p className="font-medium text-text3">Risks</p>
               <ul className="list-disc pl-4">{result.brief.risks.map((c, i) => <li key={i}>{c}</li>)}</ul>
             </div>
           )}
-          <p className="font-semibold text-text3">Communication draft</p>
+          <p className="font-medium text-text3">Communication draft</p>
           <p className="whitespace-pre-wrap">{result.brief.communicationDraft}</p>
           <button
             onClick={async () => {

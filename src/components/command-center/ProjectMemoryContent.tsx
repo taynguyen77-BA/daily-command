@@ -71,11 +71,11 @@ export function ProjectMemoryContent({ state, store }: { state: StoreState; stor
                   store.clearMemory();
                   setConfirmingClear(false);
                 }}
-                className="rounded-md bg-red px-3 py-1.5 text-xs font-medium text-white"
+                className="rounded-md bg-red px-3 py-2 text-xs font-medium text-white"
               >
                 Yes, clear
               </button>
-              <button onClick={() => setConfirmingClear(false)} className="rounded-md border border-border px-3 py-1.5 text-xs text-text2">
+              <button onClick={() => setConfirmingClear(false)} className="rounded-md border border-border px-3 py-2 text-xs text-text2">
                 Cancel
               </button>
             </div>

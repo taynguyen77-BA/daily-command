@@ -16,7 +16,7 @@ export function ConversationChipView({ conversation, today, slaBusinessDays }: {
   if (!chip) return null;
   const tone = chip.awaiting === "ME" ? "border-accent/40 text-accent" : chip.nudge ? "border-yellow/50 text-yellow" : "border-border text-text3";
   return (
-    <span data-conversation-chip={chip.awaiting} data-nudge={chip.nudge ? "true" : undefined} title={chip.awaiting === "ME" ? "Someone replied after your last comment and it concerns you" : "Your comment is the latest and has had no reply"} className={`mt-1 inline-flex w-fit items-center rounded-full border px-2 py-0.5 text-[11px] ${tone}`}>
+    <span data-conversation-chip={chip.awaiting} data-nudge={chip.nudge ? "true" : undefined} title={chip.awaiting === "ME" ? "Someone replied after your last comment and it concerns you" : "Your comment is the latest and has had no reply"} className={`mt-1 inline-flex w-fit items-center rounded-full border px-2 py-0.5 text-xs ${tone}`}>
       {chip.text}
       {chip.nudge ? " · needs a nudge" : ""}
     </span>

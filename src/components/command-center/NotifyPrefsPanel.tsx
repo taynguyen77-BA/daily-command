@@ -63,7 +63,7 @@ function NotifyPrefsForm({ initial, serverActive }: { initial: NotifyPrefs; serv
       <fieldset className="mt-2">
         <legend className="text-xs text-text3">Always send at once, even in quiet hours or digest mode</legend>
         {IMMEDIATE_KINDS.map((k) => (
-          <label key={k} className="mr-4 inline-flex items-center gap-1.5">
+          <label key={k} className="mr-4 inline-flex items-center gap-2">
             <input type="checkbox" checked={kinds.includes(k)} onChange={(e) => setKinds(e.target.checked ? [...kinds, k] : kinds.filter((x) => x !== k))} /> {KIND_LABEL[k]}
           </label>
         ))}

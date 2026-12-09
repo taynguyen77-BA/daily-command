@@ -56,7 +56,7 @@ export function AskFollowUp({
             <li key={g.person} data-ask-person={g.person} className="rounded-md border border-border bg-surface2 p-2">
               <p className="text-xs font-medium text-text">To: {g.isUnknownPerson ? "who? (no owner recorded — pick the person before sending)" : g.person}</p>
               <pre className="mt-1 whitespace-pre-wrap text-xs text-text2">{g.text}</pre>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <div className="mt-2 flex flex-wrap items-center gap-2">
                 <button
                   onClick={async () => {
                     await navigator.clipboard.writeText(g.text);
@@ -67,7 +67,7 @@ export function AskFollowUp({
                   Copy
                 </button>
                 {confirming === g.person ? (
-                  <span className="flex items-center gap-1.5" data-ask-confirm>
+                  <span className="flex items-center gap-2" data-ask-confirm>
                     <span className="text-xs text-text2">Send this message to the Slack channel configured on the server?</span>
                     <button onClick={() => void doSend(g.person, g.text)} className="btn btn-sm btn-primary">
                       Yes, send

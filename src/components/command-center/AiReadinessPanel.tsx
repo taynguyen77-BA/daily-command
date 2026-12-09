@@ -54,10 +54,10 @@ export function AiReadinessPanel() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.feature} className="border-t border-border align-top" data-ai-readiness-row={r.feature}>
-                <td className="py-1.5 pr-3 text-text">{AI_FEATURES.find((f) => f.id === r.feature)!.label}</td>
-                <td className={`py-1.5 pr-3 font-mono ${STATE_STYLE[r.state]}`}>{r.state}</td>
-                <td className="py-1.5 pr-3 tabular">{r.projects.allowed}/{r.projects.total}</td>
-                <td className="py-1.5">{r.nextStep}</td>
+                <td className="py-2 pr-3 text-text">{AI_FEATURES.find((f) => f.id === r.feature)!.label}</td>
+                <td className={`py-2 pr-3 font-mono ${STATE_STYLE[r.state]}`}>{r.state}</td>
+                <td className="py-2 pr-3 tabular">{r.projects.allowed}/{r.projects.total}</td>
+                <td className="py-2">{r.nextStep}</td>
               </tr>
             ))}
           </tbody>
