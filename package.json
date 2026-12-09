@@ -1,6 +1,6 @@
 {
   "name": "ba-po-pm-command-center",
-  "version": "2.56.4",
+  "version": "2.56.5",
   "private": true,
   "type": "module",
   "scripts": {

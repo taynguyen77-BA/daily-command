@@ -4,6 +4,8 @@ Moved verbatim from README.md in V2.45.0 (C3): every `(V2.NN)` section, the page
 
 ## Round 4: AI call foundation, report narrative, honest labels, self-test coverage (V2.49 · V2.50 · V2.51 · V2.52)
 
+**V2.56.5 — table cells on the grid.** Table cells carried the browser's default 1px side padding, so a value sat 1px right of nothing in every column (56 cells on Data & Settings). `th, td` now start at 0 and the existing `px-*`/`pr-*` utilities still apply. The 6px and 7px gaps the audit measured were native `<option>` rows of select controls, not our layout. Test group `U2 Table cell padding` (red first).
+
 **V2.56.4 — keycaps and calmer trust cards.** `<kbd>` now looks like a keycap (small mono, hairline) wherever shortcuts are listed (My Work, Morning mode); in "Why can't I trust this?" the dimension name keeps the text colour and the good/warn/bad status is a small dot (also read out as text). Test group `U2 Keycaps and trust dimensions` (red first).
 
 **V2.56.3 — labels read as words.** Badges print enum values as words (`High`, `Partially effective`, `Re-escalated`) through `humanizeLabel` instead of capitals; an Attention card no longer shows the default `Active` chip, and its category and "Decision needed" are quiet text, so the relation and the severity are the only chips with colour; sub-section titles are sentence case (names of areas that are in the navigation keep their capitals, a test locks those labels). Test `87-label-casing.test.mts` (red first).

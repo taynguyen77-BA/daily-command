@@ -62,3 +62,8 @@ const read = (rel: string) => fs.readFileSync(path.resolve(import.meta.dirname, 
   ok(g, /TRUST_STATUS_DOT\[entry\.status\]/.test(ds), "the status is a dot");
   ok(g, /sr-only[^<]*\{entry\.status\}/.test(ds), "the status is also in text for screen readers");
 }
+{
+  const g = "U2 Table cell padding";
+  const css = read("src/app/globals.css");
+  ok(g, /th,\s*td\s*\{[^}]*padding-inline:\s*0/.test(css), "table cells reset the browser's 1px side padding so headers and values start on one line");
+}

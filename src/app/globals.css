@@ -20,6 +20,11 @@
   ::selection {
     background: rgb(79 124 255 / 0.35);
   }
+  /* Browsers give table cells 1px of side padding; utilities (px-*, pr-*) still win over this. */
+  th,
+  td {
+    padding-inline: 0;
+  }
   /* Keyboard shortcuts read as keycaps. */
   kbd {
     @apply rounded border border-border2 bg-surface2 px-1 font-mono text-xs text-text2;
