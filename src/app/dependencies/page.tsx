@@ -20,7 +20,7 @@ export default function DependenciesPage() {
 
   return (
     <div className="space-y-6 pb-16">
-      <SectionHeading level="page" title="Dependency Radar" subtitle="Age, blocked work, release proximity, and linked risk — never an invented target date." />
+      <SectionHeading level="page" title="Dependency radar" subtitle="Age, blocked work, release proximity, and linked risk — never an invented target date." />
 
       <BlastRadiusPanel />
 

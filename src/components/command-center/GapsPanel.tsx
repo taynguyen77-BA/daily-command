@@ -49,7 +49,7 @@ export function GapsPanel() {
   return (
     <Panel className="p-4">
       <SectionHeading
-        title="What Did We Forget?"
+        title="What did we forget?"
         subtitle="A deterministic pre-flight check across requirements, ownership, dependencies, and risk mitigation."
         action={
           <button

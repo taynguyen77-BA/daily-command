@@ -376,7 +376,7 @@ export function MyDayAgenda({ personalFocus }: { personalFocus: PersonalFocusRes
 
       {!hasPlanToday ? (
         <Panel className="p-5">
-          <SectionHeading title="Suggested Plan" subtitle="Deterministic — DO NOW items first, then DO TODAY." />
+          <SectionHeading title="Suggested plan" subtitle="Deterministic — DO NOW items first, then DO TODAY." />
           {suggested.length === 0 ? (
             <p className="text-sm text-text3">Nothing needs a plan today.</p>
           ) : (

@@ -86,7 +86,7 @@ export function RecentlyMentioned() {
 
   return (
     <section>
-      <SectionHeading title="Recently Mentioned" subtitle="Jira comments that mentioned you in the last 24 hours." />
+      <SectionHeading title="Recently mentioned" subtitle="Jira comments that mentioned you in the last 24 hours." />
       <div className="mb-2 flex items-center gap-2">
         <TrustLabel kind="calculated" />
       </div>

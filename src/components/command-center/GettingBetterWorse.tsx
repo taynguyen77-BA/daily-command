@@ -15,7 +15,7 @@ export function GettingBetterWorse({ trend }: { trend: HealthTrend }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <section>
-        <SectionHeading title="Getting Better" />
+        <SectionHeading title="Getting better" />
         <Panel className="p-4">
           <div className="mb-2 flex items-center gap-2">
             <TrustLabel kind="calculated" />
@@ -32,7 +32,7 @@ export function GettingBetterWorse({ trend }: { trend: HealthTrend }) {
         </Panel>
       </section>
       <section>
-        <SectionHeading title="Getting Worse" />
+        <SectionHeading title="Getting worse" />
         <Panel className="p-4">
           <div className="mb-2 flex items-center gap-2">
             <TrustLabel kind="calculated" />

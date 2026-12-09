@@ -21,7 +21,7 @@ export default function ChangesPage() {
   return (
     <div className="space-y-4 pb-16">
       <SectionHeading level="page"
-        title="What Changed?"
+        title="What changed?"
         subtitle={
           previousSnapshot
             ? `Comparing against the snapshot from ${previousSnapshot.date}.`

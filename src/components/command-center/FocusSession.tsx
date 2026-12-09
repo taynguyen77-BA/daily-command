@@ -31,6 +31,7 @@ import { DecisionAssistant } from "./DecisionAssistant";
 import { FocusCategoryBadge, MetaPill, TrustLabel } from "./ui";
 import { openSourceHref } from "./personal-focus-helpers";
 import { TaskRow } from "./TaskReferenceRow";
+import { humanizeLabel } from "@/lib/command-center/humanize-label";
 
 const OUTCOME_STATUSES: ActionOutcomeStatus[] = ["RESOLVED", "IMPROVED", "PARTIALLY_IMPROVED", "NO_CHANGE", "WORSENED", "UNKNOWN"];
 
@@ -252,7 +253,7 @@ export function FocusSession({ candidate, planItemId, onClose }: { candidate: Pe
           <TrustLabel kind="calculated" />
           <span className="text-xs text-text3">Focus Session</span>
           {sessionState === "IN_PROGRESS" && <span className="text-xs font-mono text-text3">{formatElapsed(elapsedMs)}</span>}
-          <MetaPill className="ml-auto">{sessionState.replace(/_/g, " ")}</MetaPill>
+          <MetaPill className="ml-auto">{humanizeLabel(sessionState)}</MetaPill>
         </div>
 
         {candidate.projectName && <p className="text-xs text-text3">{candidate.projectName}</p>}

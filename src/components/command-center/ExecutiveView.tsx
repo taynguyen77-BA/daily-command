@@ -55,7 +55,7 @@ export function ExecutiveView({
 
       {portfolio.length > 0 && (
         <section>
-          <SectionHeading title="Portfolio View" subtitle="Each in-scope project's own Delivery Confidence — never averaged or blended into a single portfolio score." />
+          <SectionHeading title="Portfolio view" subtitle="Each in-scope project's own Delivery Confidence — never averaged or blended into a single portfolio score." />
           <div className="grid gap-2 md:grid-cols-3">
             {portfolio.map((p) => (
               <Panel key={p.projectId} className="p-4">
@@ -131,7 +131,7 @@ export function ExecutiveView({
       )}
 
       <section>
-        <SectionHeading title="Stalled Loops" subtitle="Decision -> Action -> Outcome loops that need a nudge." />
+        <SectionHeading title="Stalled loops" subtitle="Decision -> Action -> Outcome loops that need a nudge." />
         {stalledLoops.length === 0 ? (
           <p className="text-sm text-text3">No stalled or at-risk loops.</p>
         ) : (
@@ -147,7 +147,7 @@ export function ExecutiveView({
       </section>
 
       <section>
-        <SectionHeading title="Top 3 Drifts" subtitle="Delivery and release drift — deterministic, evidence-backed." />
+        <SectionHeading title="Top 3 drifts" subtitle="Delivery and release drift — deterministic, evidence-backed." />
         {topDrifts.length === 0 ? (
           <p className="text-sm text-text3">Nothing is currently drifting.</p>
         ) : (
@@ -181,7 +181,7 @@ export function ExecutiveView({
       </section>
 
       <section>
-        <SectionHeading title="Actions Not Working" subtitle="Action Effectiveness — completed actions that didn't resolve the underlying issue." />
+        <SectionHeading title="Actions not working" subtitle="Action Effectiveness — completed actions that didn't resolve the underlying issue." />
         {ineffectiveActions.length === 0 ? (
           <p className="text-sm text-text3">No ineffective actions detected.</p>
         ) : (
@@ -196,7 +196,7 @@ export function ExecutiveView({
       </section>
 
       <section>
-        <SectionHeading title="Stakeholder Attention" subtitle="Ownership gaps and concentration — literal fields only, no inferred hierarchy." />
+        <SectionHeading title="Stakeholder attention" subtitle="Ownership gaps and concentration — literal fields only, no inferred hierarchy." />
         {stakeholders.length === 0 ? (
           <p className="text-sm text-text3">No ownership gaps detected.</p>
         ) : (
@@ -211,7 +211,7 @@ export function ExecutiveView({
       </section>
 
       <section>
-        <SectionHeading title="Major Risks" />
+        <SectionHeading title="Major risks" />
         {view.majorRisks.length === 0 ? (
           <p className="text-sm text-text3">No high-severity risks right now.</p>
         ) : (
@@ -228,7 +228,7 @@ export function ExecutiveView({
       </section>
 
       <section>
-        <SectionHeading title="Major Changes" />
+        <SectionHeading title="Major changes" />
         {view.majorChanges.length === 0 ? (
           <p className="text-sm text-text3">No delivery-impacting changes right now.</p>
         ) : (
@@ -243,7 +243,7 @@ export function ExecutiveView({
       </section>
 
       <section>
-        <SectionHeading title="Decisions Needed" />
+        <SectionHeading title="Decisions needed" />
         {view.decisionsNeeded.length === 0 ? (
           <p className="text-sm text-text3">No pending decisions.</p>
         ) : (

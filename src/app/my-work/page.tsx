@@ -279,7 +279,7 @@ function MyWorkInner() {
           <YourDeliveryFocus personalFocus={personalFocus} compact />
           <DailyGuidancePanel personalFocus={personalFocus} planItems={state.personalPlan.filter((p) => p.plannedDate === today)} outcomeScorecard={proactive?.outcomeScorecard} />
           <section>
-            <SectionHeading title="My Agenda" subtitle="Today's plan — reconciled against live project state; plan changes are always surfaced, never silent." />
+            <SectionHeading title="My agenda" subtitle="Today's plan — reconciled against live project state; plan changes are always surfaced, never silent." />
             <MyDayAgenda personalFocus={personalFocus} />
           </section>
         </>

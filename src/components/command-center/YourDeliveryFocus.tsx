@@ -35,7 +35,7 @@ export function YourDeliveryFocus({ personalFocus, compact = false }: { personal
   return (
     <section>
       <SectionHeading
-        title="Your Delivery Focus"
+        title="Your delivery focus"
         subtitle="Deterministic personal focus — ranked from project intelligence, never a second task system."
         action={
           !compact ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeLabel } from "@/lib/command-center/humanize-label";
 import React, { useState, type HTMLAttributes, type ReactNode } from "react";
 import type {
   ActionOutcomeStatus,
@@ -36,7 +37,7 @@ const RISK_STYLES: Record<RiskLevel, string> = {
 export function SeverityBadge({ level }: { level: Severity }) {
   return (
     <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${SEVERITY_STYLES[level]}`}>
-      {level}
+      {humanizeLabel(level)}
     </span>
   );
 }
@@ -44,7 +45,7 @@ export function SeverityBadge({ level }: { level: Severity }) {
 export function RiskBadge({ level }: { level: RiskLevel }) {
   return (
     <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${RISK_STYLES[level]}`}>
-      {level}
+      {humanizeLabel(level)}
     </span>
   );
 }
@@ -60,7 +61,7 @@ const ATTENTION_SEVERITY_STYLES: Record<AttentionSeverity, string> = {
 };
 
 export function AttentionSeverityBadge({ severity }: { severity: AttentionSeverity }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${ATTENTION_SEVERITY_STYLES[severity]}`}>{severity}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${ATTENTION_SEVERITY_STYLES[severity]}`}>{humanizeLabel(severity)}</span>;
 }
 
 const DRIFT_STYLES: Record<DriftLevel, string> = {
@@ -71,7 +72,7 @@ const DRIFT_STYLES: Record<DriftLevel, string> = {
 };
 
 export function DriftBadge({ level }: { level: DriftLevel }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${DRIFT_STYLES[level]}`}>{level}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${DRIFT_STYLES[level]}`}>{humanizeLabel(level)}</span>;
 }
 
 const TRAJECTORY_STYLES: Record<TrajectoryLevel, string> = {
@@ -102,7 +103,7 @@ const HEAT_STYLES: Record<DependencyHeat, string> = {
 };
 
 export function HeatBadge({ heat }: { heat: DependencyHeat }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${HEAT_STYLES[heat]}`}>{heat}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${HEAT_STYLES[heat]}`}>{humanizeLabel(heat)}</span>;
 }
 
 const CATEGORY_LABELS: Record<AttentionCategory, string> = {
@@ -120,7 +121,7 @@ const CATEGORY_LABELS: Record<AttentionCategory, string> = {
 };
 
 export function CategoryBadge({ category }: { category: AttentionCategory }) {
-  return <span className="inline-flex items-center whitespace-nowrap rounded-md border border-border bg-surface2 px-2 py-0.5 text-xs font-medium leading-4 text-text2">{CATEGORY_LABELS[category]}</span>;
+  return <span className="whitespace-nowrap text-xs text-text3">{CATEGORY_LABELS[category]}</span>;
 }
 
 const LIFECYCLE_STYLES: Record<AttentionLifecycle, string> = {
@@ -134,7 +135,7 @@ const LIFECYCLE_STYLES: Record<AttentionLifecycle, string> = {
 };
 
 export function LifecycleBadge({ lifecycle }: { lifecycle: AttentionLifecycle }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-3 ${LIFECYCLE_STYLES[lifecycle]}`}>{lifecycle}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-3 ${LIFECYCLE_STYLES[lifecycle]}`}>{humanizeLabel(lifecycle)}</span>;
 }
 
 // ===== V1.5 — Decision & Action Intelligence badges =====
@@ -147,7 +148,7 @@ const DECISION_EFFECTIVENESS_STYLES: Record<DecisionEffectivenessClass, string> 
 };
 
 export function DecisionEffectivenessBadge({ classification }: { classification: DecisionEffectivenessClass }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${DECISION_EFFECTIVENESS_STYLES[classification]}`}>{classification.replace(/_/g, " ")}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${DECISION_EFFECTIVENESS_STYLES[classification]}`}>{humanizeLabel(classification)}</span>;
 }
 
 const LOOP_HEALTH_STYLES: Record<LoopHealth, string> = {
@@ -159,7 +160,7 @@ const LOOP_HEALTH_STYLES: Record<LoopHealth, string> = {
 };
 
 export function LoopHealthBadge({ health }: { health: LoopHealth }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${LOOP_HEALTH_STYLES[health]}`}>{health.replace(/_/g, " ")}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${LOOP_HEALTH_STYLES[health]}`}>{humanizeLabel(health)}</span>;
 }
 
 const ACTION_OUTCOME_STYLES: Record<ActionOutcomeStatus, string> = {
@@ -172,7 +173,7 @@ const ACTION_OUTCOME_STYLES: Record<ActionOutcomeStatus, string> = {
 };
 
 export function ActionOutcomeBadge({ status }: { status: ActionOutcomeStatus }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${ACTION_OUTCOME_STYLES[status]}`}>{status.replace(/_/g, " ")}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium leading-4 ${ACTION_OUTCOME_STYLES[status]}`}>{humanizeLabel(status)}</span>;
 }
 
 // V2.0 §9 — decision review reminders. NOT_DUE_YET renders nothing (a decision with a

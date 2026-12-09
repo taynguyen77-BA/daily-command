@@ -144,7 +144,7 @@ export function ProjectMemoryContent({ state, store }: { state: StoreState; stor
       </section>
 
       <section>
-        <SectionHeading title="Global / Unscoped" subtitle="V2.4 §14 — events with no reliable single-project association (portfolio-wide drift, releases spanning projects, personal-plan activity). Never silently assigned to a project — always visible here regardless of the toggle above." />
+        <SectionHeading title="Global / unscoped" subtitle="V2.4 §14 — events with no reliable single-project association (portfolio-wide drift, releases spanning projects, personal-plan activity). Never silently assigned to a project — always visible here regardless of the toggle above." />
         {globalEvents.length === 0 ? (
           <p className="py-6 text-center text-sm text-text3">No global/unscoped events recorded yet.</p>
         ) : (
@@ -171,7 +171,7 @@ export function ProjectMemoryContent({ state, store }: { state: StoreState; stor
       </section>
 
       <section>
-        <SectionHeading title="Daily Snapshots" subtitle="Oldest to newest metrics captured at each Close My Day." />
+        <SectionHeading title="Daily snapshots" subtitle="Oldest to newest metrics captured at each Close My Day." />
         {history.length === 0 ? (
           <p className="py-6 text-center text-sm text-text3">No snapshots yet — run &quot;Close My Day&quot; from the Command Center to start building history.</p>
         ) : (
@@ -200,7 +200,7 @@ export function ProjectMemoryContent({ state, store }: { state: StoreState; stor
       </section>
 
       <section>
-        <SectionHeading title="Close-of-Day Summaries" />
+        <SectionHeading title="Close-of-day summaries" />
         {state.eodHistory.length === 0 ? (
           <p className="py-6 text-center text-sm text-text3">No close-of-day summaries yet.</p>
         ) : (

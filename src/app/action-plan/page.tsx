@@ -36,7 +36,7 @@ export default function ActionPlanPage() {
 
   return (
     <div className="space-y-4 pb-16">
-      <SectionHeading level="page" title="Today's Action Plan" subtitle="Selection and ordering are deterministic — by priority, urgency, effort, and dependency risk." />
+      <SectionHeading level="page" title="Today's action plan" subtitle="Selection and ordering are deterministic — by priority, urgency, effort, and dependency risk." />
 
       <div className="seg">
         {BUDGETS.map((b) => (

@@ -69,7 +69,7 @@ export function ReleaseHealthPanel({
 
   return (
     <section>
-      <SectionHeading title="Release Health" subtitle="Grouped by Jira Fix Version — a rollup, not a release-management clone." />
+      <SectionHeading title="Release health" subtitle="Grouped by Jira Fix Version — a rollup, not a release-management clone." />
       <div className="grid gap-3 md:grid-cols-2">
         {releases.map((r) => (
           <ReleaseCard key={r.fixVersion} release={r} data={data} />

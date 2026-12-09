@@ -56,6 +56,7 @@ import { ProjectMemoryContent } from "@/components/command-center/ProjectMemoryC
 import { TicketLink } from "@/components/command-center/TicketLink";
 import type { ArtifactDraft, ArtifactRecord, JiraConformanceReport, JiraProjectScopeMode, JiraProjectSummary } from "@/lib/command-center/types";
 import { WarnIcon } from "@/components/command-center/WarnIcon";
+import { humanizeLabel } from "@/lib/command-center/humanize-label";
 
 const PILOT_STATUS_STYLE: Record<PilotReadinessStatus, string> = {
   NOT_TESTED: "text-text3",
@@ -74,7 +75,7 @@ function PilotChecklistRow({ item }: { item: PilotCheckItem }) {
     <div className="rounded-md border border-border bg-surface2 p-3 text-xs">
       <div className="mb-1 flex items-center gap-2">
         <span className="font-medium text-text">{item.label}</span>
-        <span className={`rounded border px-2 py-0.5 text-xs font-medium ${PILOT_STATUS_STYLE[item.status]}`}>{item.status.replace(/_/g, " ")}</span>
+        <span className={`rounded border px-2 py-0.5 text-xs font-medium ${PILOT_STATUS_STYLE[item.status]}`}>{humanizeLabel(item.status)}</span>
       </div>
       <p className="text-text2">{item.what}</p>
       <p className="mt-1 text-text3">Why it matters: {item.whyItMatters}</p>
@@ -114,7 +115,7 @@ function SlackNotificationsPanel() {
 
   return (
     <Panel className="p-5" id="slack-notifications-panel">
-      <SectionHeading title="Slack Notifications" subtitle="V2.10 real-time mention/assignment alerts. The webhook URL itself is never sent to or readable by the browser — only whether it's configured." />
+      <SectionHeading title="Slack notifications" subtitle="V2.10 real-time mention/assignment alerts. The webhook URL itself is never sent to or readable by the browser — only whether it's configured." />
       <div className="space-y-1 text-sm">
         <p className="text-text2">
           Configured: <span className="font-mono text-text">{status === null ? "checking…" : status.configured ? "yes" : "no"}</span>
@@ -201,7 +202,7 @@ function CrossDeviceSyncPanel() {
   return (
     <Panel className="p-5">
       <SectionHeading
-        title="Cross-Device Sync"
+        title="Cross-device sync"
         subtitle="Syncs identity, Work Relevance Policy, attention lifecycle, decisions, Action Plan/Close Day interaction state, memory events, and UI preferences across your paired devices. Work items, risks, drift, dependencies, priorities, and snapshot history are never synced — each device re-derives them fresh from Jira on its own sync."
       />
       <div className="space-y-1 text-sm text-text2">
@@ -368,7 +369,7 @@ function JiraProjectScopePanel({
   if (!jiraConfigured) {
     return (
       <Panel className="p-5">
-        <SectionHeading title="Jira Project Scope" subtitle="Choose which Jira projects Daily Command Center should sync and analyze. Projects outside this scope will not be included in delivery intelligence." />
+        <SectionHeading title="Jira project scope" subtitle="Choose which Jira projects Daily Command Center should sync and analyze. Projects outside this scope will not be included in delivery intelligence." />
         <p className="text-sm text-text3">Project scope is available for Jira data. Configure Jira above to enable it.</p>
       </Panel>
     );
@@ -377,7 +378,7 @@ function JiraProjectScopePanel({
   return (
     <Panel className="p-5">
       <SectionHeading
-        title="Jira Project Scope"
+        title="Jira project scope"
         subtitle="Choose which Jira projects Daily Command Center should sync and analyze. Projects outside this scope will not be included in delivery intelligence."
       />
       <div className="space-y-3 text-sm">
@@ -573,7 +574,7 @@ function JiraWorkRelevancePolicyPanel({
     return (
       <Panel className="p-5" id="jira-work-relevance-policy-panel">
         <SectionHeading
-          title="Jira Work Relevance Policy"
+          title="Jira work relevance policy"
           subtitle="A Jira workflow status is delivery/process state, not automatically a task for you. Classify each observed status so Daily Command Center knows the difference — one policy, shared by every Jira project."
         />
         <p className="text-sm text-text3">Work Relevance Policy is available for Jira data. Configure Jira above to enable it.</p>
@@ -584,7 +585,7 @@ function JiraWorkRelevancePolicyPanel({
   return (
     <Panel className="p-5" id="jira-work-relevance-policy-panel">
       <SectionHeading
-        title="Jira Work Relevance Policy"
+        title="Jira work relevance policy"
         subtitle="A Jira workflow status is delivery/process state, not automatically a task for you. Classify each observed status so Daily Command Center knows the difference — one policy, shared by every Jira project."
       />
       {migrationNotice && (
@@ -1071,7 +1072,7 @@ export default function DataSettingsPage() {
       <AiDataProtectionPanel />
 
       <Panel className="p-5">
-        <SectionHeading title="Stale Assigned Ticket thresholds" subtitle="Attention Queue flags a ticket assigned to you with no observable activity for this many business days (weekends never count as silence). A miss-ticket safety net, not a proven risk — tune it to how fast your projects actually move." />
+        <SectionHeading title="Stale assigned ticket thresholds" subtitle="Attention Queue flags a ticket assigned to you with no observable activity for this many business days (weekends never count as silence). A miss-ticket safety net, not a proven risk — tune it to how fast your projects actually move." />
         <div className="flex max-w-md flex-wrap items-end gap-4">
           <label className="flex flex-col gap-1 text-xs text-text2">
             Warn after
@@ -1188,7 +1189,7 @@ export default function DataSettingsPage() {
       <BackupPanel />
 
       <Panel className="p-5">
-        <SectionHeading title="Data Source" subtitle="Demo, Local Import, or Jira — switching sources never corrupts existing data." />
+        <SectionHeading title="Data source" subtitle="Demo, Local Import, or Jira — switching sources never corrupts existing data." />
         <p className="mb-3 text-sm text-text2">
           Active source: <span className="font-mono text-text">{state.dataSource}</span>
         </p>
@@ -1341,7 +1342,7 @@ export default function DataSettingsPage() {
       />
 
       <Panel className="p-5">
-        <SectionHeading title="Jira Conformance" subtitle="Runs the same connector code (pagination, mapping, error classification) against fixtures — or, when Jira is configured, the real API — never a reimplementation." />
+        <SectionHeading title="Jira conformance" subtitle="Runs the same connector code (pagination, mapping, error classification) against fixtures — or, when Jira is configured, the real API — never a reimplementation." />
         <button onClick={runConformance} disabled={conformanceLoading} className="btn btn-secondary disabled:opacity-60">
           {conformanceLoading ? "Running…" : "Run Conformance Check"}
         </button>
@@ -1518,7 +1519,7 @@ export default function DataSettingsPage() {
       </Panel>
 
       <Panel className="p-5">
-        <SectionHeading title="Data Health" subtitle="Explicit dimensions, never a single blended score." />
+        <SectionHeading title="Data health" subtitle="Explicit dimensions, never a single blended score." />
         <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           <div className="rounded-md border border-border bg-surface2 px-3 py-2">
             <p className="text-text3">Freshness</p>
@@ -1651,7 +1652,7 @@ export default function DataSettingsPage() {
       {state.showAdvancedSettings && (
         <>
           <Panel className="p-5">
-            <SectionHeading title="Pilot Readiness" subtitle="A checklist, not a score. Every item defaults to NOT TESTED until genuinely exercised — never fabricated." />
+            <SectionHeading title="Pilot readiness" subtitle="A checklist, not a score. Every item defaults to NOT TESTED until genuinely exercised — never fabricated." />
             <div className="space-y-2">
               {pilotChecklist.map((c) => (
                 <PilotChecklistRow key={c.id} item={c} />
@@ -1660,7 +1661,7 @@ export default function DataSettingsPage() {
           </Panel>
 
           <Panel className="p-5">
-            <SectionHeading title="Real Jira Data Protection" subtitle="Read-only by default — the optional Jira write-back (Features) is off unless you turn it on, and then only for allow-listed projects with a confirmation per write. These checks confirm credentials/raw payloads stay isolated and drift stays visible." />
+            <SectionHeading title="Real Jira data protection" subtitle="Read-only by default — the optional Jira write-back (Features) is off unless you turn it on, and then only for allow-listed projects with a confirmation per write. These checks confirm credentials/raw payloads stay isolated and drift stays visible." />
             <div className="space-y-2">
               {dataProtectionChecklist.map((c) => (
                 <PilotChecklistRow key={c.id} item={c} />
@@ -1706,7 +1707,7 @@ export default function DataSettingsPage() {
       {state.showAdvancedSettings && (
       <Panel className="p-5">
         <SectionHeading
-          title="AI Trust (dev)"
+          title="AI trust (dev)"
           subtitle="Local diagnostic only — mode/schema/fallback status for recent AI calls. Never persisted, never includes prompts or credentials."
           action={
             <div className="flex gap-2">
@@ -1816,7 +1817,7 @@ export default function DataSettingsPage() {
       )}
 
       <Panel className="p-5">
-        <SectionHeading title="Artifact History" subtitle="Local, bounded (last 30) — an artifact is a rendering, never a second source of truth (§16)." />
+        <SectionHeading title="Artifact history" subtitle="Local, bounded (last 30) — an artifact is a rendering, never a second source of truth (§16)." />
         {state.artifacts.length === 0 ? (
           <p className="text-sm text-text3">No artifacts saved yet — use a &quot;Create Update&quot; action anywhere in the Command Center.</p>
         ) : (
@@ -1834,7 +1835,7 @@ export default function DataSettingsPage() {
       </Panel>
 
       <Panel className="p-5">
-        <SectionHeading title="Your Usage" subtitle="Local usage data only — not a product analytics backend, and not statistically significant." />
+        <SectionHeading title="Your usage" subtitle="Local usage data only — not a product analytics backend, and not statistically significant." />
         {(() => {
           const usage = computeUsageSummary(state.usageCounters);
           return (
@@ -1850,7 +1851,7 @@ export default function DataSettingsPage() {
 
       <Panel className="p-5">
         <SectionHeading
-          title="Activity Log"
+          title="Activity log"
           subtitle="Every daily snapshot, close-of-day summary, and proactive-intelligence event this app has stored — the same content previously at its own /memory nav entry, kept here since it's rarely opened routinely (see also Project Memory at /memory, still reachable directly)."
           action={
             <button

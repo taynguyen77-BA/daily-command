@@ -33,7 +33,7 @@ export function WaitingFor({
 
   return (
     <section>
-      <SectionHeading title="Waiting For" subtitle="Unresolved dependencies — who this is waiting on, since when, and the next move." />
+      <SectionHeading title="Waiting for" subtitle="Unresolved dependencies — who this is waiting on, since when, and the next move." />
       <div className="mb-2 flex items-center gap-2">
         <TrustLabel kind="calculated" />
       </div>

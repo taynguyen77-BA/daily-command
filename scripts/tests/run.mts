@@ -96,6 +96,7 @@ const FILES = [
   "./84-retention.test.mts",
   "./85-briefing-office.test.mts",
   "./86-ui-unslop.test.mts",
+  "./87-label-casing.test.mts",
 ];
 
 for (const file of FILES) await import(file);

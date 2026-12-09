@@ -18,6 +18,7 @@ import { artifactUsageKey } from "@/lib/command-center/usage";
 import type { AiEvaluationResult, ArtifactDraft, ArtifactSegmentKind } from "@/lib/command-center/types";
 import { AiProviderIndicator, ConfidenceTag, Panel, TrustLabel } from "./ui";
 import { WarnIcon } from "@/components/command-center/WarnIcon";
+import { humanizeLabel } from "@/lib/command-center/humanize-label";
 
 const SEGMENT_KIND_TO_TRUST_LABEL: Record<ArtifactSegmentKind, "calculated" | "evidence" | "ai-draft" | "user-input" | "unknown"> = {
   CALCULATED: "calculated",
@@ -145,7 +146,7 @@ export function ArtifactEditor({
       >
         <div className="mb-1 flex items-center gap-2">
           <TrustLabel kind="calculated" />
-          <span className="text-xs text-text3">{draft.type.replace(/_/g, " ")}</span>
+          <span className="text-xs text-text3">{humanizeLabel(draft.type)}</span>
         </div>
         <h2 id="artifact-editor-title" className="font-display text-lg text-text">
           {draft.sourceContext}

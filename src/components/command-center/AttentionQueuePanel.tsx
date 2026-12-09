@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { AttentionItem } from "@/lib/command-center/types";
-import { AttentionSeverityBadge, CategoryBadge, LifecycleBadge, MetaPill, Panel, RelationBadge, SectionHeading } from "./ui";
+import { AttentionSeverityBadge, CategoryBadge, LifecycleBadge, Panel, RelationBadge, SectionHeading } from "./ui";
 import { commandCenterStore } from "@/lib/command-center/store";
 import { DecisionAssistant } from "./DecisionAssistant";
 import { AskClaudeAbout } from "./AskClaudeAbout";
@@ -57,14 +57,16 @@ export function AttentionItemCard({ item, showViewLink = false }: { item: Attent
         <RelationBadge relation={item.relation} />
         <CategoryBadge category={item.category} />
         <AttentionSeverityBadge severity={item.severity} />
-        {item.relatedDecisionId && <MetaPill variant="accent">Decision needed</MetaPill>}
+        {item.relatedDecisionId && <span className="text-xs text-text3">Decision needed</span>}
         {item.lifecycle === "REOPENED" && <span className="text-xs text-red">Reopened — previously resolved</span>}
         {item.lifecycle === "RE_ESCALATED" && <span className="text-xs text-red">Re-escalated — severity increased</span>}
         {item.reactivation && <ReactivatedBadge reactivation={item.reactivation} />}
         {/* The ticket key/link lives in the ticket row below (no duplicate up here). */}
-        <span className="ml-auto">
-          <LifecycleBadge lifecycle={item.lifecycle} />
-        </span>
+        {item.lifecycle !== "ACTIVE" && (
+          <span className="ml-auto">
+            <LifecycleBadge lifecycle={item.lifecycle} />
+          </span>
+        )}
       </div>
       <p className="font-display text-[15px] font-medium leading-snug text-text">{item.what}</p>
       <p className="mt-2 text-xs leading-relaxed text-text2">

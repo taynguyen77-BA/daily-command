@@ -101,7 +101,7 @@ export function WorkRelevanceCalibrationPanel({
   if (!jiraConfigured) {
     return (
       <Panel className="p-5" id="work-relevance-calibration-panel">
-        <SectionHeading title="Work Relevance Calibration" subtitle="Is your Work Relevance Policy matching how you actually work? Deterministic evidence, never a score." />
+        <SectionHeading title="Work relevance calibration" subtitle="Is your Work Relevance Policy matching how you actually work? Deterministic evidence, never a score." />
         <p className="text-sm text-text3">Calibration is available for Jira data. Configure Jira above to enable it.</p>
       </Panel>
     );
@@ -109,7 +109,7 @@ export function WorkRelevanceCalibrationPanel({
 
   return (
     <Panel className="p-5" id="work-relevance-calibration-panel">
-      <SectionHeading title="Work Relevance Calibration" subtitle="Is your Work Relevance Policy matching how you actually work? Deterministic evidence, never a score." />
+      <SectionHeading title="Work relevance calibration" subtitle="Is your Work Relevance Policy matching how you actually work? Deterministic evidence, never a score." />
 
       {isSyntheticData ? (
         <p className="rounded-md border border-yellow/30 bg-yellow/5 p-3 text-sm text-text2">

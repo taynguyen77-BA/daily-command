@@ -17,7 +17,7 @@ export function ClientAttentionMap({ rows }: { rows: ClientAttentionRow[] }) {
 
   return (
     <section>
-      <SectionHeading title="Client Attention Map" subtitle="Which client needs you first." />
+      <SectionHeading title="Client attention map" subtitle="Which client needs you first." />
       <Panel className="overflow-x-auto p-0">
         <table className="w-full min-w-[560px] text-sm">
           <caption className="sr-only">Client Attention Map — confidence, trend, top risk, open decisions, and critical dependencies per client.</caption>

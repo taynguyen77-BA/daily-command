@@ -40,7 +40,7 @@ export function HealthTrend({ trend, currentConfidence }: { trend: HealthTrendTy
 
   return (
     <section>
-      <SectionHeading title="Health Trend" subtitle="Today vs. the last snapshot." />
+      <SectionHeading title="Health trend" subtitle="Today vs. the last snapshot." />
       <Panel className="p-4">
         {!trend.hasHistory ? (
           <p className="text-sm text-text3">No previous snapshot yet — run &quot;Close My Day&quot; to start tracking trends.</p>

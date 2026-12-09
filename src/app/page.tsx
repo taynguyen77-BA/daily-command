@@ -239,7 +239,7 @@ export default function CommandCenterPage() {
 
           {stalledLoops.length > 0 && (
             <section>
-              <SectionHeading title="Stalled Loops" subtitle="Decision -> Action -> Outcome loops that need a nudge." action={<Link href="/loops" className="link text-xs">All loops →</Link>} />
+              <SectionHeading title="Stalled loops" subtitle="Decision -> Action -> Outcome loops that need a nudge." action={<Link href="/loops" className="link text-xs">All loops →</Link>} />
               <div className="grid gap-2 md:grid-cols-2">
                 {stalledLoops.map((l) => (
                   <Panel key={l.id} className="p-4">
@@ -259,7 +259,7 @@ export default function CommandCenterPage() {
               should I do next" surface on this page; Your Delivery Focus is it. */}
           {personalFocus && personalFocus.byCategory.BLOCKED.length > 0 && (
             <section>
-              <SectionHeading title="Blocked Focus" subtitle="Personal focus items that cannot progress right now." />
+              <SectionHeading title="Blocked focus" subtitle="Personal focus items that cannot progress right now." />
               <div className="grid gap-2 md:grid-cols-2">
                 {personalFocus.byCategory.BLOCKED.slice(0, 4).map((c) => (
                   <Panel key={c.id} className="p-4">
@@ -273,7 +273,7 @@ export default function CommandCenterPage() {
           )}
 
           <section>
-            <SectionHeading title="Escalating Risks" subtitle="Worsening severity, growing evidence, or reopened after being resolved." />
+            <SectionHeading title="Escalating risks" subtitle="Worsening severity, growing evidence, or reopened after being resolved." />
             {escalatingRisks.length === 0 ? (
               <Panel className="p-6 text-sm text-text3">No risks are currently escalating.</Panel>
             ) : (
@@ -293,7 +293,7 @@ export default function CommandCenterPage() {
           </section>
 
           <section>
-            <SectionHeading title="Aging Dependencies" subtitle="Deterministic Dependency Radar — age, blocked work, release proximity, linked risk." />
+            <SectionHeading title="Aging dependencies" subtitle="Deterministic Dependency Radar — age, blocked work, release proximity, linked risk." />
             {agingDependencies.length === 0 ? (
               <Panel className="p-6 text-sm text-text3">No dependencies currently need escalation.</Panel>
             ) : (
@@ -312,7 +312,7 @@ export default function CommandCenterPage() {
           </section>
 
           <section>
-            <SectionHeading title="Top Priorities" subtitle="Ranked by the deterministic priority model — see Priorities for the full list." />
+            <SectionHeading title="Top priorities" subtitle="Ranked by the deterministic priority model — see Priorities for the full list." />
             {topPriorities.length === 0 ? (
               <Panel className="p-6 text-sm text-text3">Nothing urgent right now.</Panel>
             ) : (
@@ -337,7 +337,7 @@ export default function CommandCenterPage() {
 
           <section>
             <SectionHeading
-              title="What Changed?"
+              title="What changed?"
               subtitle="Since the last snapshot."
               action={
                 <Link href="/changes" className="link text-xs">
@@ -360,7 +360,7 @@ export default function CommandCenterPage() {
 
           <section>
             <SectionHeading
-              title="What Might Go Wrong?"
+              title="What might go wrong?"
               subtitle="Deterministically detected from combinations of data."
               action={
                 <Link href="/risks" className="link text-xs">
@@ -393,7 +393,7 @@ export default function CommandCenterPage() {
               primary nav. */}
 
           <section>
-            <SectionHeading title="Who Should I Communicate With?" subtitle="Detected from blockers, deadlines, and unresolved decisions." />
+            <SectionHeading title="Who should I communicate with?" subtitle="Detected from blockers, deadlines, and unresolved decisions." />
             {openComms.length === 0 ? (
               <Panel className="p-6 text-sm text-text3">No pending communications.</Panel>
             ) : (
